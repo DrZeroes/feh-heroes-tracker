@@ -1,0 +1,132 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import {
+  CARD, CLASS_ORDER, classGroup, normGender, alignmentsOf, isPlayableServant, isCe,
+  naNameMap, normalizeServant, normalizeCe, applyOverrides, buildServants, buildCes,
+} from './normalize.mjs';
+
+const fx = JSON.parse(await readFile(new URL('../fixtures/atlas-sample.json', import.meta.url), 'utf8'));
+const byNo = (n) => fx.servantsJP.find((s) => s.collectionNo === n);
+const naS = naNameMap(fx.servantsNA);
+const naE = naNameMap(fx.cesNA);
+
+test('CARD : ids de cartes Atlas', () => {
+  assert.deepEqual(CARD, { 1: 'arts', 2: 'buster', 3: 'quick' });
+});
+test('CLASS_ORDER : 15 groupes, beast en dernier', () => {
+  assert.equal(CLASS_ORDER.length, 15);
+  assert.equal(CLASS_ORDER[0], 'saber');
+  assert.equal(CLASS_ORDER.at(-1), 'beast');
+});
+test('classGroup : variantes de bête regroupées', () => {
+  assert.equal(classGroup('saber'), 'saber');
+  assert.equal(classGroup('beast'), 'beast');
+  assert.equal(classGroup('beastIIIR'), 'beast');
+  assert.equal(classGroup('unBeastOlgaMarie'), 'beast');
+  assert.equal(classGroup('uOlgaMarieAquaCollection'), 'beast');
+  assert.equal(classGroup('alterEgo'), 'alterEgo');
+});
+test('normGender', () => {
+  assert.equal(normGender('female'), 'female');
+  assert.equal(normGender('male'), 'male');
+  assert.equal(normGender('unknown'), 'other');
+  assert.equal(normGender(undefined), 'other');
+});
+test('alignmentsOf : traits alignment* en minuscules', () => {
+  assert.deepEqual(alignmentsOf(byNo(11).traits), ['neutral', 'balanced']);
+  assert.deepEqual(alignmentsOf([{ name: 'genderMale' }]), []);
+  assert.deepEqual(alignmentsOf(undefined), []);
+});
+test('isPlayableServant : exclut enemyCollectionDetail et collectionNo 0', () => {
+  assert.equal(isPlayableServant(byNo(1)), true);   // heroine
+  assert.equal(isPlayableServant(byNo(413)), true);  // normal
+  assert.equal(isPlayableServant(byNo(83)), false);  // enemyCollectionDetail
+  assert.equal(isPlayableServant({ type: 'normal', collectionNo: 0 }), false);
+});
+test('isCe : servantEquip avec collectionNo > 0', () => {
+  assert.equal(isCe(fx.cesJP[0]), true);
+  assert.equal(isCe({ type: 'servantEquip', collectionNo: 0 }), false);
+  assert.equal(isCe({ type: 'other', collectionNo: 5 }), false);
+});
+test('normalizeServant : Mash (forme complète)', () => {
+  const m = normalizeServant(byNo(1), naS);
+  assert.deepEqual(Object.keys(m), [
+    'id', 'name', 'className', 'classGroup', 'rarity', 'attribute', 'deck', 'npCard', 'npTarget',
+    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable',
+  ]);
+  assert.equal(m.id, 1);
+  assert.equal(m.name, 'Mash Kyrielight');
+  assert.equal(m.className, 'shielder');
+  assert.equal(m.classGroup, 'shielder');
+  assert.equal(m.rarity, 4);
+  assert.equal(m.attribute, 'earth');
+  assert.deepEqual(m.deck, ['quick', 'arts', 'arts', 'buster', 'buster']);
+  assert.equal(m.npCard, 'arts');
+  assert.equal(m.npTarget, 'support');
+  assert.deepEqual(m.alignments, ['lawful', 'good']);
+  assert.equal(m.gender, 'female');
+  assert.equal(m.illustrator, 'Takashi Takeuchi');
+  assert.equal(m.voice, 'Rie Takahashi');
+  assert.equal(m.costumes.length, 9);
+  assert.deepEqual(m.costumes[0], { id: 800130, name: 'Swimsuit of Everlasting Summer' });
+  assert.equal(m.image, 'https://static.atlasacademy.io/JP/Faces/f_8001000.png');
+  assert.equal(m.imageFull, 'https://static.atlasacademy.io/JP/CharaGraph/800100/800100a@1.png');
+  assert.equal(m.naAvailable, true);
+});
+test('normalizeServant : Emiya (buster AoE), d\'Eon (genre other), U-Olga Marie (JP only, bête)', () => {
+  const e = normalizeServant(byNo(11), naS);
+  assert.deepEqual(e.deck, ['quick', 'arts', 'arts', 'arts', 'buster']);
+  assert.equal(e.npCard, 'buster');
+  assert.equal(e.npTarget, 'aoe');
+  assert.deepEqual(e.costumes, [{ id: 200130, name: 'Summer Casual' }]);
+  assert.equal(normalizeServant(byNo(10), naS).gender, 'other');
+  const o = normalizeServant(byNo(444), naS);
+  assert.equal(o.classGroup, 'beast');
+  assert.equal(o.naAvailable, false);
+  assert.equal(o.name, 'U-Olga Marie');
+  assert.equal(normalizeServant(byNo(377), naS).npTarget, 'st');
+});
+test('normalizeServant : nom NA prioritaire, champs absents tolérés', () => {
+  const s = normalizeServant(
+    { collectionNo: 7, name: 'JP name', type: 'normal', className: 'saber', rarity: 3, attribute: 'earth', gender: 'male' },
+    new Map([[7, 'NA name']]),
+  );
+  assert.equal(s.name, 'NA name');
+  assert.deepEqual(s.deck, []);
+  assert.equal(s.npCard, null);
+  assert.equal(s.npTarget, null);
+  assert.deepEqual(s.alignments, []);
+  assert.equal(s.illustrator, '');
+  assert.equal(s.voice, '');
+  assert.deepEqual(s.costumes, []);
+  assert.equal(s.image, null);
+  assert.equal(s.imageFull, null);
+  assert.equal(s.naAvailable, true);
+});
+test('normalizeCe : NA et JP only', () => {
+  assert.deepEqual(normalizeCe(fx.cesJP.find((e) => e.collectionNo === 191), naE), {
+    id: 191, name: 'Crown of the Star', rarity: 4, ceType: 'svtEquipFriendShip',
+    image: 'https://static.atlasacademy.io/JP/Faces/f_93000100.png', naAvailable: true,
+  });
+  const jp = normalizeCe(fx.cesJP.find((e) => e.collectionNo === 2683), naE);
+  assert.equal(jp.naAvailable, false);
+  assert.equal(jp.name, '人理の徒');
+});
+test('applyOverrides : patch par id puis add (remplace si existe)', () => {
+  const items = [{ id: 1, name: 'A' }, { id: 2, name: 'B' }];
+  const out = applyOverrides(items, {
+    patch: { 1: { name: 'A2' }, 99: { name: 'ignored' } },
+    add: [{ id: 2, name: 'B2' }, { id: 3, name: 'C' }],
+  });
+  assert.deepEqual(out, [{ id: 1, name: 'A2' }, { id: 2, name: 'B2' }, { id: 3, name: 'C' }]);
+  assert.deepEqual(items[0], { id: 1, name: 'A' }, 'entrée non modifiée');
+  assert.deepEqual(applyOverrides(items, undefined), items);
+});
+test('buildServants : jouables seulement, triés par id', () => {
+  const list = buildServants(fx.servantsJP, fx.servantsNA);
+  assert.deepEqual(list.map((s) => s.id), [1, 10, 11, 377, 413, 444]);
+});
+test('buildCes : triées par id', () => {
+  assert.deepEqual(buildCes(fx.cesJP, fx.cesNA).map((e) => e.id), [1, 2, 191, 2683]);
+});
