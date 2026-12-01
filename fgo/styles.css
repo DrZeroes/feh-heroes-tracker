@@ -99,3 +99,11 @@
 .card .stars { display: block; margin-top: .3rem; color: #e0a800; font-size: .8rem; letter-spacing: .05em; }
 .card .np-target { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .card .obtain { display: block; font-size: .64rem; color: var(--muted); margin-top: .1rem; }
+/* bouton Filtres : pastille pleine + flèches ⇅ (pas de triangle) */
+.filter-panel > summary { list-style: none; background: var(--accent); color: #fff; border-color: transparent;
+  border-radius: 10px; padding: .5rem .9rem; }
+.filter-panel > summary::-webkit-details-marker { display: none; }
+.filter-panel > summary:hover { filter: brightness(1.08); }
+.filter-panel > summary .filter-count { background: #fff; color: var(--accent); }
+.filter-arrows { font-size: 1.05rem; line-height: 1; opacity: .85; }
+.filter-panel[open] > summary .filter-arrows { opacity: 1; }

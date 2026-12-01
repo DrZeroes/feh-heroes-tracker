@@ -29,7 +29,8 @@ export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange
 
   const panel = h('details', { class: 'filter-panel', open: prefs.panelOpen !== false });
   panel.addEventListener('toggle', () => { prefs.panelOpen = panel.open; ctx.savePrefs(); });
-  panel.append(h('summary', {}, h('span', { text: t('filter.title') }), count));
+  panel.append(h('summary', {}, h('span', { text: t('filter.title') }), count,
+    h('span', { class: 'filter-arrows', 'aria-hidden': 'true', text: '⇅' })));
 
   for (const f of CHIP_FACETS) {
     const values = facetOptions(pool, f);
