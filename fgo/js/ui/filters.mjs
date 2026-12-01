@@ -5,9 +5,6 @@ import {
   CHIP_FACETS, SELECT_FACETS, SORTS, facetOptions, labelKey, classIconUrl, selectedValues, toggleValue,
 } from '../catalog-view.mjs';
 
-const activeCount = (prefs) => CHIP_FACETS.reduce((n, f) => n + selectedValues(prefs.filters[f]).length, 0)
-  + SELECT_FACETS.filter((f) => selectedValues(prefs.filters[f]).length).length;
-
 function chipIcon(facet, value) {
   if (facet === 'classGroup') {
     const src = classIconUrl(value);
@@ -24,12 +21,10 @@ export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange
   const search = h('input', { type: 'search', class: 'ctl-search', placeholder: t('search.placeholder'), value: prefs.query });
   search.addEventListener('input', () => { prefs.query = search.value; onChange(false); });
 
-  const count = h('span', { class: 'filter-count' });
-  const syncCount = () => { const n = activeCount(prefs); count.textContent = n ? String(n) : ''; count.hidden = !n; };
 
   const panel = h('details', { class: 'filter-panel', open: prefs.panelOpen !== false });
   panel.addEventListener('toggle', () => { prefs.panelOpen = panel.open; ctx.savePrefs(); });
-  panel.append(h('summary', {}, h('span', { text: t('filter.title') }), count,
+  panel.append(h('summary', {}, h('span', { text: t('filter.title') }),
     h('span', { class: 'filter-arrows', 'aria-hidden': 'true', text: '⇅' })));
 
   for (const f of CHIP_FACETS) {
@@ -43,7 +38,6 @@ export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange
       btn.addEventListener('click', () => {
         prefs.filters[f] = toggleValue(prefs.filters[f], v);
         btn.setAttribute('aria-pressed', String(selectedValues(prefs.filters[f]).includes(String(v))));
-        syncCount();
         onChange(false);
       });
       group.append(btn);
@@ -58,7 +52,7 @@ export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange
       ...facetOptions(pool, f).map((v) => ({ value: String(v), label: t(labelKey(f, v)) })),
     ];
     selects.append(selectEl(options, selectedValues(prefs.filters[f])[0] ?? '',
-      (v) => { prefs.filters[f] = v; syncCount(); onChange(false); }, { 'aria-label': t(`facet.${f}`) }));
+      (v) => { prefs.filters[f] = v; onChange(false); }, { 'aria-label': t(`facet.${f}`) }));
   }
   if (showStatus) {
     selects.append(selectEl(['all', 'owned', 'missing', 'wanted'].map((s) => ({ value: s, label: t(`status.${s}`) })),
@@ -79,7 +73,6 @@ export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange
     }),
   );
   panel.append(selects);
-  syncCount();
   wrap.append(search, panel);
   return wrap;
 }

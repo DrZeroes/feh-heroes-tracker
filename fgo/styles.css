@@ -104,6 +104,5 @@
   border-radius: 10px; padding: .5rem .9rem; }
 .filter-panel > summary::-webkit-details-marker { display: none; }
 .filter-panel > summary:hover { filter: brightness(1.08); }
-.filter-panel > summary .filter-count { background: #fff; color: var(--accent); }
 .filter-arrows { font-size: 1.05rem; line-height: 1; opacity: .85; }
 .filter-panel[open] > summary .filter-arrows { opacity: 1; }
