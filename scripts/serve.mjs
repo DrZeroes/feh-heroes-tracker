@@ -19,7 +19,7 @@ createServer(async (req, res) => {
     if (p === '/' || p.endsWith('/')) p += 'index.html';
     const full = join(ROOT, normalize(p).replace(/^(\.\.[/\\])+/, ''));
     if ((await stat(full)).isDirectory()) {
-      res.writeHead(301, { location: `${req.url.split('?')[0]}/` });
+      res.writeHead(301, { location: `/${req.url.split('?')[0].replace(/^\/+/, '')}/` });
       res.end();
       return;
     }
