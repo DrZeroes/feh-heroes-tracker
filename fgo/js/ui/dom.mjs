@@ -7,7 +7,7 @@ export function h(tag, attrs = {}, ...children) {
     if (k === 'class') el.className = v;
     else if (k === 'text') el.textContent = v;
     else if (k === 'dataset') Object.assign(el.dataset, v);
-    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (/^on/i.test(k)) { if (typeof v === 'function') el.addEventListener(k.slice(2), v); } // jamais d'attribut on* texte
     else el.setAttribute(k, v === true ? '' : String(v));
   }
   for (const c of children.flat()) {
@@ -34,6 +34,7 @@ export function selectEl(options, value, onChange, attrs = {}) {
 
 export function numberInput(value, { min, max, step = 1, label }, onChange) {
   const i = h('input', { type: 'number', class: 'num-in', min, max, step, value, 'aria-label': label });
+  i.value = value ?? '';
   i.addEventListener('change', () => onChange(i.value, i));
   return i;
 }

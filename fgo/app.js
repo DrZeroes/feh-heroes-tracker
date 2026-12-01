@@ -43,7 +43,9 @@ function loadCollection() {
   const raw = readLs(LS_COLLECTION);
   if (!raw) return emptyCollection();
   try {
-    return migrateFgoCollection(JSON.parse(raw));
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('not a collection');
+    return migrateFgoCollection(parsed);
   } catch {
     writeLs(`${LS_COLLECTION}.bak`, raw); // §9 : on garde la copie illisible avant de repartir à vide
     return emptyCollection();
@@ -68,8 +70,13 @@ const ctx = {
   },
   savePrefs() { writeLs(LS_PREFS, JSON.stringify(state.prefs)); },
   rerender: () => renderView(),
-  async openDetail(id) { (await import('./js/ui/detail.mjs')).openDetail(id, ctx); },
-  async closeDetail() { if (!$('#detail').hidden) (await import('./js/ui/detail.mjs')).closeDetail(ctx); },
+  async openDetail(id) {
+    try { (await import('./js/ui/detail.mjs')).openDetail(id, ctx); } catch (err) { console.error(err); }
+  },
+  async closeDetail() {
+    if ($('#detail').hidden) return;
+    try { (await import('./js/ui/detail.mjs')).closeDetail(ctx); } catch (err) { console.error(err); }
+  },
 };
 
 function applyStaticI18n() {
