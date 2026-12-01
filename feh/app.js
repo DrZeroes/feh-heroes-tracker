@@ -1,5 +1,6 @@
 // app.js - câblage DOM du catalogue (lecture seule). Module ES, chemins relatifs.
 import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
+import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
 import {
   colorHex, classIconPath, moveIconPath, imageCandidates, shortOrigin, displayRarity,
 } from './js/hero-media.mjs';
@@ -161,19 +162,7 @@ function applyStaticI18n() {
   $('#lang-toggle').textContent = state.t(state.lang === 'en' ? 'lang.fr' : 'lang.en');
 }
 
-function effectiveDark() {
-  const t = document.documentElement.dataset.theme;
-  if (t === 'dark') return true;
-  if (t === 'light') return false;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-function applyThemeButton() {
-  const dark = effectiveDark();
-  const btn = $('#theme-toggle');
-  btn.textContent = dark ? '☀️' : '🌙';
-  btn.setAttribute('aria-label', state.t(dark ? 'theme.toLight' : 'theme.toDark'));
-  btn.title = btn.getAttribute('aria-label');
-}
+function applyThemeButton() { syncThemeButton($('#theme-toggle'), state.t); }
 
 function buildFilterControls() {
   const facets = buildFacetOptions(state.heroes);
@@ -1873,9 +1862,7 @@ async function main() {
   state.lang = resolveLang(stored, navigator.languages || [navigator.language], SUPPORTED);
   state.t = makeTranslator(state.dicts, state.lang);
 
-  let storedTheme = null;
-  try { storedTheme = localStorage.getItem(LS_THEME); } catch { /* ignore */ }
-  if (storedTheme === 'dark' || storedTheme === 'light') document.documentElement.dataset.theme = storedTheme;
+  restoreTheme(LS_THEME);
 
   $('#search').value = state.query;
   $('#group-toggle').checked = state.group;
@@ -1897,9 +1884,7 @@ async function main() {
 
   $('#lang-toggle').addEventListener('click', () => setLang(state.lang === 'en' ? 'fr' : 'en'));
   $('#theme-toggle').addEventListener('click', () => {
-    const next = effectiveDark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(LS_THEME, next); } catch { /* ignore */ }
+    toggleTheme(LS_THEME);
     applyThemeButton();
   });
   $('#search').addEventListener('input', (e) => { state.query = e.target.value; writePrefs(); recompute(); });
