@@ -7,6 +7,7 @@ la collection reste dans le navigateur, export / import JSON.
 |---|---|---|
 | Fire Emblem Heroes | `feh/` | wiki Fandom (Cargo API), MAJ hebdo (`update-feh.yml`) |
 | Fate/Grand Order | `fgo/` | Atlas Academy, MAJ hebdo (`update-fgo.yml`) ; export/import compatible fategc.com |
+| Pokémon TCG Pocket | `ptcgp/` | flibustier/pokemon-tcg-pocket-database (MIT), MAJ hebdo (`update-ptcgp.yml`) ; import du Google Sheet « PTCGP Tracking » |
 
 Code commun : `shared/` (i18n, thème, export/import, jauges de stats, CSS de base).
 
@@ -26,3 +27,7 @@ Spec FEH : `feh-collection-tracker-design.md`. Spec du hub : `docs/superpowers/s
     node --max-old-space-size=4096 fgo/scripts/fetch-fgo.mjs   # régénère fgo/data/servants.json + ces.json
 
 Ouvrir `http://localhost:8080/fgo/` après `node scripts/serve.mjs 8080`.
+
+## PTCGP
+
+    node ptcgp/scripts/fetch-ptcgp.mjs   # régénère ptcgp/data/cards.json + sets.json

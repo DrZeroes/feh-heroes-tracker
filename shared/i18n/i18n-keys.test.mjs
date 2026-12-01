@@ -7,7 +7,7 @@ const fr = JSON.parse(await readFile(new URL('./fr.json', import.meta.url), 'utf
 
 const REQUIRED = [
   'hub.title', 'hub.tagline', 'hub.start', 'hub.owned', 'hub.soon',
-  'game.feh', 'game.fgo', 'nav.home',
+  'game.feh', 'game.fgo', 'game.ptcgp', 'nav.home',
   'lang.en', 'lang.fr', 'theme.toLight', 'theme.toDark',
   'action.export', 'action.import', 'import.mode', 'import.merge', 'import.replace',
   'import.cancel', 'import.error', 'import.unknown', 'status.all', 'status.owned',
