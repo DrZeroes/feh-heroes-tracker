@@ -10,5 +10,17 @@
   "lang.en": "EN",
   "lang.fr": "FR",
   "theme.toLight": "Light mode",
-  "theme.toDark": "Dark mode"
+  "theme.toDark": "Dark mode",
+  "action.export": "Export",
+  "action.import": "Import",
+  "import.mode": "Import: merge into your current collection?",
+  "import.merge": "Merge",
+  "import.replace": "Replace",
+  "import.cancel": "Cancel",
+  "import.error": "Could not read that file (unknown format).",
+  "import.unknown": "{n} entries are not in the catalogue yet; they are kept.",
+  "status.all": "All",
+  "status.owned": "Owned",
+  "status.missing": "Missing",
+  "status.wanted": "Wanted"
 }

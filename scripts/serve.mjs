@@ -1,6 +1,6 @@
 // scripts/serve.mjs — serveur statique local (racine du repo : hub + jeux). Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,6 +18,11 @@ createServer(async (req, res) => {
     let p = decodeURIComponent(req.url.split('?')[0]);
     if (p === '/' || p.endsWith('/')) p += 'index.html';
     const full = join(ROOT, normalize(p).replace(/^(\.\.[/\\])+/, ''));
+    if ((await stat(full)).isDirectory()) {
+      res.writeHead(301, { location: `${req.url.split('?')[0]}/` });
+      res.end();
+      return;
+    }
     const body = await readFile(full);
     res.writeHead(200, { 'content-type': TYPES[extname(full)] ?? 'application/octet-stream' });
     res.end(body);
