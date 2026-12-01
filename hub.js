@@ -14,6 +14,7 @@ function readLs(key) {
 }
 
 // Traduction avec repli : si la clé n'est pas résolue, on garde le texte de repli.
+const themeLabel = (k) => tr(k, k === 'theme.toLight' ? 'Mode clair' : 'Mode sombre');
 function tr(key, fallback, params) {
   const v = state.t(key, params);
   return v === key ? fallback : v;
@@ -43,8 +44,8 @@ function tile(game) {
   const sub = document.createElement('span');
   sub.className = 'game-sub';
   const n = ownedCount(readLs(game.lsKey), game.field);
-  if (!game.ready) sub.textContent = tr('hub.soon', '');
-  else sub.textContent = n == null ? tr('hub.start', '') : tr('hub.owned', String(n), { n });
+  if (!game.ready) sub.textContent = tr('hub.soon', 'Bientôt');
+  else sub.textContent = n == null ? tr('hub.start', 'Commencer') : tr('hub.owned', String(n), { n });
   el.append(img, name, sub);
   return el;
 }
@@ -55,7 +56,7 @@ function render() {
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = tr(el.dataset.i18n, el.textContent);
   document.title = tr('hub.title', document.title);
   $('#lang-toggle').textContent = tr(state.lang === 'en' ? 'lang.fr' : 'lang.en', state.lang === 'en' ? 'FR' : 'EN');
-  syncThemeButton($('#theme-toggle'), state.t);
+  syncThemeButton($('#theme-toggle'), themeLabel);
   $('#games').replaceChildren(...GAMES.map(tile));
 }
 
@@ -70,7 +71,7 @@ async function main() {
   });
   $('#theme-toggle').addEventListener('click', () => {
     toggleTheme(LS_THEME);
-    syncThemeButton($('#theme-toggle'), state.t);
+    syncThemeButton($('#theme-toggle'), themeLabel);
   });
 
   const [en, fr] = await Promise.all(['en', 'fr'].map(loadDict));
