@@ -77,3 +77,19 @@ test('costumeOptions : doublons numérotés, nom vide → #N', () => {
   ]);
   assert.deepEqual(costumeOptions({}), []);
 });
+test('filtres multiples (boutons) : OU dans une facette, ET entre facettes', async () => {
+  const { selectedValues, toggleValue, CHIP_FACETS, SELECT_FACETS, classIconUrl } = await import('./catalog-view.mjs');
+  assert.deepEqual(CHIP_FACETS, ['classGroup', 'rarity', 'npCard', 'npTarget']);
+  assert.deepEqual(SELECT_FACETS, ['attribute', 'gender']);
+  assert.deepEqual(selectedValues(['5', 4, '', null]), ['5', '4']);
+  assert.deepEqual(selectedValues('arts'), ['arts']);
+  assert.deepEqual(selectedValues(null), []);
+  assert.deepEqual(toggleValue(['5'], 4), ['5', '4']);
+  assert.deepEqual(toggleValue(['5', '4'], '5'), ['4']);
+  assert.deepEqual(toggleValue(undefined, 'arts'), ['arts']);
+  assert.deepEqual(ids(filterServants(S, { filters: { classGroup: ['archer', 'saber'] } })), [11, 10]);
+  assert.deepEqual(ids(filterServants(S, { filters: { classGroup: ['archer', 'saber'], npCard: ['arts'] } })), [10]);
+  assert.deepEqual(ids(filterServants(S, { filters: { rarity: [] } })), [1, 11, 413, 10]);
+  assert.equal(classIconUrl('saber'), 'https://static.atlasacademy.io/JP/ClassIcons/class3_1.png');
+  assert.equal(classIconUrl('nope'), null);
+});

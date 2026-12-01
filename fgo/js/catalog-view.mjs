@@ -18,6 +18,30 @@ export const SORTS = ['id-desc', 'id-asc', 'name', 'rarity'];
 
 export const labelKey = (facet, value) => `${facet}.${value}`;
 
+// Facettes affichées en boutons (sélection multiple) ; les autres restent en listes déroulantes.
+export const CHIP_FACETS = ['classGroup', 'rarity', 'npCard', 'npTarget'];
+export const SELECT_FACETS = FACETS.filter((f) => !CHIP_FACETS.includes(f));
+
+// Icônes de classe Atlas Academy (classId du jeu, cadre doré « 3 »).
+export const CLASS_ICON_IDS = {
+  saber: 1, archer: 2, lancer: 3, rider: 4, caster: 5, assassin: 6, berserker: 7, shielder: 8,
+  ruler: 9, alterEgo: 10, avenger: 11, moonCancer: 23, foreigner: 25, pretender: 28, beast: 33,
+};
+export const classIconUrl = (group) => (CLASS_ICON_IDS[group]
+  ? `https://static.atlasacademy.io/JP/ClassIcons/class3_${CLASS_ICON_IDS[group]}.png` : null);
+
+// Valeur de filtre → liste de chaînes (tableau = sélection multiple ; scalaire = ancien format).
+export function selectedValues(v) {
+  if (Array.isArray(v)) return v.filter((x) => x != null && x !== '').map(String);
+  return v == null || v === '' ? [] : [String(v)];
+}
+
+export function toggleValue(v, value) {
+  const cur = selectedValues(v);
+  const s = String(value);
+  return cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s];
+}
+
 export function facetOptions(list, facet) {
   const present = new Set(list.map((s) => s[facet]).filter((v) => v != null));
   const order = ORDERS[facet] || [];
@@ -46,8 +70,8 @@ export function filterServants(list, {
   return list.filter((s) => {
     if (naOnly && !s.naAvailable) return false;
     for (const f of FACETS) {
-      const v = filters[f];
-      if (v != null && v !== '' && String(s[f]) !== String(v)) return false;
+      const vals = selectedValues(filters[f]);
+      if (vals.length && !vals.includes(String(s[f]))) return false;
     }
     if (!statusOk(String(s.id), status, owned, wanted)) return false;
     return matchesQuery(s, query, ['name', 'illustrator', 'voice']);

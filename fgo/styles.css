@@ -70,3 +70,23 @@
 .about h3 { margin: 0 0 .3rem; }
 .foot { text-align: center; padding: 1rem; font-size: .8rem; color: var(--muted); }
 .foot a { color: inherit; }
+/* panneau de filtres en boutons (classe, rareté, carte, cible) */
+.controls > .filter-panel { flex: 1 1 100%; }
+.filter-panel > summary { cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: .4rem .7rem; font-weight: 600; }
+.filter-count { min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: var(--accent);
+  color: #fff; font-size: .72rem; display: inline-flex; align-items: center; justify-content: center; }
+.chip-legend { margin: .8rem 0 .35rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.chip-group { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.chip-rarity, .chip-npCard, .chip-npTarget { grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.chip-btn { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--border); background: var(--card);
+  color: var(--fg); border-radius: 10px; padding: .45rem .65rem; cursor: pointer; text-align: left; font: inherit; }
+.chip-btn:hover { border-color: var(--accent); }
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.chip-btn img { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; }
+.card-dot { width: 1.2rem; height: 1.2rem; border-radius: 4px; flex: 0 0 auto; }
+.card-dot.np-buster { background: var(--buster); }
+.card-dot.np-arts { background: var(--arts); }
+.card-dot.np-quick { background: var(--quick); }
+.filter-selects { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; }

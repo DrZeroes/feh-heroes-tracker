@@ -14,6 +14,7 @@
   "search.placeholder": "Rechercher nom, illustrateur, voix…",
   "search.placeholderCe": "Rechercher une Craft Essence…",
   "filter.any": "tous",
+  "filter.title": "Filtres",
   "filter.reset": "Réinitialiser les filtres",
   "filter.status": "Statut",
   "filter.server": "Serveur",

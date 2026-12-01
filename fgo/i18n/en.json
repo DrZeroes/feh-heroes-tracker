@@ -14,6 +14,7 @@
   "search.placeholder": "Search name, illustrator, voice…",
   "search.placeholderCe": "Search a Craft Essence…",
   "filter.any": "all",
+  "filter.title": "Filters",
   "filter.reset": "Reset filters",
   "filter.status": "Status",
   "filter.server": "Server",
