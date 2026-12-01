@@ -58,6 +58,8 @@ export function normalizeServant(s, naNames, obtains = new Map(), released = new
     naAvailable: naNames.has(s.collectionNo),
     obtain: obtains.get(s.collectionNo) ?? [],
     releasedJP: released.get(s.collectionNo) ?? null,
+    svtId: s.id ?? null,
+    traits: traitsOf(s.traits),
   };
 }
 
@@ -134,4 +136,13 @@ export function naLagDays(servants, nowIso) {
   const dates = servants.filter((s) => s.naAvailable && s.releasedJP).map((s) => s.releasedJP).sort();
   if (!dates.length) return null;
   return Math.max(0, Math.round((Date.parse(nowIso) - Date.parse(dates.at(-1))) / 86400000));
+}
+
+// Traits Atlas utiles au filtre : on retire ceux déjà couverts par une facette (genre, classe, attribut,
+// alignement, rareté) et les marqueurs techniques.
+const TRAIT_SKIP = new Set(['servant', 'canBeInBattle', 'unknown']);
+export function traitsOf(traits) {
+  const names = (traits || []).map((t) => t?.name).filter((n) => typeof n === 'string'
+    && !TRAIT_SKIP.has(n) && !/^(gender|class|attribute|alignment)[A-Z]/.test(n) && !/StarServant$/.test(n));
+  return [...new Set(names)].sort();
 }

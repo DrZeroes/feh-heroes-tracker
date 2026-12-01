@@ -18,7 +18,7 @@ test('constantes', () => {
   assert.deepEqual(FACETS, ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender', 'obtain']);
   assert.equal(ORDERS.classGroup.length, 15);
   assert.deepEqual(ORDERS.rarity, [5, 4, 3, 2, 1, 0]);
-  assert.deepEqual(SORTS, ['id-desc', 'id-asc', 'name', 'rarity']);
+  assert.deepEqual(SORTS, ['id', 'name', 'rarity', 'release']);
   assert.equal(CE_TYPES.length, 9);
   assert.ok(CE_TYPES.includes('unknown'));
   assert.equal(labelKey('classGroup', 'saber'), 'classGroup.saber');
@@ -112,4 +112,35 @@ test('naRelease : sorti, estimé, imminent, inconnu', async () => {
   assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2024-12-11' }, 700, '2026-12-01'), { status: 'soon', date: '2026-11-11' });
   assert.deepEqual(naRelease({ naAvailable: false, releasedJP: null }, 700, '2026-12-01'), { status: 'unknown', date: null });
   assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2025-06-01' }, null, '2026-12-01'), { status: 'unknown', date: null });
+});
+test('tri clé-sens : N°, nom, rareté, sortie JP (sans date en fin), anciennes valeurs', async () => {
+  const { parseSort } = await import('./catalog-view.mjs');
+  const L = [
+    { id: 1, name: 'Mash', rarity: 4, releasedJP: null },
+    { id: 11, name: 'Emiya', rarity: 4, releasedJP: '2015-07-30' },
+    { id: 413, name: 'Aoko', rarity: 5, releasedJP: '2024-04-26' },
+    { id: 10, name: "d'Eon", rarity: 4, releasedJP: '2015-07-30' },
+  ];
+  assert.deepEqual(parseSort('name'), { key: 'name', dir: 'asc' });
+  assert.deepEqual(parseSort('rarity'), { key: 'rarity', dir: 'desc' });
+  assert.deepEqual(parseSort('nope-asc'), { key: 'id', dir: 'desc' });
+  assert.deepEqual(ids(sortServants(L, 'id-asc')), [1, 10, 11, 413]);
+  assert.deepEqual(ids(sortServants(L, 'rarity-asc')), [1, 10, 11, 413]);
+  assert.deepEqual(ids(sortServants(L, 'release-desc')), [413, 11, 10, 1]);
+  assert.deepEqual(ids(sortServants(L, 'release-asc')), [10, 11, 413, 1]);
+  assert.deepEqual(ids(sortServants(L, 'name-desc')), [1, 11, 10, 413]);
+});
+test('traits : filtre ET, libellés, options par fréquence', async () => {
+  const { traitLabel, traitOptions } = await import('./catalog-view.mjs');
+  const L = [
+    { id: 1, traits: ['dragon', 'king'], naAvailable: true, name: 'a' },
+    { id: 2, traits: ['king'], naAvailable: true, name: 'b' },
+    { id: 3, traits: [], naAvailable: true, name: 'c' },
+  ];
+  assert.deepEqual(ids(filterServants(L, { traits: ['king'] })), [1, 2]);
+  assert.deepEqual(ids(filterServants(L, { traits: ['king', 'dragon'] })), [1]);
+  assert.deepEqual(ids(filterServants(L, { traits: [] })), [1, 2, 3]);
+  assert.equal(traitLabel('weakToEnumaElish'), 'Weak To Enuma Elish');
+  assert.equal(traitLabel('hasSupereffectiveNPAgainstAlignmentGood'), 'Has Supereffective NP Against Alignment Good');
+  assert.deepEqual(traitOptions(L), [{ name: 'king', count: 2 }, { name: 'dragon', count: 1 }]);
 });

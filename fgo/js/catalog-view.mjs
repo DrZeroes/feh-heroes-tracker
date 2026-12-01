@@ -15,7 +15,7 @@ export const CE_TYPES = [
   'normal', 'svtEquipFriendShip', 'svtEquipEvent', 'svtEquipEventReward', 'svtEquipCampaign',
   'svtEquipChocolate', 'svtEquipExp', 'svtEquipManaExchange', 'unknown',
 ];
-export const SORTS = ['id-desc', 'id-asc', 'name', 'rarity'];
+export const SORTS = ['id', 'name', 'rarity', 'release']; // clés de tri (sens : DEFAULT_DIR, inversable)
 
 export const labelKey = (facet, value) => `${facet}.${value}`;
 
@@ -66,10 +66,12 @@ const statusOk = (id, status, owned, wanted) => {
 };
 
 export function filterServants(list, {
-  filters = {}, query = '', status = 'all', naOnly = true, owned = new Set(), wanted = new Set(),
+  filters = {}, query = '', status = 'all', naOnly = true, owned = new Set(), wanted = new Set(), traits = [],
 } = {}) {
+  const wantTraits = (traits || []).filter(Boolean);
   return list.filter((s) => {
     if (naOnly && !s.naAvailable) return false;
+    if (wantTraits.length && !wantTraits.every((tr) => (s.traits || []).includes(tr))) return false; // ET entre traits
     for (const f of FACETS) {
       const vals = selectedValues(filters[f]);
       const own = Array.isArray(s[f]) ? s[f].map(String) : [String(s[f])]; // facette multivaluée (obtain)
@@ -80,15 +82,40 @@ export function filterServants(list, {
   });
 }
 
-const SORT_FNS = {
-  'id-desc': (a, b) => b.id - a.id,
-  'id-asc': (a, b) => a.id - b.id,
-  name: (a, b) => a.name.localeCompare(b.name) || a.id - b.id,
-  rarity: (a, b) => b.rarity - a.rarity || b.id - a.id,
+// Tri « clé-sens » : id | name | rarity | release, asc | desc. Anciennes valeurs 'name' / 'rarity' acceptées.
+const SORT_KEYS = {
+  id: (a, b) => a.id - b.id,
+  name: (a, b) => a.name.localeCompare(b.name),
+  rarity: (a, b) => a.rarity - b.rarity,
+  release: (a, b) => String(a.releasedJP || '').localeCompare(String(b.releasedJP || '')),
 };
+export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc', release: 'desc' };
+
+export function parseSort(sort) {
+  const [key, dir] = String(sort || '').split('-');
+  if (!SORT_KEYS[key]) return { key: 'id', dir: 'desc' };
+  return { key, dir: dir === 'asc' || dir === 'desc' ? dir : DEFAULT_DIR[key] };
+}
 
 export function sortServants(list, sort = 'id-desc') {
-  return list.slice().sort(SORT_FNS[sort] || SORT_FNS['id-desc']);
+  const { key, dir } = parseSort(sort);
+  const sign = dir === 'asc' ? 1 : -1;
+  const undated = (s) => (key === 'release' && !s.releasedJP ? 1 : 0); // sans date : toujours en fin
+  return list.slice().sort((a, b) => undated(a) - undated(b)
+    || sign * SORT_KEYS[key](a, b) || sign * (a.id - b.id));
+}
+
+// Libellé lisible d'un trait Atlas (camelCase → mots) et liste des traits présents, par fréquence.
+export function traitLabel(name) {
+  const words = String(name).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+export function traitOptions(list) {
+  const count = new Map();
+  for (const s of list) for (const tr of s.traits || []) count.set(tr, (count.get(tr) || 0) + 1);
+  return [...count].map(([name, n]) => ({ name, count: n }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
 export function filterCes(list, {
