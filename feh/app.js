@@ -1,5 +1,5 @@
 // app.js - câblage DOM du catalogue (lecture seule). Module ES, chemins relatifs.
-import { resolveLang, makeTranslator } from './js/i18n.mjs';
+import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
 import {
   colorHex, classIconPath, moveIconPath, imageCandidates, shortOrigin, displayRarity,
 } from './js/hero-media.mjs';
@@ -1847,14 +1847,19 @@ function setLang(lang) {
 }
 
 async function main() {
-  const [heroesRes, enRes, frRes, manRes, dexRes] = await Promise.all([
+  const [heroesRes, enRes, frRes, manRes, dexRes, cEnRes, cFrRes] = await Promise.all([
     fetch('data/heroes.json'), fetch('i18n/en.json'), fetch('i18n/fr.json'),
     fetch('data/locale-fr.manual.json').catch(() => null),
     fetch('data/hero-dex.json').catch(() => null),
+    fetch('../shared/i18n/en.json').catch(() => null),
+    fetch('../shared/i18n/fr.json').catch(() => null),
   ]);
   const catalog = await heroesRes.json();
   state.heroes = catalog.heroes || [];
-  state.dicts = { en: await enRes.json(), fr: await frRes.json() };
+  const common = { en: {}, fr: {} };
+  try { if (cEnRes && cEnRes.ok) common.en = await cEnRes.json(); } catch { /* ignore */ }
+  try { if (cFrRes && cFrRes.ok) common.fr = await cFrRes.json(); } catch { /* ignore */ }
+  state.dicts = mergeDicts(common, { en: await enRes.json(), fr: await frRes.json() });
   try { state.frManual = manRes && manRes.ok ? await manRes.json() : {}; } catch { state.frManual = {}; }
   try {
     const dex = dexRes && dexRes.ok ? await dexRes.json() : {};

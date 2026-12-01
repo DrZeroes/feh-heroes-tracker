@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveLang, makeTranslator } from './i18n.mjs';
+import { resolveLang, makeTranslator, mergeDicts } from './i18n.mjs';
 
 test('resolveLang : stored valide gagne', () => {
   assert.equal(resolveLang('fr', ['en-US'], ['en', 'fr']), 'fr');
@@ -23,4 +23,19 @@ test('makeTranslator : clé primaire, fallback en, puis clé brute', () => {
 test('makeTranslator : interpolation {param}', () => {
   const t = makeTranslator({ en: { n: '{count} heroes' } }, 'en');
   assert.equal(t('n', { count: 42 }), '42 heroes');
+});
+test('mergeDicts : la couche suivante écrase, les autres clés restent', () => {
+  const common = { en: { a: 'A', b: 'B' }, fr: { a: 'A-fr' } };
+  const game = { en: { b: 'B2', c: 'C' } };
+  assert.deepEqual(mergeDicts(common, game), {
+    en: { a: 'A', b: 'B2', c: 'C' },
+    fr: { a: 'A-fr' },
+  });
+});
+test('mergeDicts : couches absentes ignorées, entrées non modifiées', () => {
+  const common = { en: { a: 'A' } };
+  const out = mergeDicts(common, null, undefined);
+  assert.deepEqual(out, { en: { a: 'A' } });
+  out.en.a = 'X';
+  assert.equal(common.en.a, 'A');
 });

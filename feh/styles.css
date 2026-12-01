@@ -43,6 +43,7 @@ body { margin: 0; background: var(--bg); color: var(--fg);
 .brand .tagline { font-size: .8rem; color: var(--muted); }
 .lang { border: 1px solid var(--border); background: var(--card); color: var(--fg);
   border-radius: 8px; padding: .35rem .6rem; cursor: pointer; font-weight: 600; }
+a.lang { text-decoration: none; display: inline-block; }
 
 .controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
   padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
