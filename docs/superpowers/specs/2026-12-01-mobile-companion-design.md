@@ -43,7 +43,7 @@ Calculateur de matériaux (ascension / skills) · Command Codes · Mystic Codes 
     theme.mjs               → thème clair/sombre (clé passée en paramètre)
     collection-io.mjs       → export (download JSON), import (lecture fichier, choix remplacer/fusionner)
     stats-bars.mjs          → barres de complétion CSS génériques (distribution → DOM)
-    controls.mjs            → barre recherche / tri / bouton reset réutilisable
+    controls.mjs            → barre recherche / tri / bouton reset réutilisable (créé au Plan 2, pour FGO ; FEH garde sa toolbar)
     base.css                → variables, topbar, onglets, cartes, barres (commun aux deux jeux)
     i18n/en.json  fr.json   → chaînes communes (export, import, thème, statuts, hub)
 /feh/                       → TOUT l'existant FEH déplacé : index.html app.js styles.css js/ data/ assets/ i18n/ scripts/
