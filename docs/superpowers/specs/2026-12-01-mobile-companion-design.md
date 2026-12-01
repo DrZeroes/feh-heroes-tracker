@@ -88,48 +88,68 @@ Endpoints (exports statiques, mis à jour par Atlas à chaque maintenance) :
 
 | Fichier | Usage |
 |---|---|
-| `export/JP/nice_servant_lang_en.json` | catalogue servants complet, champs riches (classe, carte NP, attribut, alignement, genre, illustrateur, doubleur, costumes, images) |
-| `export/NA/basic_servant.json` | ensemble des `collectionNo` sortis en NA → `naAvailable` |
-| `export/JP/nice_equip_lang_en.json` | Craft Essences |
-| `export/NA/basic_equip.json` | CE sortis en NA |
+| `export/JP/nice_servant_lore_lang_en.json` (~96 Mo) | catalogue servants complet : classe, rareté, attribut, genre, deck `cards`, NP, traits (alignements), `profile.illustrator` / `profile.cv` / `profile.costume`, images |
+| `export/NA/basic_servant.json` (~0,5 Mo) | `collectionNo` sortis en NA → `naAvailable` + **nom officiel NA** |
+| `export/JP/basic_equip_lang_en.json` (~0,8 Mo) | Craft Essences |
+| `export/NA/basic_equip.json` (~0,6 Mo) | CE sortis en NA → `naAvailable` + nom officiel NA |
 
-- `fetch-fgo.mjs` : `fetch` natif Node 20, `User-Agent` explicite, retry back-off (max 5), aucune pause nécessaire (fichiers statiques).
-- Les exports `nice_*` sont volumineux (dizaines de Mo) : lecture en mémoire acceptable en Action ; on n'écrit que les champs retenus.
-- **Première tâche du plan** : télécharger une fois les 4 fichiers, vérifier les noms de champs réels et figer le mapping de §5.2 dans `lib/normalize.mjs` + tests sur un échantillon fixe (fixtures réduites commitées dans `fgo/scripts/fixtures/`).
-- Filtres d'entrée : garder `type ∈ {normal, heroine}` (exclut ennemis / servants de quête), `collectionNo > 0`. CE : `collectionNo > 0`, **toutes conservées** (y compris CE de bond / commémoratives) ; leur type Atlas est stocké brut dans `ceType` et sert de filtre UI.
+> Vérifié sur les vrais exports le 2026-12-01 : `nice_servant_lang_en` (sans « lore ») **n'a pas** de `profile` (ni illustrateur, ni doubleur, ni costumes) → on prend la version `lore`. `NA/nice_servant_lang_en` n'existe pas (404). 491 entrées JP dont 474 `normal` + 1 `heroine` + 12 `enemyCollectionDetail` ; NA : 429 servants.
+
+- `fetch-fgo.mjs` : `fetch` natif Node 20, `User-Agent` explicite, retry back-off (max 5), timeout 120 s par fichier, aucune pause nécessaire (fichiers statiques).
+- Lecture en mémoire du fichier lore (~96 Mo) acceptable en Action ; on n'écrit que les champs retenus.
+- Fixtures réduites tirées des vrais exports, commitées : `fgo/scripts/fixtures/atlas-sample.json` (`servantsJP`, `servantsNA`, `cesJP`, `cesNA` ; servants 1, 10, 11, 83, 377, 413, 444 ; CE 1, 2, 191, 2683).
+- Filtres d'entrée : garder `type ∈ {normal, heroine}` (exclut `enemyCollectionDetail`), `collectionNo > 0`. CE : `collectionNo > 0`, **toutes conservées** (y compris CE de bond / commémoratives) ; leur `flag` Atlas est stocké brut dans `ceType` (`normal`, `svtEquipFriendShip`, `svtEquipChocolate`, `svtEquipEvent`, `svtEquipCampaign`, `svtEquipEventReward`, `svtEquipExp`, `svtEquipManaExchange`, …) et sert de filtre UI.
+- **Nom** : nom NA officiel si le servant / la CE existe en NA, sinon le nom `lang_en` de JP (qui peut rester en japonais pour les tout derniers servants / CE : accepté).
+
+Mapping Atlas → catalogue (figé dans `fgo/scripts/lib/normalize.mjs`) :
+
+| Atlas | Catalogue |
+|---|---|
+| carte `"1"` / `"2"` / `"3"` | `arts` / `buster` / `quick` |
+| `noblePhantasms[0].card` | `npCard` |
+| `noblePhantasms[0].effectFlags[0]` : `attackEnemyAll` / `attackEnemyOne` / `support` | `npTarget` : `aoe` / `st` / `support` |
+| `cards` (5 cartes du deck) | `deck` (ex. `["quick","arts","arts","buster","buster"]`) — sert à colorer `card1..5` |
+| `className` commençant par `beast`, `unBeast` ou `uOlgaMarie` | `classGroup: "beast"` (autres : `classGroup = className`) |
+| traits `alignmentLawful`… | `alignments: ["lawful", …]` (minuscules, ordre Atlas) |
+| `gender` `female` / `male` / autre (`unknown`) | `female` / `male` / `other` |
+| `extraAssets.faces.ascension["1"]` | `image` |
+| `extraAssets.charaGraph.ascension["1"]` | `imageFull` |
+| `profile.costume` `{ "<battleCharaId>": { shortName } }` | `costumes: [{ id: <battleCharaId>, name: shortName }]` |
 
 ### 5.2 `fgo/data/servants.json` (généré)
 
 ```json
 {
   "generatedAt": "2026-12-01T00:00:00Z",
-  "source": "Atlas Academy exports (JP nice_servant_lang_en + NA basic_servant)",
-  "count": 400,
+  "source": "Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant)",
+  "count": 475,
   "servants": [
     {
       "id": 1,
       "name": "Mash Kyrielight",
       "className": "shielder",
+      "classGroup": "shielder",
       "rarity": 4,
       "attribute": "earth",
+      "deck": ["quick", "arts", "arts", "buster", "buster"],
       "npCard": "arts",
       "npTarget": "support",
       "alignments": ["lawful", "good"],
       "gender": "female",
-      "illustrator": "…",
-      "voice": "…",
-      "costumes": [{ "id": 100130, "name": "…" }],
-      "image": "https://static.atlasacademy.io/…/status/…",
-      "imageFull": "https://static.atlasacademy.io/…/charagraph/…",
+      "illustrator": "Takashi Takeuchi",
+      "voice": "Rie Takahashi",
+      "costumes": [{ "id": 800130, "name": "Swimsuit of Everlasting Summer" }],
+      "image": "https://static.atlasacademy.io/JP/Faces/f_8001000.png",
+      "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/800100/800100a@1.png",
       "naAvailable": true
     }
   ]
 }
 ```
 
-- `id` = `collectionNo` (clé primaire, aussi clé de la collection). Ordre de sortie = `collectionNo` (monotone dans le jeu) → tri « récents » = `id` desc.
-- `className` : valeur Atlas en minuscules (`saber, archer, lancer, rider, caster, assassin, berserker, shielder, ruler, avenger, alterEgo, moonCancer, foreigner, pretender, beast`, …). Classes rares regroupées sous « Extra » dans le filtre si besoin d'espace ; valeur brute conservée.
-- `npCard` ∈ `buster|arts|quick` ; `npTarget` ∈ `st|aoe|support` (dérivé de la fonction du NP ; servants à NP changeant : valeur de base).
+- `id` = `collectionNo` (clé primaire, aussi clé de la collection). Ordre de sortie = `collectionNo` (monotone dans le jeu) → tri « récents » = `id` desc. Le fichier est trié par `id` croissant.
+- `className` : valeur Atlas brute (affichage) ; `classGroup` : facette de filtre (§5.1). Ordre des facettes : `saber, archer, lancer, rider, caster, assassin, berserker, shielder, ruler, avenger, alterEgo, moonCancer, foreigner, pretender, beast`.
+- `npCard` ∈ `buster|arts|quick` ; `npTarget` ∈ `st|aoe|support` (premier NP de la liste Atlas = NP de base).
 - `gender` normalisé `female|male|other`.
 - Images en **hotlink** CDN Atlas (comme FEH) ; `<img loading="lazy">` + tuile de repli (pastille classe + rareté).
 - `servants.overrides.json` : même mécanique `patch` / `add` que FEH.
@@ -137,9 +157,11 @@ Endpoints (exports statiques, mis à jour par Atlas à chaque maintenance) :
 ### 5.3 `fgo/data/ces.json` (généré)
 
 ```json
-{ "generatedAt": "…", "count": 1500,
-  "ces": [ { "id": 1, "name": "Tenacity", "rarity": 1, "ceType": "…", "image": "…", "naAvailable": true } ] }
+{ "generatedAt": "…", "source": "Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)", "count": 2722,
+  "ces": [ { "id": 1, "name": "Tenacity", "rarity": 1, "ceType": "normal",
+             "image": "https://static.atlasacademy.io/JP/Faces/f_94000100.png", "naAvailable": true } ] }
 ```
+Trié par `id` croissant. Filtre d'entrée : `type === "servantEquip"` et `collectionNo > 0`.
 
 ---
 
@@ -220,7 +242,7 @@ Objectif : pouvoir exporter sa Chaldéa au format de **fategc.com** (Servant Pro
 - **Import** : le bouton Importer détecte le format (`typeof version === 'string' && version.startsWith('fategc-')`). Pour fategc :
   - profil utilisé = **toujours le premier** ; avertissement s'il y en a plusieurs.
   - chaque `servants[]` → notre servant (18 champs fategc bornés ; `ascension`/`grails`/`costumes`/`date` conservés s'il existait déjà, sinon défauts).
-  - goals du set `selectedGoalSetId` → `goal` des servants correspondants (goal d'un servant non possédé → ignoré + compté dans l'avertissement).
+  - goals du set `selectedGoalSetId` → `goal` des servants correspondants. Un goal d'un servant **non possédé** (cas réel : servant 16 dans l'export d'exemple) est gardé tel quel dans `collection.fategc.orphanGoals` et réémis à l'export (sauf si ce servant est entre-temps possédé avec son propre `goal`).
   - tout le JSON importé, **sans** `servants` ni le goal set sélectionné, est stocké dans `collection.fategc` → l'inventaire, le nom, le code ami, les autres goal sets survivent à un aller-retour.
   - mêmes choix remplacer / fusionner que l'import natif (sur la section `servants`).
 - Module pur, testé : `fgo/js/fategc.mjs` — `isFategc(json) → boolean`, `toFategc(collection, now = Date.now()) → object`, `fromFategc(json, current) → { collection, warnings: string[] }`. Test d'aller-retour sur l'export réel (anonymisé : `name`, `friendCode` remplacés) commité en fixture `fgo/js/fixtures/fategc-sample.json`.
