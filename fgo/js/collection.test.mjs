@@ -116,3 +116,9 @@ test('ownedIds : Set de chaînes', () => {
   const c = addServant(addServant(emptyCollection(), 1), 413);
   assert.deepEqual([...ownedIds(c)].sort(), ['1', '413']);
 });
+test('SERVANT_DEFAULTS.costumes gelé, chaque servant a son propre tableau', () => {
+  assert.ok(Object.isFrozen(SERVANT_DEFAULTS.costumes));
+  const c = addServant(addServant(emptyCollection(), 1), 2);
+  assert.notEqual(c.servants['1'].costumes, c.servants['2'].costumes);
+  assert.notEqual(c.servants['1'].costumes, SERVANT_DEFAULTS.costumes);
+});

@@ -33,7 +33,7 @@ export function fromFategc(json, current = null) {
 
   const goalSets = profile.goalSets || [];
   const selectedId = profile.selectedGoalSetId ?? goalSets[0]?.id ?? 1;
-  const selected = goalSets.find((g) => g.id === selectedId);
+  const selected = goalSets.find((g) => String(g.id) === String(selectedId));
   const orphanGoals = [];
   for (const g of selected?.goals || []) {
     const id = String(g.id);

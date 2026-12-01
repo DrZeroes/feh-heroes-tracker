@@ -103,3 +103,10 @@ test('toFategc : goal orphelin remplacé si le servant est désormais possédé 
   assert.deepEqual(goals.map((g) => g.id), [16]);
   assert.equal(goals[0].level, 90);
 });
+test('fromFategc : selectedGoalSetId en chaîne → même set, pas de doublon à l\'export', () => {
+  const j = clone(sample);
+  j.profiles[0].selectedGoalSetId = '1';
+  const { collection } = fromFategc(j);
+  assert.deepEqual(collection.fategc.orphanGoals.map((g) => g.id), [16]);
+  assert.equal(toFategc(collection, 1).profiles[0].goalSets.length, 1);
+});

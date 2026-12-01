@@ -18,7 +18,7 @@ const BOUNDS = {
 
 export const SERVANT_DEFAULTS = Object.freeze({
   ...Object.fromEntries(FATEGC_FIELDS.map((f) => [f, BOUNDS[f][2]])),
-  ascension: 0, grails: 0, costumes: [], date: null, goal: null,
+  ascension: 0, grails: 0, costumes: Object.freeze([]), date: null, goal: null,
 });
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
