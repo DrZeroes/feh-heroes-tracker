@@ -13,6 +13,24 @@ function readLs(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 
+// Traduction avec repli : si la clé n'est pas résolue, on garde le texte de repli.
+function tr(key, fallback, params) {
+  const v = state.t(key, params);
+  return v === key ? fallback : v;
+}
+
+// Charge un dictionnaire ; en cas d'échec, journalise une fois et renvoie {}.
+async function loadDict(lang) {
+  try {
+    const r = await fetch(`shared/i18n/${lang}.json`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (err) {
+    console.error(`hub: impossible de charger ${lang}.json`, err);
+    return {};
+  }
+}
+
 function tile(game) {
   const el = document.createElement(game.ready ? 'a' : 'div');
   el.className = `game-tile${game.ready ? '' : ' is-soon'}`;
@@ -21,35 +39,29 @@ function tile(game) {
   img.src = `shared/icons/${game.id}.svg`;
   img.alt = '';
   const name = document.createElement('strong');
-  name.textContent = state.t(`game.${game.id}`);
+  name.textContent = tr(`game.${game.id}`, game.id.toUpperCase());
   const sub = document.createElement('span');
   sub.className = 'game-sub';
   const n = ownedCount(readLs(game.lsKey), game.field);
-  if (!game.ready) sub.textContent = state.t('hub.soon');
-  else sub.textContent = n == null ? state.t('hub.start') : state.t('hub.owned', { n });
+  if (!game.ready) sub.textContent = tr('hub.soon', '');
+  else sub.textContent = n == null ? tr('hub.start', '') : tr('hub.owned', String(n), { n });
   el.append(img, name, sub);
   return el;
 }
 
 function render() {
   document.documentElement.lang = state.lang;
-  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = state.t(el.dataset.i18n);
-  document.title = state.t('hub.title');
-  $('#lang-toggle').textContent = state.t(state.lang === 'en' ? 'lang.fr' : 'lang.en');
+  // Sans traduction résolue, le texte statique de index.html est conservé.
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = tr(el.dataset.i18n, el.textContent);
+  document.title = tr('hub.title', document.title);
+  $('#lang-toggle').textContent = tr(state.lang === 'en' ? 'lang.fr' : 'lang.en', state.lang === 'en' ? 'FR' : 'EN');
   syncThemeButton($('#theme-toggle'), state.t);
   $('#games').replaceChildren(...GAMES.map(tile));
 }
 
 async function main() {
-  const [en, fr] = await Promise.all(
-    ['en', 'fr'].map((l) => fetch(`shared/i18n/${l}.json`).then((r) => r.json())),
-  );
-  state.dicts = mergeDicts({ en, fr });
-  state.lang = resolveLang(readLs(LS_LANG), navigator.languages || [navigator.language], SUPPORTED);
-  state.t = makeTranslator(state.dicts, state.lang);
+  // Listeners et thème d'abord : ils fonctionnent même si les dictionnaires échouent.
   restoreTheme(LS_THEME);
-  render();
-
   $('#lang-toggle').addEventListener('click', () => {
     state.lang = state.lang === 'en' ? 'fr' : 'en';
     state.t = makeTranslator(state.dicts, state.lang);
@@ -60,6 +72,12 @@ async function main() {
     toggleTheme(LS_THEME);
     syncThemeButton($('#theme-toggle'), state.t);
   });
+
+  const [en, fr] = await Promise.all(['en', 'fr'].map(loadDict));
+  state.dicts = mergeDicts({ en, fr });
+  state.lang = resolveLang(readLs(LS_LANG), navigator.languages || [navigator.language], SUPPORTED);
+  state.t = makeTranslator(state.dicts, state.lang);
+  render();
 }
 
 main();
