@@ -153,35 +153,77 @@ Clé `localStorage` : **`fgo-collection-v1`** (versionnage par le champ `version
   "updated": "YYYY-MM-DD",
   "servants": {
     "<id>": {
-      "np": 1, "level": 1, "ascension": 0, "grails": 0,
-      "skills": [1, 1, 1], "appends": [0, 0, 0],
-      "bond": 0, "fouAtk": 0, "fouHp": 0,
-      "costumes": [], "date": null
+      "level": 1, "npLevel": 1, "bond": 0, "hpFou": 0, "atkFou": 0,
+      "skill1": 1, "skill2": 1, "skill3": 1,
+      "append1": 0, "append2": 0, "append3": 0, "append4": 0, "append5": 0,
+      "card1": 0, "card2": 0, "card3": 0, "card4": 0, "card5": 0,
+      "ascension": 0, "grails": 0, "costumes": [], "date": null,
+      "goal": null
     }
   },
   "wanted": { "<id>": { "priority": "high|normal", "note": "" } },
-  "ces": { "<id>": { "mlb": false, "copies": 1 } }
+  "ces": { "<id>": { "mlb": false, "copies": 1 } },
+  "fategc": null
 }
 ```
+
+Les noms de champs des servants reprennent **exactement** ceux de fategc.com (§6.1), pour que la conversion soit directe. `ascension`, `grails`, `costumes`, `date` sont propres à notre appli.
 
 Bornes (validées par `fgo/js/collection.mjs`, valeurs hors bornes ramenées dans les bornes) :
 
 | Champ | Bornes |
 |---|---|
-| `np` | 1–5 |
+| `npLevel` | 1–5 |
+| `level` | 1–120 |
+| `skill1..3` | 1–10 |
+| `append1..5` | 0–10 (0 = non débloqué) |
+| `card1..5` | 0–500, par pas de 20 (amélioration des cartes de commande Buster/Arts/Quick… dans l'ordre du deck du servant) |
+| `bond` | 0–15 |
+| `hpFou` / `atkFou` | 0–2000 (fous dorés inclus) |
 | `ascension` | 0–4 |
 | `grails` | 0–10 (palingenèse) |
-| `level` | 1–120 |
-| `skills[i]` | 1–10 |
-| `appends[i]` | 0–10 (0 = non débloqué) |
-| `bond` | 0–15 |
-| `fouAtk` / `fouHp` | 0–2000 (fous dorés inclus) |
 | `costumes` | ids présents dans `servant.costumes` |
+| `goal` | `null` ou objet aux mêmes champs fategc (`level`, `npLevel`, `bond`, `hpFou`, `atkFou`, `skill1..3`, `append1..5`, `card1..5`) = objectif de progression |
 | `ces[id].copies` | ≥ 1 ; `mlb` booléen |
 
 - Ajout d'un servant possédé → valeurs par défaut ci-dessus.
 - Import : remplacer ou fusionner (fusion = l'import gagne par id) ; ids inconnus du catalogue gardés + avertissement (comme FEH).
-- Module pur, testé : `addServant`, `removeServant`, `setServantField`, `setWanted`, `setWantedPriority`, `setWantedNote`, `setCe`, `removeCe`, `migrateFgoCollection`.
+- Module pur, testé : `addServant`, `removeServant`, `setServantField`, `setGoal`, `setWanted`, `setWantedPriority`, `setWantedNote`, `setCe`, `removeCe`, `migrateFgoCollection`.
+
+### 6.1 Compatibilité fategc.com (export / import)
+
+Objectif : pouvoir exporter sa Chaldéa au format de **fategc.com** (Servant Progression Manager) et l'importer là-bas, et inversement importer un export fategc. Le format n'est pas documenté par le site ; il est déduit d'un export réel (`fategc-user-data.json`, version `fategc-0.6.0`) :
+
+```json
+{ "version": "fategc-0.6.0",
+  "profiles": [ { "id": 1, "name": "…", "friendCode": "…", "server": "NA",
+      "servants": [ { "id": 413, "level": 112, "npLevel": 3, "bond": 12, "hpFou": 960, "atkFou": 870,
+                      "skill1": 3, "skill2": 4, "skill3": 6,
+                      "append1": 6, "append2": 4, "append3": 10, "append4": 0, "append5": 0,
+                      "card1": 80, "card2": 240, "card3": 0, "card4": 120, "card5": 120 } ],
+      "servantSort": [],
+      "goalSets": [ { "id": 1, "name": "Default Goal Set", "goals": [ { "id": 16, "level": 79, "…": "mêmes champs" } ] } ],
+      "selectedGoalSetId": 1,
+      "inventory": { "<itemId>": 30 },
+      "deductMaterialsOnUpdate": false, "createdAt": 1796118967197, "updatedAt": 1796120447887 } ],
+  "gssr": "{…json en chaîne…}",
+  "whats-new": 2 }
+```
+
+- `servants[].id` = **`collectionNo` Atlas** (1 = Mash) = notre `id`.
+- Source : fategc s'appuie lui-même sur Atlas Academy + FGO Fandom Wiki (page Credit du site), donc mêmes `id`.
+- **Bouton « Exporter pour fategc »** (topbar FGO) → télécharge `fategc-user-data.json` :
+  - `servants` ← chaque servant possédé, **uniquement** les 18 champs fategc (nos champs propres sont omis), triés par `id`.
+  - `goalSets` ← un set `{ id: 1, name: "Default Goal Set", goals }` où `goals` = servants ayant un `goal` (`{ id, ...goal }`).
+  - Le reste (`name`, `friendCode`, `server`, `inventory`, autres `goalSets`, `servantSort`, `gssr`, `whats-new`, `createdAt`…) vient du bloc **`fategc`** mémorisé lors du dernier import fategc ; à défaut, valeurs neutres : `name: "Chaldea"`, `friendCode: ""`, `server: "NA"`, `inventory: {}`, `servantSort: []`, `selectedGoalSetId: 1`, `deductMaterialsOnUpdate: false`, `createdAt`/`updatedAt` = maintenant, `gssr` absent, `whats-new` absent.
+  - `version` = celle du dernier import fategc, sinon `"fategc-0.6.0"`.
+- **Import** : le bouton Importer détecte le format (`typeof version === 'string' && version.startsWith('fategc-')`). Pour fategc :
+  - profil utilisé = **toujours le premier** ; avertissement s'il y en a plusieurs.
+  - chaque `servants[]` → notre servant (18 champs fategc bornés ; `ascension`/`grails`/`costumes`/`date` conservés s'il existait déjà, sinon défauts).
+  - goals du set `selectedGoalSetId` → `goal` des servants correspondants (goal d'un servant non possédé → ignoré + compté dans l'avertissement).
+  - tout le JSON importé, **sans** `servants` ni le goal set sélectionné, est stocké dans `collection.fategc` → l'inventaire, le nom, le code ami, les autres goal sets survivent à un aller-retour.
+  - mêmes choix remplacer / fusionner que l'import natif (sur la section `servants`).
+- Module pur, testé : `fgo/js/fategc.mjs` — `isFategc(json) → boolean`, `toFategc(collection, now = Date.now()) → object`, `fromFategc(json, current) → { collection, warnings: string[] }`. Test d'aller-retour sur l'export réel (anonymisé : `name`, `friendCode` remplacés) commité en fixture `fgo/js/fixtures/fategc-sample.json`.
 
 ---
 
@@ -197,12 +239,12 @@ Même squelette que FEH : topbar (export, import, thème, langue, retour hub), o
 - Pagination par lots de 60 (comme FEH).
 
 ### 7.2 Chaldéa (`#/chaldea`)
-- Liste des servants possédés, mêmes filtres/tri, édition inline des champs principaux (NP, ascension, niveau, skills, appends, bond), bouton retirer (confirm).
+- Liste des servants possédés, mêmes filtres/tri, édition inline des champs principaux (`npLevel`, ascension, niveau, skills, appends, bond), bouton retirer (confirm).
 
 ### 7.3 Stats (`#/stats`)
 - Total possédés / catalogue (respecte le filtre serveur) + %.
 - Jauges de complétion par **classe**, **rareté**, **attribut**, **carte NP**.
-- Compteurs : NP5, skills 10/10/10, appends 10/10/10 (au moins un append débloqué compté à part), bond 15, servants palingénésés (`grails > 0`), niveau 120.
+- Compteurs : NP5, skills 10/10/10, appends 1–3 à 10/10/10, append 4 et 5 débloqués (compteurs séparés), cartes de commande à 500 sur les 5 cartes, bond 15, servants palingénésés (`grails > 0`), niveau 120.
 - Timeline obtentions par mois (`date`).
 - Wishlist : voulus, dont manquants, par priorité.
 - CE : possédées / total, MLB.
