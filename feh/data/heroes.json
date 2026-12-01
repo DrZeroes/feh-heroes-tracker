@@ -1,8 +1,62 @@
 {
-  "generatedAt": "2026-10-18T10:25:16.291Z",
+  "generatedAt": "2026-11-02T14:03:23.601Z",
   "source": "feheroes.fandom.com Cargo API (Units + UnitStats + LegendaryHero + MythicHero + SummoningAvailability)",
-  "count": 1427,
+  "count": 1428,
   "heroes": [
+    {
+      "id": "Hector Of Strength",
+      "name": "Hector",
+      "title": "Of Strength",
+      "titleFr": null,
+      "person": "Hector",
+      "color": "v",
+      "weapon": "axe",
+      "move": "armored",
+      "gender": "male",
+      "origin": "Fire Emblem: The Blazing Blade,Fire Emblem Engage",
+      "origins": [
+        "Fire Emblem: The Blazing Blade",
+        "Fire Emblem Engage"
+      ],
+      "category": "emblem",
+      "properties": [
+        "emblem"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "萩谷薫",
+      "actorEn": [
+        "Patrick Seitz"
+      ],
+      "actorJp": [
+        "鳥海浩輔"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/f/fd/Hector_Of_Strength_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/2/24/Hector_Of_Strength_Face.webp",
+      "releaseDate": "2026-10-30",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1428,
+      "stats": {
+        "base": [
+          27,
+          11,
+          3,
+          11,
+          11
+        ],
+        "growth": [
+          65,
+          90,
+          30,
+          90,
+          80
+        ]
+      }
+    },
     {
       "id": "Dimitri Dual Idealists",
       "name": "Dimitri",
@@ -390,7 +444,7 @@
       "name": "Eshmel",
       "title": "Pale Raven Herald",
       "titleFr": null,
-      "person": "Eshmel F",
+      "person": "Eshmel Type B",
       "color": "b",
       "weapon": "lance",
       "move": "infantry",
@@ -1753,7 +1807,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "野間崇史",
       "actorEn": [
@@ -2782,7 +2836,8 @@
       ],
       "category": "standard",
       "properties": [
-        "fallen"
+        "fallen",
+        "notRandomized"
       ],
       "blessing": null,
       "poolRarity": 5,
@@ -2890,7 +2945,8 @@
       ],
       "category": "standard",
       "properties": [
-        "fallen"
+        "fallen",
+        "notRandomized"
       ],
       "blessing": null,
       "poolRarity": 5,
@@ -22850,10 +22906,11 @@
       "origins": [
         "Fire Emblem Engage"
       ],
-      "category": "special",
+      "category": "tempest",
       "properties": [
         "special",
-        "hat"
+        "hat",
+        "tempest"
       ],
       "blessing": null,
       "poolRarity": null,
@@ -23337,10 +23394,11 @@
       "origins": [
         "Fire Emblem: Three Houses"
       ],
-      "category": "special",
+      "category": "tempest",
       "properties": [
         "special",
-        "hat"
+        "hat",
+        "tempest"
       ],
       "blessing": null,
       "poolRarity": null,
@@ -24002,9 +24060,10 @@
       "origins": [
         "Fire Emblem: Three Houses"
       ],
-      "category": "special",
+      "category": "tempest",
       "properties": [
-        "special"
+        "special",
+        "tempest"
       ],
       "blessing": null,
       "poolRarity": null,
