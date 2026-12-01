@@ -1906,7 +1906,7 @@ async function main() {
   });
 
   $('#export-btn').addEventListener('click', () => {
-    downloadJson(withUpdated(state.collection), 'ma-collection.json');
+    downloadJson(withUpdated(state.collection), 'ma-collection-feh.json');
   });
 
   $('#import-btn').addEventListener('click', () => $('#import-file').click());

@@ -133,7 +133,7 @@
   "import.replace": "Remplacer",
   "import.merge": "Fusionner",
   "import.unknown": "{n} id(s) de héros inconnus conservés tels quels.",
-  "import.error": "Fichier illisible. Est-ce bien un ma-collection.json valide ?",
+  "import.error": "Fichier illisible. Est-ce bien un ma-collection-feh.json valide ?",
   "nav.catalogue": "Catalogue",
   "nav.caserne": "Ma caserne",
   "nav.stats": "Stats",
