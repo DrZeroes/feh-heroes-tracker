@@ -15,7 +15,7 @@ export const CE_TYPES = [
   'normal', 'svtEquipFriendShip', 'svtEquipEvent', 'svtEquipEventReward', 'svtEquipCampaign',
   'svtEquipChocolate', 'svtEquipExp', 'svtEquipManaExchange', 'unknown',
 ];
-export const SORTS = ['id', 'name', 'rarity', 'release']; // clés de tri (sens : DEFAULT_DIR, inversable)
+export const SORTS = ['id', 'name', 'rarity']; // clés de tri (sens : DEFAULT_DIR, inversable)
 
 export const labelKey = (facet, value) => `${facet}.${value}`;
 
@@ -82,14 +82,13 @@ export function filterServants(list, {
   });
 }
 
-// Tri « clé-sens » : id | name | rarity | release, asc | desc. Anciennes valeurs 'name' / 'rarity' acceptées.
+// Tri « clé-sens » : id | name | rarity, asc | desc. Anciennes valeurs 'name' / 'rarity' acceptées.
 const SORT_KEYS = {
   id: (a, b) => a.id - b.id,
   name: (a, b) => a.name.localeCompare(b.name),
   rarity: (a, b) => a.rarity - b.rarity,
-  release: (a, b) => String(a.releasedJP || '').localeCompare(String(b.releasedJP || '')),
 };
-export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc', release: 'desc' };
+export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc' };
 
 export function parseSort(sort) {
   const [key, dir] = String(sort || '').split('-');
@@ -100,9 +99,7 @@ export function parseSort(sort) {
 export function sortServants(list, sort = 'id-desc') {
   const { key, dir } = parseSort(sort);
   const sign = dir === 'asc' ? 1 : -1;
-  const undated = (s) => (key === 'release' && !s.releasedJP ? 1 : 0); // sans date : toujours en fin
-  return list.slice().sort((a, b) => undated(a) - undated(b)
-    || sign * SORT_KEYS[key](a, b) || sign * (a.id - b.id));
+  return list.slice().sort((a, b) => sign * SORT_KEYS[key](a, b) || sign * (a.id - b.id));
 }
 
 // Libellé lisible d'un trait Atlas (camelCase → mots) et liste des traits présents, par fréquence.

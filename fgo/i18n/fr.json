@@ -200,7 +200,6 @@
   "release.unknown": "Inconnue",
   "about.releaseNote": "Les dates de sortie JP viennent des données de l'appli Chaldea. Pour un servant pas encore sorti en NA, la date NA est une estimation : date JP + le décalage NA actuel ({days} jours).",
   "sort.id": "N°",
-  "sort.release": "Sortie JP",
   "filter.trait": "Traits",
   "filter.traitAdd": "Ajouter un trait…",
   "filter.traitRemove": "Retirer {trait}",

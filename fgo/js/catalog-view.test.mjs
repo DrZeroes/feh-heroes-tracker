@@ -18,7 +18,7 @@ test('constantes', () => {
   assert.deepEqual(FACETS, ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender', 'obtain']);
   assert.equal(ORDERS.classGroup.length, 15);
   assert.deepEqual(ORDERS.rarity, [5, 4, 3, 2, 1, 0]);
-  assert.deepEqual(SORTS, ['id', 'name', 'rarity', 'release']);
+  assert.deepEqual(SORTS, ['id', 'name', 'rarity']);
   assert.equal(CE_TYPES.length, 9);
   assert.ok(CE_TYPES.includes('unknown'));
   assert.equal(labelKey('classGroup', 'saber'), 'classGroup.saber');
@@ -113,7 +113,7 @@ test('naRelease : sorti, estimé, imminent, inconnu', async () => {
   assert.deepEqual(naRelease({ naAvailable: false, releasedJP: null }, 700, '2026-12-01'), { status: 'unknown', date: null });
   assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2025-06-01' }, null, '2026-12-01'), { status: 'unknown', date: null });
 });
-test('tri clé-sens : N°, nom, rareté, sortie JP (sans date en fin), anciennes valeurs', async () => {
+test('tri clé-sens : N°, nom, rareté, anciennes valeurs', async () => {
   const { parseSort } = await import('./catalog-view.mjs');
   const L = [
     { id: 1, name: 'Mash', rarity: 4, releasedJP: null },
@@ -126,8 +126,7 @@ test('tri clé-sens : N°, nom, rareté, sortie JP (sans date en fin), anciennes
   assert.deepEqual(parseSort('nope-asc'), { key: 'id', dir: 'desc' });
   assert.deepEqual(ids(sortServants(L, 'id-asc')), [1, 10, 11, 413]);
   assert.deepEqual(ids(sortServants(L, 'rarity-asc')), [1, 10, 11, 413]);
-  assert.deepEqual(ids(sortServants(L, 'release-desc')), [413, 11, 10, 1]);
-  assert.deepEqual(ids(sortServants(L, 'release-asc')), [10, 11, 413, 1]);
+  assert.deepEqual(parseSort('release-desc'), { key: 'id', dir: 'desc' }, 'ancien tri retiré → N°');
   assert.deepEqual(ids(sortServants(L, 'name-desc')), [1, 11, 10, 413]);
 });
 test('traits : filtre ET, libellés, options par fréquence', async () => {

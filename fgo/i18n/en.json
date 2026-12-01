@@ -200,7 +200,6 @@
   "release.unknown": "Unknown",
   "about.releaseNote": "JP release dates come from the Chaldea app data. For a servant not yet on NA, the NA date is an estimate: JP date + the current NA gap ({days} days).",
   "sort.id": "No.",
-  "sort.release": "JP release",
   "filter.trait": "Traits",
   "filter.traitAdd": "Add a trait…",
   "filter.traitRemove": "Remove {trait}",
