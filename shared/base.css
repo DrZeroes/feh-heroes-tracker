@@ -1,0 +1,56 @@
+/* shared/base.css — variables de thème + chrome commun (topbar, onglets, jauges) au hub et aux jeux. */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f8; --fg: #1b1b1f; --muted: #5b5b66; --card: #fff;
+  --border: #e2e2e8; --accent: #3b6fd4; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --owned: #3fae52;
+  --star-3: #4f7bc4; --star-4: #6f7a8c; --star-5: #c88a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151519; --fg: #ececf0; --muted: #9a9aa6; --card: #1f1f26;
+    --border: #32323c; --accent: #6f9bff; --shadow: 0 1px 3px rgba(0,0,0,.4);
+    --star-3: #7aa2ff; --star-4: #a6b0c0; --star-5: #e8ab3e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151519; --fg: #ececf0; --muted: #9a9aa6; --card: #1f1f26;
+  --border: #32323c; --accent: #6f9bff; --shadow: 0 1px 3px rgba(0,0,0,.4);
+  --star-3: #7aa2ff; --star-4: #a6b0c0; --star-5: #e8ab3e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.topbar { display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 5; }
+.brand strong { display: block; font-size: 1rem; }
+.brand .tagline { font-size: .8rem; color: var(--muted); }
+.lang { border: 1px solid var(--border); background: var(--card); color: var(--fg);
+  border-radius: 8px; padding: .35rem .6rem; cursor: pointer; font-weight: 600; }
+a.lang { text-decoration: none; display: inline-block; }
+/* topbar right cluster */
+.topbar-right { display: flex; align-items: center; gap: .4rem; margin-left: auto; flex-wrap: wrap;
+  justify-content: flex-end; }
+.tabs { display: flex; gap: .25rem; padding: .4rem 1rem 0; border-bottom: 1px solid var(--border);
+  overflow-x: auto; }
+.tab { border: 1px solid transparent; border-bottom: none; background: transparent; color: var(--muted);
+  padding: .45rem .8rem; border-radius: 8px 8px 0 0; cursor: pointer; font: inherit; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--fg); border-color: var(--border); background: var(--card); font-weight: 600; }
+
+.stat-block { margin: 1rem; }
+.stat-block h3 { margin: 0 0 .5rem; font-size: .95rem; }
+details.stat-block > summary { margin: 0 0 .5rem; font-size: .95rem; font-weight: 700;
+  cursor: pointer; user-select: none; list-style: none; display: flex; align-items: center; gap: .4rem; }
+details.stat-block > summary::-webkit-details-marker { display: none; }
+details.stat-block > summary::before { content: "▸"; color: var(--muted); font-size: .8rem; }
+details.stat-block[open] > summary::before { content: "▾"; }
+details.stat-block:not([open]) > summary { margin-bottom: 0; }
+.bar-row { display: grid; grid-template-columns: 7rem 1fr auto; gap: .5rem; align-items: center;
+  font-size: .82rem; margin: .2rem 0; }
+.bar { height: .8rem; border-radius: 4px; background: color-mix(in srgb, var(--accent) 30%, var(--card));
+  position: relative; overflow: hidden; }
+.bar > i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+.bar-row .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* stats: completed gauge */
+.bar > i.done { background: var(--owned, #3fae52); }

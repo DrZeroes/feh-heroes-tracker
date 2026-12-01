@@ -1,4 +1,4 @@
-// js/i18n.mjs - résolution de langue + fabrique de traducteur. Pur, sans DOM.
+// shared/i18n.mjs - résolution de langue, traducteur, fusion de dictionnaires. Pur, sans DOM.
 
 export function resolveLang(stored, navigatorLanguages = [], supported = ['en', 'fr']) {
   if (supported.includes(stored)) return stored;
@@ -21,4 +21,16 @@ export function makeTranslator(dicts, lang, fallbackLang = 'en') {
     }
     return s;
   };
+}
+
+// Fusionne des couches { lang: { key: string } } ; les couches suivantes l'emportent.
+export function mergeDicts(...layers) {
+  const out = {};
+  for (const layer of layers) {
+    if (!layer) continue;
+    for (const [lang, dict] of Object.entries(layer)) {
+      out[lang] = { ...(out[lang] || {}), ...dict };
+    }
+  }
+  return out;
 }

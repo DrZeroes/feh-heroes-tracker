@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { collectIconSpecs } from './lib/wiki-assets.mjs';
 
 const FILEPATH = 'https://feheroes.fandom.com/wiki/Special:FilePath';
-const UA = 'feh-collection-tracker/1.0 (+https://github.com/DrZeroes/feh-heroes-tracker) icon fetch';
+const UA = 'feh-collection-tracker/1.0 (+https://github.com/DrZeroes/mobile-companion) icon fetch';
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function exists(p) {

@@ -133,7 +133,7 @@
   "import.replace": "Replace",
   "import.merge": "Merge",
   "import.unknown": "{n} unknown hero id(s) kept as-is.",
-  "import.error": "Could not read that file. Is it a valid ma-collection.json?",
+  "import.error": "Could not read that file. Is it a valid ma-collection-feh.json?",
   "nav.catalogue": "Catalogue",
   "nav.caserne": "My Barracks",
   "nav.stats": "Stats",

@@ -1,5 +1,8 @@
 // app.js - câblage DOM du catalogue (lecture seule). Module ES, chemins relatifs.
-import { resolveLang, makeTranslator } from './js/i18n.mjs';
+import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
+import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
+import { mergeSections, unknownIds, withUpdated, downloadJson, readJsonFile } from '../shared/collection-io.mjs';
+import { barBlock as sharedBarBlock } from '../shared/stats-bars.mjs';
 import {
   colorHex, classIconPath, moveIconPath, imageCandidates, shortOrigin, displayRarity,
 } from './js/hero-media.mjs';
@@ -28,10 +31,11 @@ const LS_LANG = 'feh-lang';
 const LS_PREFS = 'feh-catalog-prefs';
 const LS_THEME = 'feh-theme';
 const LS_COLLECTION = 'feh-collection-v1';
+const COLLECTION_SECTIONS = ['owned', 'wanted', 'manuals'];
 const LS_VIEW = 'feh-view';
 const VIEWS = ['catalogue', 'caserne', 'stats', 'wishlist', 'manuels', 'about'];
 const STATUSES = ['all', 'owned', 'missing', 'wanted'];
-const GH_REPO = 'DrZeroes/feh-heroes-tracker';
+const GH_REPO = 'DrZeroes/mobile-companion';
 const APP_VERSION = '0.3.0';
 
 const $ = (sel) => document.querySelector(sel);
@@ -161,19 +165,7 @@ function applyStaticI18n() {
   $('#lang-toggle').textContent = state.t(state.lang === 'en' ? 'lang.fr' : 'lang.en');
 }
 
-function effectiveDark() {
-  const t = document.documentElement.dataset.theme;
-  if (t === 'dark') return true;
-  if (t === 'light') return false;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-function applyThemeButton() {
-  const dark = effectiveDark();
-  const btn = $('#theme-toggle');
-  btn.textContent = dark ? '☀️' : '🌙';
-  btn.setAttribute('aria-label', state.t(dark ? 'theme.toLight' : 'theme.toDark'));
-  btn.title = btn.getAttribute('aria-label');
-}
+function applyThemeButton() { syncThemeButton($('#theme-toggle'), state.t); }
 
 function buildFilterControls() {
   const facets = buildFacetOptions(state.heroes);
@@ -898,44 +890,17 @@ function caserneCard(hero, unit, idx, total) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
   return el;
 }
-// rows: { label, owned, total }  -> jauge de complétion (pleine à 100 % = owned === total)
-//       { label, count }          -> barre relative au max du bloc
+// Jauges de stats (shared/stats-bars.mjs) ; l'état ouvert/fermé est mémorisé par titre.
 function barBlock(titleKey, rows) {
-  const b = document.createElement('details');
-  b.className = 'stat-block';
-  b.open = !state.statsClosed.includes(titleKey);
-  b.addEventListener('toggle', () => {
-    const set = new Set(state.statsClosed);
-    if (b.open) set.delete(titleKey); else set.add(titleKey);
-    state.statsClosed = [...set];
-    writePrefs();
+  return sharedBarBlock(state.t(titleKey), rows, {
+    open: !state.statsClosed.includes(titleKey),
+    onToggle: (isOpen) => {
+      const set = new Set(state.statsClosed);
+      if (isOpen) set.delete(titleKey); else set.add(titleKey);
+      state.statsClosed = [...set];
+      writePrefs();
+    },
   });
-  const h = document.createElement('summary');
-  h.textContent = state.t(titleKey);
-  b.appendChild(h);
-  const max = Math.max(1, ...rows.map((r) => r.count ?? 0));
-  for (const r of rows) {
-    const ratio = r.owned != null
-      ? (r.total ? r.owned / r.total : 0)
-      : (r.count ?? 0) / max;
-    const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
-    const row = document.createElement('div');
-    row.className = 'bar-row';
-    const label = document.createElement('span');
-    label.textContent = r.label;
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    const fill = document.createElement('i');
-    fill.style.width = `${pct}%`;
-    if (r.owned != null && r.total && r.owned >= r.total) fill.classList.add('done');
-    bar.appendChild(fill);
-    const num = document.createElement('span');
-    num.className = 'num';
-    num.textContent = r.owned != null ? `${r.owned} / ${r.total}` : String(r.count ?? 0);
-    row.append(label, bar, num);
-    b.appendChild(row);
-  }
-  return b;
 }
 
 function renderStats() {
@@ -1847,14 +1812,19 @@ function setLang(lang) {
 }
 
 async function main() {
-  const [heroesRes, enRes, frRes, manRes, dexRes] = await Promise.all([
+  const [heroesRes, enRes, frRes, manRes, dexRes, cEnRes, cFrRes] = await Promise.all([
     fetch('data/heroes.json'), fetch('i18n/en.json'), fetch('i18n/fr.json'),
     fetch('data/locale-fr.manual.json').catch(() => null),
     fetch('data/hero-dex.json').catch(() => null),
+    fetch('../shared/i18n/en.json').catch(() => null),
+    fetch('../shared/i18n/fr.json').catch(() => null),
   ]);
   const catalog = await heroesRes.json();
   state.heroes = catalog.heroes || [];
-  state.dicts = { en: await enRes.json(), fr: await frRes.json() };
+  const common = { en: {}, fr: {} };
+  try { if (cEnRes && cEnRes.ok) common.en = await cEnRes.json(); } catch { /* ignore */ }
+  try { if (cFrRes && cFrRes.ok) common.fr = await cFrRes.json(); } catch { /* ignore */ }
+  state.dicts = mergeDicts(common, { en: await enRes.json(), fr: await frRes.json() });
   try { state.frManual = manRes && manRes.ok ? await manRes.json() : {}; } catch { state.frManual = {}; }
   try {
     const dex = dexRes && dexRes.ok ? await dexRes.json() : {};
@@ -1868,9 +1838,7 @@ async function main() {
   state.lang = resolveLang(stored, navigator.languages || [navigator.language], SUPPORTED);
   state.t = makeTranslator(state.dicts, state.lang);
 
-  let storedTheme = null;
-  try { storedTheme = localStorage.getItem(LS_THEME); } catch { /* ignore */ }
-  if (storedTheme === 'dark' || storedTheme === 'light') document.documentElement.dataset.theme = storedTheme;
+  restoreTheme(LS_THEME);
 
   $('#search').value = state.query;
   $('#group-toggle').checked = state.group;
@@ -1892,9 +1860,7 @@ async function main() {
 
   $('#lang-toggle').addEventListener('click', () => setLang(state.lang === 'en' ? 'fr' : 'en'));
   $('#theme-toggle').addEventListener('click', () => {
-    const next = effectiveDark() ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(LS_THEME, next); } catch { /* ignore */ }
+    toggleTheme(LS_THEME);
     applyThemeButton();
   });
   $('#search').addEventListener('input', (e) => { state.query = e.target.value; writePrefs(); recompute(); });
@@ -1940,15 +1906,7 @@ async function main() {
   });
 
   $('#export-btn').addEventListener('click', () => {
-    const out = { ...state.collection, updated: new Date().toISOString().slice(0, 10) };
-    const blob = new Blob([`${JSON.stringify(out, null, 2)}\n`], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ma-collection.json';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(a.href);
+    downloadJson(withUpdated(state.collection), 'ma-collection-feh.json');
   });
 
   $('#import-btn').addEventListener('click', () => $('#import-file').click());
@@ -1958,29 +1916,16 @@ async function main() {
     if (!file) return;
     let incoming;
     try {
-      incoming = migrateCollection(JSON.parse(await file.text()));
+      incoming = migrateCollection(await readJsonFile(file));
     } catch { alert(state.t('import.error')); return; }
     const merge = window.confirm(`${state.t('import.mode')}\n\nOK = ${state.t('import.merge')} / Annuler = ${state.t('import.replace')}`);
-    if (merge) {
-      state.collection = migrateCollection({
-        ...state.collection,
-        owned: { ...state.collection.owned, ...incoming.owned },
-        wanted: { ...state.collection.wanted, ...incoming.wanted },
-        manuals: { ...state.collection.manuals, ...incoming.manuals },
-      });
-    } else {
-      state.collection = incoming;
-    }
+    state.collection = merge
+      ? migrateCollection(mergeSections(state.collection, incoming, COLLECTION_SECTIONS))
+      : incoming;
     saveCollection();
     const catalogIds = new Set(state.heroes.map((h) => h.id));
-    const unknownIds = new Set(
-      [
-        ...Object.keys(state.collection.owned),
-        ...Object.keys(state.collection.wanted),
-        ...Object.keys(state.collection.manuals),
-      ].filter((id) => !catalogIds.has(id)),
-    );
-    if (unknownIds.size) alert(state.t('import.unknown', { n: unknownIds.size }));
+    const unknown = unknownIds(state.collection, COLLECTION_SECTIONS, catalogIds);
+    if (unknown.size) alert(state.t('import.unknown', { n: unknown.size }));
     updateCollectionCount();
     renderView();
   });

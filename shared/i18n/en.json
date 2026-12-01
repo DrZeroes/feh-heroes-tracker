@@ -1,0 +1,14 @@
+{
+  "hub.title": "My mobile games companion",
+  "hub.tagline": "Collection trackers for my mobile games",
+  "hub.start": "Start",
+  "hub.owned": "{n} owned",
+  "hub.soon": "Coming soon",
+  "game.feh": "Fire Emblem Heroes",
+  "game.fgo": "Fate/Grand Order",
+  "nav.home": "← Games",
+  "lang.en": "EN",
+  "lang.fr": "FR",
+  "theme.toLight": "Light mode",
+  "theme.toDark": "Dark mode"
+}
