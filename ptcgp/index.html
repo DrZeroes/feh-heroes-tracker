@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PTCGP Companion</title>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong data-i18n="app.title">PTCGP Companion</strong>
+      <span class="tagline" data-i18n="app.tagline">Suivi de collection Pokémon TCG Pocket</span>
+    </div>
+    <div class="topbar-right">
+      <a href="../" class="lang" data-i18n="nav.home">← Jeux</a>
+      <button id="export-btn" type="button" class="lang" data-i18n="action.export">Exporter</button>
+      <button id="import-btn" type="button" class="lang" data-i18n="action.import">Importer</button>
+      <button id="sheet-btn" type="button" class="lang" data-i18n="action.importSheet">Importer mon Google Sheet</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+      <button id="theme-toggle" type="button" class="lang" aria-label="theme">🌓</button>
+      <button id="lang-toggle" type="button" class="lang" aria-label="language">EN</button>
+    </div>
+  </header>
+
+  <nav id="tabs" class="tabs" aria-label="views">
+    <button type="button" class="tab" data-view="catalogue" data-i18n="nav.catalogue">Cartes</button>
+    <button type="button" class="tab" data-view="sets" data-i18n="nav.sets">Extensions</button>
+    <button type="button" class="tab" data-view="stats" data-i18n="nav.stats">Stats</button>
+    <button type="button" class="tab" data-view="wishlist" data-i18n="nav.wishlist">Wishlist</button>
+    <button type="button" class="tab" data-view="about" data-i18n="nav.about">À propos</button>
+  </nav>
+
+  <p id="load-error" class="load-error" data-i18n="error.catalog" hidden>Impossible de charger le catalogue de cartes.</p>
+  <main id="view" class="view"></main>
+
+  <aside id="detail" class="detail" hidden>
+    <button id="detail-close" type="button" class="detail-close" data-i18n="detail.close">Fermer</button>
+    <div id="detail-body"></div>
+  </aside>
+
+  <footer class="foot">
+    <a href="https://github.com/DrZeroes/mobile-companion">github.com/DrZeroes/mobile-companion</a>
+    · <span data-i18n="about.fanSite">Site de fan non officiel.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
