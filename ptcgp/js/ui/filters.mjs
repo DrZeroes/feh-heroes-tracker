@@ -17,9 +17,14 @@ function segmented(items, current, onPick, label) {
   return group;
 }
 
+function setTitle(ctx, code) {
+  const s = ctx.state.setByCode.get(code);
+  return s ? (ctx.state.lang === 'en' ? s.name.en : s.name.fr) : code;
+}
+
 function chipLabel(ctx, facet, value) {
   const { t, state } = ctx;
-  if (facet === 'set') { const s = state.setByCode.get(value); return s ? `${value} · ${state.lang === 'en' ? s.name.en : s.name.fr}` : value; }
+  if (facet === 'set') { const s = state.setByCode.get(value); return value; }
   if (facet === 'pack') return value;
   return t(`${facet}.${value}`);
 }
@@ -62,16 +67,27 @@ export function filterBar(ctx, prefs, onChange) {
   panel.append(h('summary', {}, h('span', { text: t('filter.title') }), h('span', { class: 'filter-arrows', 'aria-hidden': 'true', text: '⇅' })));
   const chosenSets = selectedValues(prefs.filters.set);
   for (const f of CHIP_FACETS) {
+    if (f === 'pack' && !chosenSets.length) continue;
     const pool = f === 'pack' && chosenSets.length ? state.cards.filter((c) => chosenSets.includes(c.set)) : state.cards;
     const values = facetOptions(pool, f, state.sets);
     if (!values.length) continue;
     const group = h('div', { class: `chip-group chip-${f}` });
     for (const v of values) {
-      const btn = h('button', { type: 'button', class: 'chip-btn', 'aria-pressed': String(selectedValues(prefs.filters[f]).includes(v)) },
+      const btn = h('button', { type: 'button', class: 'chip-btn', title: f === 'set' ? setTitle(ctx, v) : null, 'aria-pressed': String(selectedValues(prefs.filters[f]).includes(v)) },
         h('span', { text: chipLabel(ctx, f, v) }));
       btn.addEventListener('click', () => {
         prefs.filters[f] = toggleValue(prefs.filters[f], v);
-        if (f === 'set') { onChange(true); return; } // les boosters proposés dépendent des extensions
+        if (f === 'set') { // les boosters proposés dépendent des extensions : on purge les packs devenus invisibles
+          const sel = selectedValues(prefs.filters.set);
+          if (!sel.length) delete prefs.filters.pack;
+          else {
+            const offered = facetOptions(state.cards.filter((c) => sel.includes(c.set)), 'pack', state.sets);
+            const kept = selectedValues(prefs.filters.pack).filter((p) => offered.includes(p));
+            if (kept.length) prefs.filters.pack = kept; else delete prefs.filters.pack;
+          }
+          onChange(true);
+          return;
+        }
         btn.setAttribute('aria-pressed', String(selectedValues(prefs.filters[f]).includes(v)));
         onChange(false);
       });

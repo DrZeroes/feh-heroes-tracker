@@ -17,14 +17,6 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
-export function portrait(src, alt, fallbackText, cls = 'portrait') {
-  const fallback = () => h('div', { class: `fallback ${cls}`, text: fallbackText });
-  if (!src) return fallback();
-  const img = h('img', { class: cls, loading: 'lazy', alt, src });
-  img.addEventListener('error', () => img.replaceWith(fallback()), { once: true });
-  return img;
-}
-
 export function selectEl(options, value, onChange, attrs = {}) {
   const s = h('select', attrs, options.map((o) => h('option', { value: o.value, text: o.label })));
   s.value = value ?? '';
@@ -37,18 +29,6 @@ export function numberInput(value, { min, max, step = 1, label }, onChange) {
   i.value = value ?? '';
   i.addEventListener('change', () => onChange(i.value, i));
   return i;
-}
-
-const UI_BOUNDS = {
-  level: [1, 120, 1], npLevel: [1, 5, 1], bond: [0, 15, 1], hpFou: [0, 2000, 10], atkFou: [0, 2000, 10],
-  skill: [1, 10, 1], append: [0, 10, 1], card: [0, 500, 20], ascension: [0, 4, 1], grails: [0, 10, 1],
-};
-export const boundsOf = (field) => UI_BOUNDS[field] ?? UI_BOUNDS[field.replace(/\d+$/, '')];
-
-export function fieldInput(field, value, labelText, onChange) {
-  const [min, max, step] = boundsOf(field);
-  return h('label', { class: 'field' }, h('span', { text: labelText }),
-    numberInput(value, { min, max, step, label: labelText }, onChange));
 }
 
 export function pagedGrid(container, items, renderItem, moreLabel, page = 60) {
@@ -65,12 +45,4 @@ export function pagedGrid(container, items, renderItem, moreLabel, page = 60) {
   container.append(grid, more);
   step();
   return grid;
-}
-
-export const stars = (n) => (n > 0 ? '★'.repeat(n) : '0★');
-
-// 'YYYY-MM-DD' → date lisible dans la langue courante (month: 'long' + year pour une estimation).
-export function formatDate(iso, lang, opts = { day: 'numeric', month: 'long', year: 'numeric' }) {
-  if (!iso) return '';
-  try { return new Intl.DateTimeFormat(lang, { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)); } catch { return iso; }
 }

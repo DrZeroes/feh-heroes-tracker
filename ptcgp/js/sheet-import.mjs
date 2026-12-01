@@ -56,13 +56,16 @@ export async function importSheet({ url, setCodes, fetchImpl = globalThis.fetch,
   const cards = {};
   const missingTabs = [];
   let read = 0;
+  let first = true;
   for (const code of setCodes) {
     let res;
     try {
       res = await fetchImpl(csvUrl(id, tabNameFor(code)));
     } catch {
-      throw new Error('sheet.network');
+      // navigateur : un tableur privé redirige vers accounts.google.com sans CORS → fetch lève une TypeError
+      throw new Error(first ? 'sheet.unreachable' : 'sheet.network');
     }
+    first = false;
     if (!res.ok) { missingTabs.push(code); continue; }
     const text = await res.text();
     if (/^\s*(<!doctype|<html)/i.test(text)) throw new Error('sheet.private');
@@ -73,6 +76,7 @@ export async function importSheet({ url, setCodes, fetchImpl = globalThis.fetch,
       if (row.count > 0) cards[row.id] = Math.min(99, row.count);
     }
   }
+  if (read === 0) throw new Error('sheet.empty');
   const unknown = Object.keys(cards).filter((k) => !catalogIds.has(k)).length;
   return { cards, missingTabs, read, unknown };
 }

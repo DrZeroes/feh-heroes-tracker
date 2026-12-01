@@ -59,5 +59,14 @@ test('importSheet : erreurs', async () => {
   const html = async () => ({ ok: true, status: 200, text: async () => '<!DOCTYPE html><html>login</html>' });
   await assert.rejects(importSheet({ url: `https://docs.google.com/spreadsheets/d/${ID}/`, setCodes: ['A1'], fetchImpl: html }), /sheet\.private/);
   const down = async () => { throw new Error('offline'); };
-  await assert.rejects(importSheet({ url: `https://docs.google.com/spreadsheets/d/${ID}/`, setCodes: ['A1'], fetchImpl: down }), /sheet\.network/);
+  await assert.rejects(importSheet({ url: `https://docs.google.com/spreadsheets/d/${ID}/`, setCodes: ['A1'], fetchImpl: down }), /sheet\.unreachable/);
+});
+test('importSheet : échec réseau sur un onglet suivant → sheet.network', async () => {
+  let n = 0;
+  const f = async () => { n += 1; if (n > 1) throw new Error('offline'); return { ok: true, status: 200, text: async () => fx.A1 }; };
+  await assert.rejects(importSheet({ url: `https://docs.google.com/spreadsheets/d/${ID}/`, setCodes: ['A1', 'B4b'], fetchImpl: f }), /sheet\.network/);
+});
+test('importSheet : aucun onglet lisible → sheet.empty', async () => {
+  const f = async () => ({ ok: false, status: 400, text: async () => '' });
+  await assert.rejects(importSheet({ url: `https://docs.google.com/spreadsheets/d/${ID}/`, setCodes: ['A1', 'B4b'], fetchImpl: f }), /sheet\.empty/);
 });

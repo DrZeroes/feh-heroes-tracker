@@ -27,7 +27,7 @@ test('clés dynamiques', () => {
     'stage.basic', 'stage.stage1', 'stage.stage2', ...SORTS.map((s) => `sort.${s}`),
     ...['catalogue', 'sets', 'stats', 'wishlist', 'about'].map((v) => `nav.${v}`),
     'status.all', 'status.owned', 'status.missing', 'status.wanted',
-    'sheet.badUrl', 'sheet.private', 'sheet.network', 'priority.high', 'priority.normal',
+    'sheet.badUrl', 'sheet.private', 'sheet.network', 'sheet.unreachable', 'sheet.empty', 'priority.high', 'priority.normal',
   ]), []);
 });
 test('valeurs réelles du catalogue libellées', () => {

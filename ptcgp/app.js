@@ -23,7 +23,7 @@ const VIEWS = Object.keys(VIEW_MODULES);
 const $ = (sel) => document.querySelector(sel);
 
 const defaultPrefs = () => ({
-  catalogue: { query: '', filters: {}, status: 'all', sort: 'id-asc', panelOpen: true },
+  catalogue: { query: '', filters: {}, status: 'all', sort: 'id-asc', panelOpen: false },
   wishlist: { missingOnly: false },
 });
 
@@ -82,6 +82,7 @@ function applyStaticI18n() {
   document.documentElement.lang = state.lang;
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = state.t(el.dataset.i18n);
   $('#lang-toggle').textContent = state.t(state.lang === 'en' ? 'lang.fr' : 'lang.en');
+  $('#sheet-btn').title = state.t('action.importSheet');
   syncThemeButton($('#theme-toggle'), state.t);
 }
 
@@ -144,12 +145,13 @@ async function onImportSheet() {
   try {
     res = await importSheet({ url, setCodes: state.sets.map((s) => s.code), catalogIds: new Set(state.byId.keys()) });
   } catch (err) {
-    alert(t(['sheet.badUrl', 'sheet.private', 'sheet.network'].includes(err.message) ? err.message : 'sheet.network'));
+    alert(t(['sheet.badUrl', 'sheet.private', 'sheet.network', 'sheet.unreachable', 'sheet.empty'].includes(err.message) ? err.message : 'sheet.network'));
     return;
   } finally {
     btn.disabled = false;
-    btn.textContent = t('action.importSheet');
+    btn.textContent = t('action.importSheetShort');
   }
+  if (Object.keys(res.cards).length === 0) { alert(t('sheet.empty')); return; }
   const merge = askMerge(t);
   ctx.save(applySheetImport(state.collection, res.cards, merge));
   const msgs = [t('sheet.done', { cards: Object.keys(res.cards).length, read: res.read })];
