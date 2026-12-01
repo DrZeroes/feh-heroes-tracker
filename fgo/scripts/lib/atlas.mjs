@@ -14,6 +14,14 @@ export async function fetchExport(path, {
 } = {}) {
   const url = `${ATLAS_BASE}/${path}`;
   let attempt = 0;
+  // Échec réseau (fetch ou lecture du corps) : back-off puis retry, ou échec après maxRetries.
+  const backOffOrThrow = async (err) => {
+    attempt += 1;
+    if (attempt > maxRetries) {
+      throw new Error(`Atlas network failure on ${path} after ${maxRetries} retries: ${err.message}`);
+    }
+    await sleepImpl(pauseMs * 2 ** attempt);
+  };
   for (;;) {
     let res;
     try {
@@ -22,11 +30,7 @@ export async function fetchExport(path, {
         signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (err) {
-      attempt += 1;
-      if (attempt > maxRetries) {
-        throw new Error(`Atlas network failure on ${path} after ${maxRetries} retries: ${err.message}`);
-      }
-      await sleepImpl(pauseMs * 2 ** attempt);
+      await backOffOrThrow(err);
       continue;
     }
     if (!res.ok) {
@@ -38,7 +42,13 @@ export async function fetchExport(path, {
       }
       throw new Error(`Atlas HTTP ${res.status} on ${path}`);
     }
-    const body = await res.json();
+    let body;
+    try {
+      body = await res.json();
+    } catch (err) {
+      await backOffOrThrow(err);
+      continue;
+    }
     if (!Array.isArray(body)) throw new Error(`Atlas unexpected payload on ${path} (not an array)`);
     return body;
   }

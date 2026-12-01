@@ -51,3 +51,28 @@ test('fetchExport : réponse non tableau → échec', async () => {
     /unexpected payload.*x\.json/,
   );
 });
+test('fetchExport : corps illisible (json() rejette) puis succès → retry', async () => {
+  const seq = [
+    { ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } },
+    ok([1]),
+  ];
+  let n = 0;
+  const sleeps = [];
+  const out = await fetchExport('x.json', {
+    fetchImpl: async () => seq[n++], sleepImpl: async (ms) => { sleeps.push(ms); }, pauseMs: 10,
+  });
+  assert.deepEqual(out, [1]);
+  assert.equal(n, 2);
+  assert.equal(sleeps.length, 1);
+});
+test('fetchExport : TimeoutError de fetch → retry puis échec', async () => {
+  let n = 0;
+  await assert.rejects(
+    fetchExport('x.json', {
+      fetchImpl: async () => { n += 1; throw Object.assign(new Error('The operation was aborted due to timeout'), { name: 'TimeoutError' }); },
+      sleepImpl: noSleep, maxRetries: 1,
+    }),
+    /network failure.*x\.json.*timeout/,
+  );
+  assert.equal(n, 2);
+});
