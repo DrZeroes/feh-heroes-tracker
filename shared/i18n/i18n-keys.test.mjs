@@ -9,6 +9,9 @@ const REQUIRED = [
   'hub.title', 'hub.tagline', 'hub.start', 'hub.owned', 'hub.soon',
   'game.feh', 'game.fgo', 'nav.home',
   'lang.en', 'lang.fr', 'theme.toLight', 'theme.toDark',
+  'action.export', 'action.import', 'import.mode', 'import.merge', 'import.replace',
+  'import.cancel', 'import.error', 'import.unknown', 'status.all', 'status.owned',
+  'status.missing', 'status.wanted',
 ];
 
 test('shared en.json contient les clés communes', () => {

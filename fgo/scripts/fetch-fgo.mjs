@@ -1,0 +1,133 @@
+// fgo/scripts/fetch-fgo.mjs - régénère fgo/data/servants.json + ces.json depuis Atlas Academy.
+// Usage : node fgo/scripts/fetch-fgo.mjs
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fetchExport } from './lib/atlas.mjs';
+import { buildServants, buildCes, obtainMap, releaseMap, naLagDays } from './lib/normalize.mjs';
+
+export const EXPORTS = {
+  servantsJP: 'JP/nice_servant_lore_lang_en.json',
+  servantsNA: 'NA/basic_servant.json',
+  cesJP: 'JP/basic_equip_lang_en.json',
+  cesNA: 'NA/basic_equip.json',
+};
+const SOURCE_SERVANTS = 'Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant) + Chaldea (chaldea-center/chaldea-data, obtain)';
+const SOURCE_CES = 'Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)';
+
+async function readJsonOr(url, fallback) {
+  let text;
+  try {
+    text = await readFile(url, 'utf8');
+  } catch (err) {
+    if (err.code === 'ENOENT') return fallback;
+    throw err;
+  }
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    if (err instanceof SyntaxError) {
+      throw new Error(`[fetch-fgo] invalid JSON in ${path.basename(fileURLToPath(url))}: ${err.message}`);
+    }
+    throw err;
+  }
+}
+
+async function previousCount(url, label) {
+  let prev;
+  try {
+    prev = JSON.parse(await readFile(url, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw new Error(`[fetch-fgo] refusing to write: previous ${label} is unreadable (${err.message}) — fix or delete it`);
+  }
+  if (typeof prev?.count !== 'number') {
+    throw new Error(`[fetch-fgo] refusing to write: previous ${label} is unreadable (no numeric count) — fix or delete it`);
+  }
+  return prev.count;
+}
+
+function checkFloor(label, count, min) {
+  if (count < min) {
+    throw new Error(`[fetch-fgo] refusing to write: only ${count} ${label} (floor ${min}) — likely a partial export`);
+  }
+}
+
+function checkDrop(label, count, prev, maxDropRatio) {
+  if (prev !== null && count < prev * maxDropRatio) {
+    throw new Error(`[fetch-fgo] refusing to write: ${count} ${label} vs previous ${prev} (> ${Math.round((1 - maxDropRatio) * 100)}% drop)`);
+  }
+}
+
+// Modes d'obtention : source secondaire (Chaldea). En cas d'échec on garde ceux du catalogue précédent
+// plutôt que de bloquer la mise à jour Atlas.
+export const OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/servants.json';
+export const SUMMONS_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/summons.json';
+
+// Données Chaldea : modes d'obtention + date de sortie JP (bannières en repli, facultatives).
+async function loadChaldea(opts, servantsUrl, warn) {
+  try {
+    const list = await fetchExport(OBTAIN_URL, opts);
+    const summons = await fetchExport(SUMMONS_URL, opts).catch((err) => {
+      warn(`[fetch-fgo] bannières Chaldea indisponibles (${err.message}) — dates JP sans repli`);
+      return [];
+    });
+    return { obtains: obtainMap(list), released: releaseMap(list, summons) };
+  } catch (err) {
+    warn(`[fetch-fgo] modes d'obtention indisponibles (${err.message}) — reprise du catalogue précédent`);
+    const prev = (await readFile(servantsUrl, 'utf8').then(JSON.parse, () => null))?.servants || [];
+    return {
+      obtains: new Map(prev.filter((s) => Array.isArray(s.obtain)).map((s) => [s.id, s.obtain])),
+      released: new Map(prev.filter((s) => s.releasedJP).map((s) => [s.id, s.releasedJP])),
+    };
+  }
+}
+
+export async function run({
+  fetchImpl = globalThis.fetch,
+  sleepImpl,
+  pauseMs,
+  now = () => new Date(),
+  minServants = 400,
+  minCes = 2000,
+  maxDropRatio = 0.9,
+  outDir = new URL('../data/', import.meta.url),
+  overridesPath = new URL('../data/servants.overrides.json', import.meta.url),
+  warn = (msg) => console.warn(msg),
+} = {}) {
+  const opts = { fetchImpl };
+  if (sleepImpl) opts.sleepImpl = sleepImpl;
+  if (pauseMs !== undefined) opts.pauseMs = pauseMs;
+
+  const raw = {};
+  for (const [key, path] of Object.entries(EXPORTS)) raw[key] = await fetchExport(path, opts);
+
+  const servantsUrl = new URL('servants.json', outDir);
+  const cesUrl = new URL('ces.json', outDir);
+  const { obtains, released } = await loadChaldea(opts, servantsUrl, warn);
+
+  const overrides = await readJsonOr(overridesPath, {});
+  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides, obtains, released);
+  const ces = buildCes(raw.cesJP, raw.cesNA);
+  checkFloor('servants', servants.length, minServants);
+  checkFloor('CEs', ces.length, minCes);
+  checkDrop('servants', servants.length, await previousCount(servantsUrl, 'servants.json'), maxDropRatio);
+  checkDrop('CEs', ces.length, await previousCount(cesUrl, 'ces.json'), maxDropRatio);
+
+  const generatedAt = now().toISOString();
+  const servantsCatalog = {
+    generatedAt, source: SOURCE_SERVANTS, count: servants.length, naLagDays: naLagDays(servants, generatedAt), servants,
+  };
+  const cesCatalog = { generatedAt, source: SOURCE_CES, count: ces.length, ces };
+  await writeFile(servantsUrl, `${JSON.stringify(servantsCatalog, null, 2)}\n`, 'utf8');
+  await writeFile(cesUrl, `${JSON.stringify(cesCatalog, null, 2)}\n`, 'utf8');
+  return { servants: servantsCatalog, ces: cesCatalog };
+}
+
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invokedDirectly) {
+  run().then(
+    ({ servants, ces }) => console.log(`[fetch-fgo] ${servants.count} servants, ${ces.count} CEs écrits dans fgo/data/`),
+    (err) => { console.error(err); process.exitCode = 1; },
+  );
+}

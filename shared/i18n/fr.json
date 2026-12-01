@@ -10,5 +10,17 @@
   "lang.en": "EN",
   "lang.fr": "FR",
   "theme.toLight": "Mode clair",
-  "theme.toDark": "Mode sombre"
+  "theme.toDark": "Mode sombre",
+  "action.export": "Exporter",
+  "action.import": "Importer",
+  "import.mode": "Import : fusionner avec ta collection actuelle ?",
+  "import.merge": "Fusionner",
+  "import.replace": "Remplacer",
+  "import.cancel": "Annuler",
+  "import.error": "Fichier illisible (format inconnu).",
+  "import.unknown": "{n} entrées ne sont pas encore dans le catalogue ; elles sont conservées.",
+  "status.all": "Tous",
+  "status.owned": "Possédés",
+  "status.missing": "Manquants",
+  "status.wanted": "Voulus"
 }
