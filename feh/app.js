@@ -2,6 +2,7 @@
 import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
 import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
 import { mergeSections, unknownIds, withUpdated, downloadJson, readJsonFile } from '../shared/collection-io.mjs';
+import { barBlock as sharedBarBlock } from '../shared/stats-bars.mjs';
 import {
   colorHex, classIconPath, moveIconPath, imageCandidates, shortOrigin, displayRarity,
 } from './js/hero-media.mjs';
@@ -889,44 +890,17 @@ function caserneCard(hero, unit, idx, total) {
   el.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(); });
   return el;
 }
-// rows: { label, owned, total }  -> jauge de complétion (pleine à 100 % = owned === total)
-//       { label, count }          -> barre relative au max du bloc
+// Jauges de stats (shared/stats-bars.mjs) ; l'état ouvert/fermé est mémorisé par titre.
 function barBlock(titleKey, rows) {
-  const b = document.createElement('details');
-  b.className = 'stat-block';
-  b.open = !state.statsClosed.includes(titleKey);
-  b.addEventListener('toggle', () => {
-    const set = new Set(state.statsClosed);
-    if (b.open) set.delete(titleKey); else set.add(titleKey);
-    state.statsClosed = [...set];
-    writePrefs();
+  return sharedBarBlock(state.t(titleKey), rows, {
+    open: !state.statsClosed.includes(titleKey),
+    onToggle: (isOpen) => {
+      const set = new Set(state.statsClosed);
+      if (isOpen) set.delete(titleKey); else set.add(titleKey);
+      state.statsClosed = [...set];
+      writePrefs();
+    },
   });
-  const h = document.createElement('summary');
-  h.textContent = state.t(titleKey);
-  b.appendChild(h);
-  const max = Math.max(1, ...rows.map((r) => r.count ?? 0));
-  for (const r of rows) {
-    const ratio = r.owned != null
-      ? (r.total ? r.owned / r.total : 0)
-      : (r.count ?? 0) / max;
-    const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
-    const row = document.createElement('div');
-    row.className = 'bar-row';
-    const label = document.createElement('span');
-    label.textContent = r.label;
-    const bar = document.createElement('div');
-    bar.className = 'bar';
-    const fill = document.createElement('i');
-    fill.style.width = `${pct}%`;
-    if (r.owned != null && r.total && r.owned >= r.total) fill.classList.add('done');
-    bar.appendChild(fill);
-    const num = document.createElement('span');
-    num.className = 'num';
-    num.textContent = r.owned != null ? `${r.owned} / ${r.total}` : String(r.count ?? 0);
-    row.append(label, bar, num);
-    b.appendChild(row);
-  }
-  return b;
 }
 
 function renderStats() {
