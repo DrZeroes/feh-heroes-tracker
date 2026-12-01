@@ -58,6 +58,10 @@ function loadPrefs() {
     const saved = JSON.parse(readLs(LS_PREFS) || '{}');
     for (const k of Object.keys(p)) if (saved[k] && typeof saved[k] === 'object') Object.assign(p[k], saved[k]);
   } catch { /* préférences par défaut */ }
+  for (const k of ['catalogue', 'chaldea']) {
+    const f = p[k].filters;
+    if (!f || typeof f !== 'object' || Array.isArray(f)) p[k].filters = {};
+  }
   return p;
 }
 
@@ -72,6 +76,10 @@ const ctx = {
   rerender: () => renderView(),
   async openDetail(id) {
     try { (await import('./js/ui/detail.mjs')).openDetail(id, ctx); } catch (err) { console.error(err); }
+  },
+  async refreshDetail(id) {
+    if ($('#detail').hidden) return;
+    try { (await import('./js/ui/detail.mjs')).refreshDetail(ctx, id); } catch (err) { console.error(err); }
   },
   async closeDetail() {
     if ($('#detail').hidden) return;
@@ -121,6 +129,7 @@ function setLang(lang) {
   writeLs(LS_LANG, lang);
   applyStaticI18n();
   renderView();
+  ctx.refreshDetail();
 }
 
 async function onImport(file) {
@@ -141,6 +150,7 @@ async function onImport(file) {
   if (res.unknown) msgs.push(t('import.unknown', { n: res.unknown }));
   if (msgs.length) alert(msgs.join('\n'));
   renderView();
+  ctx.refreshDetail();
 }
 
 async function main() {

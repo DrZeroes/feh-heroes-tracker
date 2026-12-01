@@ -12,7 +12,7 @@ export function servantCard(s, ctx) {
     class: `card np-${s.npCard ?? 'none'}${own ? ' is-owned' : ''}${wanted ? ' is-wanted' : ''}`,
     tabindex: 0, dataset: { id },
   });
-  const refresh = () => el.replaceWith(servantCard(s, ctx));
+  const refresh = () => { el.replaceWith(servantCard(s, ctx)); ctx.refreshDetail?.(id); };
   el.append(
     portrait(s.image, s.name, cls.slice(0, 3)),
     h('span', { class: 'name', text: s.name }),
@@ -23,14 +23,19 @@ export function servantCard(s, ctx) {
     h('div', { class: 'card-actions' },
       h('button', {
         type: 'button', class: `want${wanted ? ' on' : ''}`, 'aria-pressed': String(wanted), title: t('card.want'), text: '★',
-        onclick: (e) => { e.stopPropagation(); ctx.save(setWanted(ctx.state.collection, id, !wanted)); refresh(); },
+        onclick: (e) => {
+          e.stopPropagation();
+          ctx.save(setWanted(ctx.state.collection, id, !ctx.state.collection.wanted[id]));
+          refresh();
+        },
       }),
       h('button', {
         type: 'button', class: 'own', title: own ? t('card.remove') : t('card.add'), text: own ? '✓' : '+',
         onclick: (e) => {
           e.stopPropagation();
-          if (own && !window.confirm(t('chaldea.confirmRemove', { name: s.name }))) return;
-          ctx.save(own ? removeServant(ctx.state.collection, id) : addServant(ctx.state.collection, id));
+          const owned = !!ctx.state.collection.servants[id];
+          if (owned && !window.confirm(t('chaldea.confirmRemove', { name: s.name }))) return;
+          ctx.save(owned ? removeServant(ctx.state.collection, id) : addServant(ctx.state.collection, id));
           refresh();
         },
       })),
@@ -49,14 +54,19 @@ export function ceCard(c, ctx) {
   const actions = h('div', { class: 'card-actions' },
     h('button', {
       type: 'button', class: 'own', title: own ? t('card.remove') : t('card.add'), text: own ? '✓' : '+',
-      onclick: () => { ctx.save(own ? removeCe(ctx.state.collection, id) : setCe(ctx.state.collection, id, {})); refresh(); },
+      onclick: () => {
+        const c = ctx.state.collection;
+        ctx.save(c.ces[id] ? removeCe(c, id) : setCe(c, id, {}));
+        refresh();
+      },
     }));
   if (own) {
     actions.append(
       h('label', { class: 'mini' },
-        h('input', { type: 'checkbox', checked: own.mlb, onchange: (e) => ctx.save(setCe(ctx.state.collection, id, { mlb: e.target.checked })) }),
+        h('input', { type: 'checkbox', checked: own.mlb, onchange: (e) => { if (ctx.state.collection.ces[id]) ctx.save(setCe(ctx.state.collection, id, { mlb: e.target.checked })); } }),
         ` ${t('ces.mlb')}`),
       numberInput(own.copies, { min: 1, max: 99, step: 1, label: t('ces.copies') }, (v, input) => {
+        if (!ctx.state.collection.ces[id]) { refresh(); return; }
         const next = setCe(ctx.state.collection, id, { copies: v });
         ctx.save(next);
         input.value = next.ces[id].copies;

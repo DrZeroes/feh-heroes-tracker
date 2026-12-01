@@ -5,18 +5,37 @@ import {
   setWanted, setWantedPriority, setWantedNote,
 } from '../collection.mjs';
 import { costumeOptions } from '../catalog-view.mjs';
+import { servantCard } from './cards.mjs';
 
 let currentId = null;
+let dirty = false;
 
 export function openDetail(id, ctx) {
   currentId = String(id);
+  dirty = false;
   draw(ctx);
   document.getElementById('detail').hidden = false;
 }
 
+export function refreshDetail(ctx, id) {
+  if (currentId == null || (id != null && String(id) !== currentId)) return;
+  draw(ctx);
+}
+
 export function closeDetail(ctx) {
+  const id = currentId;
   document.getElementById('detail').hidden = true;
   currentId = null;
+  if (!dirty) return;
+  dirty = false;
+  if (ctx.state.view === 'catalogue' && id != null) {
+    // Le catalogue garde sa pagination et son défilement : on ne remplace que la carte touchée.
+    const s = ctx.state.byId.get(id);
+    for (const el of document.getElementById('view').querySelectorAll(`.card[data-id="${id}"]`)) {
+      if (s) el.replaceWith(servantCard(s, ctx)); else el.remove();
+    }
+    return;
+  }
   ctx.rerender(); // la vue reflète les modifications faites dans la fiche
 }
 
@@ -35,16 +54,26 @@ function draw(ctx) {
   const col = () => ctx.state.collection;
   const own = col().servants[id];
   const want = col().wanted[id];
-  const redraw = (next) => { ctx.save(next); draw(ctx); };
+  const save = (next) => { dirty = true; ctx.save(next); };
+  const redraw = (next) => { save(next); draw(ctx); };
+  // Le servant a pu être retiré ailleurs (carte, import) pendant que la fiche est ouverte.
+  const live = () => {
+    const cur = col().servants[id];
+    if (!cur) draw(ctx);
+    return cur;
+  };
   // Champs numériques : on enregistre sans redessiner (garde le focus) et on affiche la valeur bornée.
   const setField = (f) => (v, input) => {
+    if (!live()) return;
     const next = setServantField(col(), id, f, v);
-    ctx.save(next);
+    save(next);
     if (next.servants[id]) input.value = next.servants[id][f];
   };
   const setGoalField = (f) => (v, input) => {
-    const next = setGoal(col(), id, { ...col().servants[id].goal, [f]: v });
-    ctx.save(next);
+    const cur = live();
+    if (!cur) return;
+    const next = setGoal(col(), id, { ...cur.goal, [f]: v });
+    save(next);
     if (next.servants[id]?.goal) input.value = next.servants[id].goal[f];
   };
   const deckLabel = (c) => (c ? t(`npCard.${c}`) : '?');
@@ -82,7 +111,7 @@ function draw(ctx) {
     parts.push(
       group(['npLevel', 'level', 'ascension', 'grails', 'bond', 'hpFou', 'atkFou']),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
-        textInput('date', own.date, (v) => ctx.save(setServantField(col(), id, 'date', v || null)))),
+        textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
       h('h3', { text: t('detail.skills') }),
       group(['skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5']),
       h('h3', { text: t('detail.cards') }),
@@ -93,9 +122,11 @@ function draw(ctx) {
         h('input', {
           type: 'checkbox', checked: own.costumes.includes(o.id),
           onchange: (e) => {
-            const ids = new Set(col().servants[id].costumes);
+            const cur = live();
+            if (!cur) return;
+            const ids = new Set(cur.costumes);
             if (e.target.checked) ids.add(o.id); else ids.delete(o.id);
-            ctx.save(setServantField(col(), id, 'costumes', [...ids].filter((c) => validIds.has(c))));
+            save(setServantField(col(), id, 'costumes', [...ids].filter((c) => validIds.has(c))));
           },
         }),
         ` ${o.label}`))));
@@ -104,13 +135,16 @@ function draw(ctx) {
     if (own.goal) {
       parts.push(
         h('div', { class: 'fields' }, FATEGC_FIELDS.map((f) => fieldInput(f, own.goal[f], t(`field.${f}`), setGoalField(f)))),
-        h('button', { type: 'button', class: 'lang', text: t('detail.goalClear'), onclick: () => redraw(setGoal(col(), id, null)) }),
+        h('button', { type: 'button', class: 'lang', text: t('detail.goalClear'), onclick: () => { if (live()) redraw(setGoal(col(), id, null)); } }),
       );
     } else {
       // R4 : l'objectif part de l'état actuel du servant.
       parts.push(h('button', {
         type: 'button', class: 'lang', text: t('detail.goalSet'),
-        onclick: () => redraw(setGoal(col(), id, Object.fromEntries(FATEGC_FIELDS.map((f) => [f, col().servants[id][f]])))),
+        onclick: () => {
+          const cur = live();
+          if (cur) redraw(setGoal(col(), id, Object.fromEntries(FATEGC_FIELDS.map((f) => [f, cur[f]]))));
+        },
       }));
     }
   }
@@ -125,9 +159,9 @@ function draw(ctx) {
     parts.push(
       h('label', { class: 'field' }, h('span', { text: t('detail.priority') }),
         selectEl(['high', 'normal'].map((p) => ({ value: p, label: t(`priority.${p}`) })), want.priority,
-          (v) => ctx.save(setWantedPriority(col(), id, v)))),
+          (v) => save(setWantedPriority(col(), id, v)))),
       h('label', { class: 'field wide' }, h('span', { text: t('detail.note') }),
-        textInput('text', want.note, (v) => ctx.save(setWantedNote(col(), id, v)))),
+        textInput('text', want.note, (v) => save(setWantedNote(col(), id, v)))),
     );
   }
   body.replaceChildren(...parts);
