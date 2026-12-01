@@ -193,7 +193,7 @@
   "obtain.unavailable": "Indisponible",
   "stats.byObtain": "Par obtention",
   "detail.obtain": "Obtention",
-  "about.obtainSource": "L'obtention (permanent, limité, FP, welfare, récompense de quête…) vient des données de l'appli open source Chaldea (chaldea-center/chaldea-data).",
+  "about.obtainSource": "L'obtention (permanent, limité, FP, welfare, récompense de quête…) et les dates de sortie JP viennent des données de l'appli open source Chaldea (chaldea.center, chaldea-center/chaldea-data), elles-mêmes compilées depuis Atlas Academy, Mooncell (fgo.wiki) et le wiki Fandom FGO. Fate/Grand Order © TYPE-MOON / FGO PROJECT.",
   "detail.releaseJp": "Sortie JP",
   "detail.releaseNa": "Sortie NA",
   "release.out": "Disponible",
