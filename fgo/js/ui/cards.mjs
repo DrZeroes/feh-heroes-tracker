@@ -1,6 +1,7 @@
 // fgo/js/ui/cards.mjs - carte servant (catalogue) et carte Craft Essence.
 import { h, portrait, stars, numberInput } from './dom.mjs';
 import { addServant, removeServant, setWanted, setCe, removeCe } from '../collection.mjs';
+import { classIconUrl } from '../catalog-view.mjs';
 
 export function servantCard(s, ctx) {
   const { t } = ctx;
@@ -13,10 +14,15 @@ export function servantCard(s, ctx) {
     tabindex: 0, dataset: { id },
   });
   const refresh = () => { el.replaceWith(servantCard(s, ctx)); ctx.refreshDetail?.(id); };
+  const icon = classIconUrl(s.classGroup);
+  el.setAttribute('aria-label', `${s.name} · ${cls} · ${stars(s.rarity)}`);
   el.append(
-    portrait(s.image, s.name, cls.slice(0, 3)),
+    h('div', { class: 'portrait-wrap' },
+      portrait(s.image, s.name, cls.slice(0, 3)),
+      icon ? h('img', { class: 'class-icon', src: icon, alt: cls, title: cls, loading: 'lazy' }) : null),
+    h('span', { class: 'stars', text: stars(s.rarity) }),
+    s.npTarget ? h('span', { class: 'np-target', text: t(`npTargetShort.${s.npTarget}`) }) : null,
     h('span', { class: 'name', text: s.name }),
-    h('span', { class: 'meta', text: `${stars(s.rarity)} · ${cls}` }),
     h('div', { class: 'badges' },
       own ? h('span', { class: 'badge', text: `NP${own.npLevel}` }) : null,
       s.naAvailable ? null : h('span', { class: 'badge badge-jp', text: t('card.jpOnly') })),

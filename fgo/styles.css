@@ -90,3 +90,11 @@
 .card-dot.np-arts { background: var(--arts); }
 .card-dot.np-quick { background: var(--quick); }
 .filter-selects { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; }
+/* cartes servant : fond teinté par carte NP, icône de classe sur le portrait, étoiles, cible NP */
+.card.np-buster { background: color-mix(in srgb, var(--buster) 12%, var(--card)); border-color: color-mix(in srgb, var(--buster) 45%, var(--border)); }
+.card.np-arts { background: color-mix(in srgb, var(--arts) 12%, var(--card)); border-color: color-mix(in srgb, var(--arts) 45%, var(--border)); }
+.card.np-quick { background: color-mix(in srgb, var(--quick) 12%, var(--card)); border-color: color-mix(in srgb, var(--quick) 45%, var(--border)); }
+.portrait-wrap { position: relative; }
+.class-icon { position: absolute; top: .2rem; left: .2rem; width: 1.6rem; height: 1.6rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+.card .stars { display: block; margin-top: .3rem; color: #e0a800; font-size: .8rem; letter-spacing: .05em; }
+.card .np-target { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

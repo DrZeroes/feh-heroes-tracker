@@ -31,6 +31,7 @@ test('clés dynamiques : facettes, tris, CE, champs, paliers, avertissements', (
     ...[...FATEGC_FIELDS, 'ascension', 'grails'].map((f) => `field.${f}`),
     ...['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'bond'].map((f) => `short.${f}`),
     ...COUNTERS.map((c) => `stats.${c}`),
+    ...ORDERS.npTarget.map((v) => `npTargetShort.${v}`),
     'fategc.multipleProfiles', 'fategc.noProfile', 'priority.high', 'priority.normal',
     'status.all', 'status.owned', 'status.missing', 'status.wanted',
     ...['catalogue', 'chaldea', 'stats', 'wishlist', 'ces', 'about'].map((v) => `nav.${v}`),
