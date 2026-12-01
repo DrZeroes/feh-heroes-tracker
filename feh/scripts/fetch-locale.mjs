@@ -7,7 +7,7 @@ import {
 
 const REPO = 'HertzDevil/feh-assets-json';
 const DEFAULT_REF = 'book7-2023';
-const UA = 'feh-collection-tracker/1.0 (+https://github.com/DrZeroes/feh-heroes-tracker) locale fetch';
+const UA = 'feh-collection-tracker/1.0 (+https://github.com/DrZeroes/mobile-companion) locale fetch';
 const RETRYABLE = new Set([403, 429, 500, 502, 503, 504]);
 const defaultSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
