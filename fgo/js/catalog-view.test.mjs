@@ -1,0 +1,79 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  FACETS, ORDERS, CE_TYPES, SORTS, labelKey, facetOptions, matchesQuery,
+  filterServants, sortServants, filterCes, costumeOptions,
+} from './catalog-view.mjs';
+
+const S = [
+  { id: 1, name: 'Mash Kyrielight', classGroup: 'shielder', rarity: 4, attribute: 'earth', npCard: 'arts', npTarget: 'support', gender: 'female', illustrator: 'Takashi Takeuchi', voice: 'Rie Takahashi', naAvailable: true },
+  { id: 11, name: 'Emiya', classGroup: 'archer', rarity: 4, attribute: 'human', npCard: 'buster', npTarget: 'aoe', gender: 'male', illustrator: 'Takashi Takeuchi', voice: 'Junichi Suwabe', naAvailable: true },
+  { id: 413, name: 'Aozaki Aoko', classGroup: 'foreigner', rarity: 5, attribute: 'human', npCard: 'arts', npTarget: 'support', gender: 'female', illustrator: 'Koyama Hirokazu', voice: 'Haruka Tomatsu', naAvailable: true },
+  { id: 444, name: 'U-Olga Marie', classGroup: 'beast', rarity: 5, attribute: 'star', npCard: 'buster', npTarget: 'aoe', gender: 'female', illustrator: 'Takashi Takeuchi', voice: 'Madoka Yonezawa', naAvailable: false },
+  { id: 10, name: "Chevalier d'Éon", classGroup: 'saber', rarity: 4, attribute: 'human', npCard: 'arts', npTarget: 'support', gender: 'other', illustrator: 'Daisuke Moriyama', voice: 'Chiwa Saito', naAvailable: true },
+];
+const ids = (l) => l.map((s) => s.id);
+
+test('constantes', () => {
+  assert.deepEqual(FACETS, ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender']);
+  assert.equal(ORDERS.classGroup.length, 15);
+  assert.deepEqual(ORDERS.rarity, [5, 4, 3, 2, 1, 0]);
+  assert.deepEqual(SORTS, ['id-desc', 'id-asc', 'name', 'rarity']);
+  assert.equal(CE_TYPES.length, 9);
+  assert.ok(CE_TYPES.includes('unknown'));
+  assert.equal(labelKey('classGroup', 'saber'), 'classGroup.saber');
+  assert.equal(labelKey('rarity', 5), 'rarity.5');
+});
+test('facetOptions : valeurs présentes dans l\'ordre, inconnues en fin', () => {
+  assert.deepEqual(facetOptions(S, 'classGroup'), ['saber', 'archer', 'shielder', 'foreigner', 'beast']);
+  assert.deepEqual(facetOptions(S, 'rarity'), [5, 4]);
+  assert.deepEqual(facetOptions([...S, { attribute: 'zeta' }, { attribute: 'alpha' }], 'attribute'), ['human', 'earth', 'star', 'alpha', 'zeta']);
+});
+test('matchesQuery : casse et accents ignorés, vide = vrai', () => {
+  assert.equal(matchesQuery(S[4], 'eon', ['name']), true);
+  assert.equal(matchesQuery(S[0], 'TAKEUCHI', ['name', 'illustrator']), true);
+  assert.equal(matchesQuery(S[0], 'zzz', ['name']), false);
+  assert.equal(matchesQuery(S[0], '  ', ['name']), true);
+});
+test('filterServants : NA par défaut, facettes, statut, recherche', () => {
+  assert.deepEqual(ids(filterServants(S)), [1, 11, 413, 10]);
+  assert.deepEqual(ids(filterServants(S, { naOnly: false })), [1, 11, 413, 444, 10]);
+  assert.deepEqual(ids(filterServants(S, { filters: { npCard: 'arts', rarity: '4' } })), [1, 10]);
+  assert.deepEqual(ids(filterServants(S, { filters: { gender: null, attribute: '' } })), [1, 11, 413, 10]);
+  const owned = new Set(['1', '444']);
+  assert.deepEqual(ids(filterServants(S, { status: 'owned', owned, naOnly: false })), [1, 444]);
+  assert.deepEqual(ids(filterServants(S, { status: 'missing', owned })), [11, 413, 10]);
+  assert.deepEqual(ids(filterServants(S, { status: 'wanted', wanted: new Set(['413']) })), [413]);
+  assert.deepEqual(ids(filterServants(S, { query: 'suwabe' })), [11]);
+});
+test('sortServants : 4 tris, copie', () => {
+  assert.deepEqual(ids(sortServants(S, 'id-desc')), [444, 413, 11, 10, 1]);
+  assert.deepEqual(ids(sortServants(S, 'id-asc')), [1, 10, 11, 413, 444]);
+  assert.deepEqual(ids(sortServants(S, 'name')), [413, 10, 11, 1, 444]);
+  assert.deepEqual(ids(sortServants(S, 'rarity')), [444, 413, 11, 10, 1]);
+  assert.deepEqual(ids(sortServants(S, 'nope')), [444, 413, 11, 10, 1]);
+  assert.deepEqual(ids(S), [1, 11, 413, 444, 10], 'entrée non triée sur place');
+});
+test('filterCes', () => {
+  const C = [
+    { id: 1, name: 'Tenacity', rarity: 1, ceType: 'normal', naAvailable: true },
+    { id: 191, name: 'Crown of the Star', rarity: 4, ceType: 'svtEquipFriendShip', naAvailable: true },
+    { id: 2683, name: '人理の徒', rarity: 5, ceType: 'normal', naAvailable: false },
+  ];
+  assert.deepEqual(ids(filterCes(C)), [1, 191]);
+  assert.deepEqual(ids(filterCes(C, { naOnly: false, rarity: '5' })), [2683]);
+  assert.deepEqual(ids(filterCes(C, { ceType: 'svtEquipFriendShip' })), [191]);
+  assert.deepEqual(ids(filterCes(C, { status: 'owned', owned: new Set(['191']) })), [191]);
+  assert.deepEqual(ids(filterCes(C, { status: 'missing', owned: new Set(['191']) })), [1]);
+  assert.deepEqual(ids(filterCes(C, { query: 'crown' })), [191]);
+});
+test('costumeOptions : doublons numérotés, nom vide → #N', () => {
+  assert.deepEqual(costumeOptions({ costumes: [
+    { id: 800130, name: 'Swimsuit' }, { id: 800140, name: 'Ortinax' },
+    { id: 800150, name: 'Ortinax' }, { id: 800160, name: '' },
+  ] }), [
+    { id: 800130, label: 'Swimsuit' }, { id: 800140, label: 'Ortinax' },
+    { id: 800150, label: 'Ortinax (2)' }, { id: 800160, label: '#4' },
+  ]);
+  assert.deepEqual(costumeOptions({}), []);
+});
