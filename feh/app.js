@@ -35,7 +35,7 @@ const COLLECTION_SECTIONS = ['owned', 'wanted', 'manuals'];
 const LS_VIEW = 'feh-view';
 const VIEWS = ['catalogue', 'caserne', 'stats', 'wishlist', 'manuels', 'about'];
 const STATUSES = ['all', 'owned', 'missing', 'wanted'];
-const GH_REPO = 'DrZeroes/feh-heroes-tracker';
+const GH_REPO = 'DrZeroes/mobile-companion';
 const APP_VERSION = '0.3.0';
 
 const $ = (sel) => document.querySelector(sel);
