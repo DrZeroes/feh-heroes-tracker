@@ -1,0 +1,38 @@
+name: Update PTCGP catalog
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 3"  # mercredis 06:00 UTC (FEH : lundi, FGO : mardi)
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run tests
+        run: node --test
+
+      - name: Regenerate catalog
+        run: node ptcgp/scripts/fetch-ptcgp.mjs
+
+      - name: Commit if changed
+        run: |
+          if ! git diff --quiet -I'"generatedAt":' -- ptcgp/data/cards.json ptcgp/data/sets.json; then
+            git config user.name "ptcgp-bot"
+            git config user.email "ptcgp-bot@users.noreply.github.com"
+            git add ptcgp/data/cards.json ptcgp/data/sets.json
+            git commit -m "chore: update ptcgp catalog ($(date -u +%F))"
+            git push
+          else
+            echo "No substantive catalog changes."
+          fi
