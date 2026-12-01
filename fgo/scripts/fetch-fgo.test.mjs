@@ -1,0 +1,75 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdtemp, readdir } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { run, EXPORTS } from './fetch-fgo.mjs';
+
+const fx = JSON.parse(await readFile(new URL('./fixtures/atlas-sample.json', import.meta.url), 'utf8'));
+const byPath = Object.fromEntries(Object.entries(EXPORTS).map(([k, p]) => [p, fx[k]]));
+const fetchImpl = async (url) => {
+  const key = Object.keys(byPath).find((p) => url.endsWith(`/${p}`));
+  if (!key) return { ok: false, status: 404, json: async () => ({}) };
+  return { ok: true, status: 200, json: async () => byPath[key] };
+};
+const tmpDir = async () => pathToFileURL(`${await mkdtemp(path.join(os.tmpdir(), 'fgo-'))}${path.sep}`);
+const base = (outDir, extra = {}) => ({
+  fetchImpl, sleepImpl: async () => {}, now: () => new Date('2026-12-01T06:00:00Z'),
+  minServants: 1, minCes: 1, outDir, overridesPath: new URL('no-such-overrides.json', outDir), ...extra,
+});
+
+test('EXPORTS : les 4 exports Atlas', () => {
+  assert.deepEqual(EXPORTS, {
+    servantsJP: 'JP/nice_servant_lore_lang_en.json',
+    servantsNA: 'NA/basic_servant.json',
+    cesJP: 'JP/basic_equip_lang_en.json',
+    cesNA: 'NA/basic_equip.json',
+  });
+});
+test('run : écrit servants.json et ces.json', async () => {
+  const outDir = await tmpDir();
+  const res = await run(base(outDir));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  const c = JSON.parse(await readFile(new URL('ces.json', outDir), 'utf8'));
+  assert.equal(s.generatedAt, '2026-12-01T06:00:00.000Z');
+  assert.match(s.source, /Atlas Academy/);
+  assert.equal(s.count, 6);
+  assert.deepEqual(s.servants.map((x) => x.id), [1, 10, 11, 377, 413, 444]);
+  assert.equal(c.count, 4);
+  assert.deepEqual(c.ces.map((x) => x.id), [1, 2, 191, 2683]);
+  assert.equal(res.servants.count, 6);
+  assert.ok((await readFile(new URL('servants.json', outDir), 'utf8')).endsWith('}\n'));
+});
+test('run : applique les overrides', async () => {
+  const outDir = await tmpDir();
+  const overridesPath = new URL('ov.json', outDir);
+  await writeFile(overridesPath, JSON.stringify({ patch: { 444: { name: 'Olga Marie (U)' } } }));
+  await run(base(outDir, { overridesPath }));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  assert.equal(s.servants.find((x) => x.id === 444).name, 'Olga Marie (U)');
+});
+test('run : plancher servants non atteint → rien n\'est écrit', async () => {
+  const outDir = await tmpDir();
+  await assert.rejects(run(base(outDir, { minServants: 100 })), /refusing to write.*6 servants/);
+  assert.deepEqual(await readdir(outDir), []);
+});
+test('run : plancher CE non atteint → rien n\'est écrit', async () => {
+  const outDir = await tmpDir();
+  await assert.rejects(run(base(outDir, { minCes: 100 })), /refusing to write.*4 CEs/);
+  assert.deepEqual(await readdir(outDir), []);
+});
+test('run : chute > 10 % vs fichier précédent → refus, fichier précédent intact', async () => {
+  const outDir = await tmpDir();
+  const prev = `${JSON.stringify({ count: 100, servants: [] })}\n`;
+  await writeFile(new URL('servants.json', outDir), prev);
+  await assert.rejects(run(base(outDir)), /refusing to write.*6 servants vs previous 100/);
+  assert.equal(await readFile(new URL('servants.json', outDir), 'utf8'), prev);
+});
+test('run : un export en échec → rejet, rien n\'est écrit', async () => {
+  const outDir = await tmpDir();
+  const broken = async (url) => (url.endsWith('NA/basic_equip.json')
+    ? { ok: false, status: 404, json: async () => ({}) } : fetchImpl(url));
+  await assert.rejects(run(base(outDir, { fetchImpl: broken })), /HTTP 404.*NA\/basic_equip\.json/);
+  assert.deepEqual(await readdir(outDir), []);
+});

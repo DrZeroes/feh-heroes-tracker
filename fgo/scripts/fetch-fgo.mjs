@@ -1,0 +1,90 @@
+// fgo/scripts/fetch-fgo.mjs - régénère fgo/data/servants.json + ces.json depuis Atlas Academy.
+// Usage : node fgo/scripts/fetch-fgo.mjs
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { fetchExport } from './lib/atlas.mjs';
+import { buildServants, buildCes } from './lib/normalize.mjs';
+
+export const EXPORTS = {
+  servantsJP: 'JP/nice_servant_lore_lang_en.json',
+  servantsNA: 'NA/basic_servant.json',
+  cesJP: 'JP/basic_equip_lang_en.json',
+  cesNA: 'NA/basic_equip.json',
+};
+const SOURCE_SERVANTS = 'Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant)';
+const SOURCE_CES = 'Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)';
+
+async function readJsonOr(url, fallback) {
+  try {
+    return JSON.parse(await readFile(url, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return fallback;
+    throw err;
+  }
+}
+
+async function previousCount(url) {
+  try {
+    const prev = JSON.parse(await readFile(url, 'utf8'));
+    return typeof prev.count === 'number' ? prev.count : null;
+  } catch {
+    return null;
+  }
+}
+
+function checkFloor(label, count, min) {
+  if (count < min) {
+    throw new Error(`[fetch-fgo] refusing to write: only ${count} ${label} (floor ${min}) — likely a partial export`);
+  }
+}
+
+function checkDrop(label, count, prev, maxDropRatio) {
+  if (prev !== null && count < prev * maxDropRatio) {
+    throw new Error(`[fetch-fgo] refusing to write: ${count} ${label} vs previous ${prev} (> ${Math.round((1 - maxDropRatio) * 100)}% drop)`);
+  }
+}
+
+export async function run({
+  fetchImpl = globalThis.fetch,
+  sleepImpl,
+  pauseMs,
+  now = () => new Date(),
+  minServants = 400,
+  minCes = 2000,
+  maxDropRatio = 0.9,
+  outDir = new URL('../data/', import.meta.url),
+  overridesPath = new URL('../data/servants.overrides.json', import.meta.url),
+} = {}) {
+  const opts = { fetchImpl };
+  if (sleepImpl) opts.sleepImpl = sleepImpl;
+  if (pauseMs !== undefined) opts.pauseMs = pauseMs;
+
+  const raw = {};
+  for (const [key, path] of Object.entries(EXPORTS)) raw[key] = await fetchExport(path, opts);
+
+  const overrides = await readJsonOr(overridesPath, {});
+  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides);
+  const ces = buildCes(raw.cesJP, raw.cesNA);
+
+  const servantsUrl = new URL('servants.json', outDir);
+  const cesUrl = new URL('ces.json', outDir);
+  checkFloor('servants', servants.length, minServants);
+  checkFloor('CEs', ces.length, minCes);
+  checkDrop('servants', servants.length, await previousCount(servantsUrl), maxDropRatio);
+  checkDrop('CEs', ces.length, await previousCount(cesUrl), maxDropRatio);
+
+  const generatedAt = now().toISOString();
+  const servantsCatalog = { generatedAt, source: SOURCE_SERVANTS, count: servants.length, servants };
+  const cesCatalog = { generatedAt, source: SOURCE_CES, count: ces.length, ces };
+  await writeFile(servantsUrl, `${JSON.stringify(servantsCatalog, null, 2)}\n`, 'utf8');
+  await writeFile(cesUrl, `${JSON.stringify(cesCatalog, null, 2)}\n`, 'utf8');
+  return { servants: servantsCatalog, ces: cesCatalog };
+}
+
+const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (invokedDirectly) {
+  run().then(
+    ({ servants, ces }) => console.log(`[fetch-fgo] ${servants.count} servants, ${ces.count} CEs écrits dans fgo/data/`),
+    (err) => { console.error(err); process.exitCode = 1; },
+  );
+}
