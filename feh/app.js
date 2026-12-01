@@ -1,6 +1,7 @@
 // app.js - câblage DOM du catalogue (lecture seule). Module ES, chemins relatifs.
 import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
 import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
+import { mergeSections, unknownIds, withUpdated, downloadJson, readJsonFile } from '../shared/collection-io.mjs';
 import {
   colorHex, classIconPath, moveIconPath, imageCandidates, shortOrigin, displayRarity,
 } from './js/hero-media.mjs';
@@ -29,6 +30,7 @@ const LS_LANG = 'feh-lang';
 const LS_PREFS = 'feh-catalog-prefs';
 const LS_THEME = 'feh-theme';
 const LS_COLLECTION = 'feh-collection-v1';
+const COLLECTION_SECTIONS = ['owned', 'wanted', 'manuals'];
 const LS_VIEW = 'feh-view';
 const VIEWS = ['catalogue', 'caserne', 'stats', 'wishlist', 'manuels', 'about'];
 const STATUSES = ['all', 'owned', 'missing', 'wanted'];
@@ -1930,15 +1932,7 @@ async function main() {
   });
 
   $('#export-btn').addEventListener('click', () => {
-    const out = { ...state.collection, updated: new Date().toISOString().slice(0, 10) };
-    const blob = new Blob([`${JSON.stringify(out, null, 2)}\n`], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ma-collection.json';
-    document.body.append(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(a.href);
+    downloadJson(withUpdated(state.collection), 'ma-collection.json');
   });
 
   $('#import-btn').addEventListener('click', () => $('#import-file').click());
@@ -1948,29 +1942,16 @@ async function main() {
     if (!file) return;
     let incoming;
     try {
-      incoming = migrateCollection(JSON.parse(await file.text()));
+      incoming = migrateCollection(await readJsonFile(file));
     } catch { alert(state.t('import.error')); return; }
     const merge = window.confirm(`${state.t('import.mode')}\n\nOK = ${state.t('import.merge')} / Annuler = ${state.t('import.replace')}`);
-    if (merge) {
-      state.collection = migrateCollection({
-        ...state.collection,
-        owned: { ...state.collection.owned, ...incoming.owned },
-        wanted: { ...state.collection.wanted, ...incoming.wanted },
-        manuals: { ...state.collection.manuals, ...incoming.manuals },
-      });
-    } else {
-      state.collection = incoming;
-    }
+    state.collection = merge
+      ? migrateCollection(mergeSections(state.collection, incoming, COLLECTION_SECTIONS))
+      : incoming;
     saveCollection();
     const catalogIds = new Set(state.heroes.map((h) => h.id));
-    const unknownIds = new Set(
-      [
-        ...Object.keys(state.collection.owned),
-        ...Object.keys(state.collection.wanted),
-        ...Object.keys(state.collection.manuals),
-      ].filter((id) => !catalogIds.has(id)),
-    );
-    if (unknownIds.size) alert(state.t('import.unknown', { n: unknownIds.size }));
+    const unknown = unknownIds(state.collection, COLLECTION_SECTIONS, catalogIds);
+    if (unknown.size) alert(state.t('import.unknown', { n: unknown.size }));
     updateCollectionCount();
     renderView();
   });
