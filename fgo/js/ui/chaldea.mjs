@@ -1,0 +1,48 @@
+// fgo/js/ui/chaldea.mjs - onglet Ma Chaldéa : servants possédés, édition rapide en ligne.
+import { h, portrait, numberInput, boundsOf } from './dom.mjs';
+import { filterBar } from './filters.mjs';
+import { filterServants, sortServants } from '../catalog-view.mjs';
+import { setServantField, removeServant } from '../collection.mjs';
+
+const INLINE = ['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'bond'];
+
+function row(s, ctx) {
+  const { t } = ctx;
+  const id = String(s.id);
+  const unit = ctx.state.collection.servants[id];
+  return h('div', { class: 'row' },
+    h('button', { type: 'button', class: 'row-head', onclick: () => ctx.openDetail(s.id) },
+      portrait(s.image, s.name, s.name.slice(0, 2), 'thumb'), h('span', { text: s.name })),
+    h('div', { class: 'fields compact' }, INLINE.map((f) => {
+      const [min, max, step] = boundsOf(f);
+      return h('label', { class: 'field' }, h('span', { text: t(`short.${f}`) }),
+        numberInput(unit[f], { min, max, step, label: t(`field.${f}`) }, (v, input) => {
+          const next = setServantField(ctx.state.collection, id, f, v);
+          ctx.save(next);
+          input.value = next.servants[id][f];
+        }));
+    })),
+    h('button', {
+      type: 'button', class: 'lang danger', text: t('chaldea.remove'),
+      onclick: () => {
+        if (!window.confirm(t('chaldea.confirmRemove', { name: s.name }))) return;
+        ctx.save(removeServant(ctx.state.collection, id));
+        ctx.rerender();
+      },
+    }));
+}
+
+export function render(root, ctx) {
+  const prefs = ctx.state.prefs.chaldea;
+  const results = h('div', { class: 'rows' });
+  const draw = () => {
+    const owned = new Set(Object.keys(ctx.state.collection.servants));
+    const list = sortServants(filterServants(ctx.state.servants, { ...prefs, status: 'owned', owned }), prefs.sort);
+    results.replaceChildren(h('p', { class: 'grid-count', text: ctx.t('grid.count', { n: list.length }) }));
+    if (!list.length) { results.append(h('p', { class: 'empty', text: ctx.t('chaldea.empty') })); return; }
+    results.append(...list.map((s) => row(s, ctx)));
+  };
+  const onChange = (full) => { ctx.savePrefs(); if (full) ctx.rerender(); else draw(); };
+  root.append(filterBar(ctx, prefs, ctx.state.servants, { showStatus: false }, onChange), results);
+  draw();
+}
