@@ -68,3 +68,9 @@ export function pagedGrid(container, items, renderItem, moreLabel, page = 60) {
 }
 
 export const stars = (n) => (n > 0 ? '★'.repeat(n) : '0★');
+
+// 'YYYY-MM-DD' → date lisible dans la langue courante (month: 'long' + year pour une estimation).
+export function formatDate(iso, lang, opts = { day: 'numeric', month: 'long', year: 'numeric' }) {
+  if (!iso) return '';
+  try { return new Intl.DateTimeFormat(lang, { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)); } catch { return iso; }
+}

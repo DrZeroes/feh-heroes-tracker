@@ -105,3 +105,11 @@ test('facette multivaluée obtain : options aplaties, un mode coché suffit', ()
   assert.deepEqual(ids(filterServants(L, { filters: { obtain: ['limited', 'heroine'] } })), [1, 413]);
   assert.deepEqual(ids(filterServants(L, { filters: { obtain: [] } })), [1, 11, 413, 9]);
 });
+test('naRelease : sorti, estimé, imminent, inconnu', async () => {
+  const { naRelease } = await import('./catalog-view.mjs');
+  assert.deepEqual(naRelease({ naAvailable: true, releasedJP: '2024-04-26' }, 700, '2026-12-01'), { status: 'out', date: null });
+  assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2025-06-01' }, 700, '2026-12-01'), { status: 'estimate', date: '2027-05-02' });
+  assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2024-12-11' }, 700, '2026-12-01'), { status: 'soon', date: '2026-11-11' });
+  assert.deepEqual(naRelease({ naAvailable: false, releasedJP: null }, 700, '2026-12-01'), { status: 'unknown', date: null });
+  assert.deepEqual(naRelease({ naAvailable: false, releasedJP: '2025-06-01' }, null, '2026-12-01'), { status: 'unknown', date: null });
+});

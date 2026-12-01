@@ -112,3 +112,11 @@ export function costumeOptions(servant) {
     return { id: c.id, label: n > 1 ? `${base} (${n})` : base };
   });
 }
+
+// Sortie NA : 'out' si déjà sortie ; sinon estimation = date JP + décalage NA actuel ('soon' si déjà dépassée).
+export function naRelease(servant, lagDays, todayIso) {
+  if (servant.naAvailable) return { status: 'out', date: null };
+  if (!servant.releasedJP || !Number.isFinite(lagDays)) return { status: 'unknown', date: null };
+  const est = new Date(Date.parse(servant.releasedJP) + lagDays * 86400000).toISOString().slice(0, 10);
+  return { status: est < todayIso.slice(0, 10) ? 'soon' : 'estimate', date: est };
+}

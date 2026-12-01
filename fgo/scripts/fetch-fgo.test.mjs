@@ -4,12 +4,13 @@ import { readFile, writeFile, mkdtemp, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { run, EXPORTS, OBTAIN_URL } from './fetch-fgo.mjs';
+import { run, EXPORTS, OBTAIN_URL, SUMMONS_URL } from './fetch-fgo.mjs';
 
 const fx = JSON.parse(await readFile(new URL('./fixtures/atlas-sample.json', import.meta.url), 'utf8'));
 const byPath = Object.fromEntries(Object.entries(EXPORTS).map(([k, p]) => [p, fx[k]]));
 const fetchImpl = async (url) => {
   if (url === OBTAIN_URL) return { ok: true, status: 200, json: async () => fx.chaldeaServants };
+  if (url === SUMMONS_URL) return { ok: true, status: 200, json: async () => [{ startTime: { JP: 1430000000 }, puSvt: [1] }] };
   const key = Object.keys(byPath).find((p) => url.endsWith(`/${p}`));
   if (!key) return { ok: false, status: 404, json: async () => ({}) };
   return { ok: true, status: 200, json: async () => byPath[key] };
@@ -112,4 +113,12 @@ test('run : Chaldea indisponible → obtention reprise du fichier précédent, a
   assert.deepEqual(s.servants.find((x) => x.id === 1).obtain, []);
   assert.equal(warnings.length, 1);
   assert.match(warnings[0], /obtention indisponibles/);
+});
+test('run : date de sortie JP et décalage NA', async () => {
+  const outDir = await tmpDir();
+  await run(base(outDir));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  assert.equal(s.servants.find((x) => x.id === 413).releasedJP, '2024-04-26');
+  assert.equal(s.servants.find((x) => x.id === 1).releasedJP, '2015-04-26', 'repli bannière');
+  assert.equal(s.naLagDays, 949, '2026-12-01 − 2024-04-26 (413, servant NA le plus récent avec date)');
 });

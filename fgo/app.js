@@ -185,7 +185,10 @@ async function main() {
   state.ces = ces?.ces || [];
   state.byId = new Map(state.servants.map((s) => [String(s.id), s]));
   state.ceById = new Map(state.ces.map((c) => [String(c.id), c]));
-  state.meta = { generatedAt: servants?.generatedAt ?? null, servantsCount: state.servants.length, cesCount: state.ces.length };
+  state.meta = {
+    generatedAt: servants?.generatedAt ?? null, servantsCount: state.servants.length, cesCount: state.ces.length,
+    naLagDays: servants?.naLagDays ?? null,
+  };
   applyStaticI18n();
   setView(hashView() || readLs(LS_VIEW) || 'catalogue', { push: false });
 }

@@ -187,11 +187,18 @@
   "obtain.limited": "Limité",
   "obtain.story": "Lié à l'histoire",
   "obtain.friendPoint": "Points d'amitié (FP)",
-  "obtain.eventReward": "Récompense d'événement",
+  "obtain.eventReward": "Welfare",
   "obtain.clearReward": "Récompense de quête",
   "obtain.heroine": "Mash",
   "obtain.unavailable": "Indisponible",
   "stats.byObtain": "Par obtention",
   "detail.obtain": "Obtention",
-  "about.obtainSource": "L'obtention (permanent, limité, FP, récompense d'événement ou de quête…) vient des données de l'appli open source Chaldea (chaldea-center/chaldea-data)."
+  "about.obtainSource": "L'obtention (permanent, limité, FP, welfare, récompense de quête…) vient des données de l'appli open source Chaldea (chaldea-center/chaldea-data).",
+  "detail.releaseJp": "Sortie JP",
+  "detail.releaseNa": "Sortie NA",
+  "release.out": "Disponible",
+  "release.estimate": "≈ {date} (estimation)",
+  "release.soon": "Imminent (estimation du {date} dépassée)",
+  "release.unknown": "Inconnue",
+  "about.releaseNote": "Les dates de sortie JP viennent des données de l'appli Chaldea. Pour un servant pas encore sorti en NA, la date NA est une estimation : date JP + le décalage NA actuel ({days} jours)."
 }

@@ -1,10 +1,10 @@
 // fgo/js/ui/detail.mjs - fiche détail d'un servant : infos catalogue + édition complète.
-import { h, portrait, selectEl, fieldInput, stars } from './dom.mjs';
+import { h, portrait, selectEl, fieldInput, stars, formatDate } from './dom.mjs';
 import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
   setWanted, setWantedPriority, setWantedNote,
 } from '../collection.mjs';
-import { costumeOptions } from '../catalog-view.mjs';
+import { costumeOptions, naRelease } from '../catalog-view.mjs';
 import { servantCard } from './cards.mjs';
 
 let currentId = null;
@@ -91,6 +91,8 @@ function draw(ctx) {
       }),
       h('dt', { text: t('detail.deck') }), h('dd', {}, s.deck.map((c) => h('span', { class: `chip np-${c ?? 'none'}`, text: deckLabel(c).slice(0, 1) }))),
       h('dt', { text: t('detail.obtain') }), h('dd', { text: (s.obtain || []).map((o) => t(`obtain.${o}`)).join(' · ') || '—' }),
+      h('dt', { text: t('detail.releaseJp') }), h('dd', { text: s.releasedJP ? formatDate(s.releasedJP, ctx.state.lang) : '—' }),
+      h('dt', { text: t('detail.releaseNa') }), h('dd', { text: naText(s, ctx) }),
       h('dt', { text: t('detail.illustrator') }), h('dd', { text: s.illustrator || '—' }),
       h('dt', { text: t('detail.voice') }), h('dd', { text: s.voice || '—' })),
     h('label', { class: 'toggle' },
@@ -166,4 +168,13 @@ function draw(ctx) {
     );
   }
   body.replaceChildren(...parts);
+}
+
+function naText(s, ctx) {
+  const { t, state } = ctx;
+  const r = naRelease(s, state.meta.naLagDays, new Date().toISOString());
+  if (r.status === 'out') return t('release.out');
+  if (r.status === 'unknown') return t('release.unknown');
+  const date = formatDate(r.date, state.lang, { month: 'long', year: 'numeric' });
+  return r.status === 'soon' ? t('release.soon', { date }) : t('release.estimate', { date });
 }

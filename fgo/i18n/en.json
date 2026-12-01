@@ -187,11 +187,18 @@
   "obtain.limited": "Limited",
   "obtain.story": "Story-locked",
   "obtain.friendPoint": "Friend Points (FP)",
-  "obtain.eventReward": "Event reward",
+  "obtain.eventReward": "Welfare",
   "obtain.clearReward": "Quest reward",
   "obtain.heroine": "Mash",
   "obtain.unavailable": "Unavailable",
   "stats.byObtain": "By availability",
   "detail.obtain": "Availability",
-  "about.obtainSource": "Availability (permanent, limited, FP, event or quest reward…) comes from the open-source Chaldea app data (chaldea-center/chaldea-data)."
+  "about.obtainSource": "Availability (permanent, limited, FP, welfare, quest reward…) comes from the open-source Chaldea app data (chaldea-center/chaldea-data).",
+  "detail.releaseJp": "JP release",
+  "detail.releaseNa": "NA release",
+  "release.out": "Available",
+  "release.estimate": "≈ {date} (estimate)",
+  "release.soon": "Imminent (estimate {date} passed)",
+  "release.unknown": "Unknown",
+  "about.releaseNote": "JP release dates come from the Chaldea app data. For a servant not yet on NA, the NA date is an estimate: JP date + the current NA gap ({days} days)."
 }

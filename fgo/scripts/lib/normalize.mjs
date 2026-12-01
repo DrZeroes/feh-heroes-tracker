@@ -35,7 +35,7 @@ export function naNameMap(list) {
   return new Map((list || []).filter((x) => x.collectionNo > 0).map((x) => [x.collectionNo, x.name]));
 }
 
-export function normalizeServant(s, naNames, obtains = new Map()) {
+export function normalizeServant(s, naNames, obtains = new Map(), released = new Map()) {
   const np = (s.noblePhantasms || [])[0] || {};
   return {
     id: s.collectionNo,
@@ -57,6 +57,7 @@ export function normalizeServant(s, naNames, obtains = new Map()) {
     imageFull: s.extraAssets?.charaGraph?.ascension?.['1'] ?? null,
     naAvailable: naNames.has(s.collectionNo),
     obtain: obtains.get(s.collectionNo) ?? [],
+    releasedJP: released.get(s.collectionNo) ?? null,
   };
 }
 
@@ -83,9 +84,9 @@ export function applyOverrides(items, overrides) {
 
 const byId = (a, b) => a.id - b.id;
 
-export function buildServants(jp, na, overrides = {}, obtains = new Map()) {
+export function buildServants(jp, na, overrides = {}, obtains = new Map(), released = new Map()) {
   const naNames = naNameMap(na);
-  const list = jp.filter(isPlayableServant).map((s) => normalizeServant(s, naNames, obtains));
+  const list = jp.filter(isPlayableServant).map((s) => normalizeServant(s, naNames, obtains, released));
   return applyOverrides(list, overrides).sort(byId);
 }
 
@@ -105,4 +106,32 @@ export function obtainMap(list) {
     m.set(s.collectionNo, [...new Set(s.obtains)].sort((a, b) => obtainRank(a) - obtainRank(b) || a.localeCompare(b)));
   }
   return m;
+}
+
+// Date de sortie JP → 'YYYY-MM-DD' à l'heure du Japon (UTC+9). Source : Chaldea `releasedAt` ;
+// à défaut, début de la première bannière JP qui met le servant en avant (puSvt), identique à releasedAt
+// dans tous les cas vérifiés (210/210 au 2026-12-01).
+const jstDate = (sec) => new Date((sec + 9 * 3600) * 1000).toISOString().slice(0, 10);
+
+export function releaseMap(list, summons = []) {
+  const firstBanner = new Map();
+  for (const b of summons || []) {
+    const start = b?.startTime?.JP;
+    if (!Number.isFinite(start) || start <= 0) continue;
+    for (const id of b.puSvt || []) if (!firstBanner.has(id) || start < firstBanner.get(id)) firstBanner.set(id, start);
+  }
+  const m = new Map();
+  for (const s of list || []) {
+    if (!(s.collectionNo > 0)) continue;
+    const sec = Number.isFinite(s.releasedAt) && s.releasedAt > 0 ? s.releasedAt : firstBanner.get(s.collectionNo);
+    if (sec) m.set(s.collectionNo, jstDate(sec));
+  }
+  return m;
+}
+
+// Décalage NA/JP (jours) = date de génération − sortie JP du servant NA le plus récent.
+export function naLagDays(servants, nowIso) {
+  const dates = servants.filter((s) => s.naAvailable && s.releasedJP).map((s) => s.releasedJP).sort();
+  if (!dates.length) return null;
+  return Math.max(0, Math.round((Date.parse(nowIso) - Date.parse(dates.at(-1))) / 86400000));
 }

@@ -53,7 +53,7 @@ test('normalizeServant : Mash (forme complète)', () => {
   const m = normalizeServant(byNo(1), naS);
   assert.deepEqual(Object.keys(m), [
     'id', 'name', 'className', 'classGroup', 'rarity', 'attribute', 'deck', 'npCard', 'npTarget',
-    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable', 'obtain',
+    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable', 'obtain', 'releasedJP',
   ]);
   assert.equal(m.id, 1);
   assert.equal(m.name, 'Mash Kyrielight');
@@ -140,4 +140,32 @@ test('obtainMap / obtain : modes d\'obtention Chaldea, ordre stable, absent → 
   assert.deepEqual(list.find((s) => s.id === 413).obtain, ['limited']);
   assert.deepEqual(normalizeServant(byNo(10), naS).obtain, [], 'sans carte → []');
   assert.deepEqual(obtainMap([{ collectionNo: 5, obtains: ['weird', 'limited'] }, { collectionNo: 0 }]).get(5), ['limited', 'weird']);
+});
+test('releaseMap / naLagDays : date JP (heure du Japon) et décalage NA', async () => {
+  const { releaseMap, naLagDays } = await import('./normalize.mjs');
+  const m = releaseMap([{ collectionNo: 413, releasedAt: 1714129200 }, { collectionNo: 1 }, { collectionNo: 2, releasedAt: 0 }]);
+  assert.deepEqual([...m], [[413, '2024-04-26']]);
+  const list = buildServants(fx.servantsJP, fx.servantsNA, {}, new Map(), m);
+  assert.equal(list.find((s) => s.id === 413).releasedJP, '2024-04-26');
+  assert.equal(list.find((s) => s.id === 1).releasedJP, null);
+  const lag = naLagDays([
+    { naAvailable: true, releasedJP: '2024-12-31' }, { naAvailable: true, releasedJP: '2024-01-01' },
+    { naAvailable: false, releasedJP: '2025-06-01' }, { naAvailable: true, releasedJP: null },
+  ], '2026-12-01T06:00:00.000Z');
+  assert.equal(lag, 700);
+  assert.equal(naLagDays([{ naAvailable: false, releasedJP: '2025-01-01' }], '2026-12-01T00:00:00Z'), null);
+});
+test('releaseMap : repli sur la première bannière JP (puSvt)', async () => {
+  const { releaseMap } = await import('./normalize.mjs');
+  const m = releaseMap(
+    [{ collectionNo: 470 }, { collectionNo: 413, releasedAt: 1714129200 }, { collectionNo: 472 }],
+    [
+      { startTime: { JP: 1780455600 }, puSvt: [470, 413] },
+      { startTime: { JP: 1780000000 }, puSvt: [470] },
+      { startTime: {}, puSvt: [472] },
+    ],
+  );
+  assert.equal(m.get(413), '2024-04-26', 'releasedAt prioritaire');
+  assert.equal(m.get(470), '2026-05-29', 'première bannière (la plus ancienne)');
+  assert.equal(m.has(472), false);
 });

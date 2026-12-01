@@ -606,19 +606,22 @@
    "collectionNo": 377,
    "obtains": [
     "limited"
-   ]
+   ],
+   "releasedAt": 1700000000
   },
   {
    "collectionNo": 413,
    "obtains": [
     "limited"
-   ]
+   ],
+   "releasedAt": 1714129200
   },
   {
    "collectionNo": 444,
    "obtains": [
     "limited"
-   ]
+   ],
+   "releasedAt": 1745000000
   },
   {
    "collectionNo": 83,

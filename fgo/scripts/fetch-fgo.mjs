@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
-import { buildServants, buildCes, obtainMap } from './lib/normalize.mjs';
+import { buildServants, buildCes, obtainMap, releaseMap, naLagDays } from './lib/normalize.mjs';
 
 export const EXPORTS = {
   servantsJP: 'JP/nice_servant_lore_lang_en.json',
@@ -62,14 +62,24 @@ function checkDrop(label, count, prev, maxDropRatio) {
 // Modes d'obtention : source secondaire (Chaldea). En cas d'échec on garde ceux du catalogue précédent
 // plutôt que de bloquer la mise à jour Atlas.
 export const OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/servants.json';
+export const SUMMONS_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/summons.json';
 
-async function loadObtains(opts, servantsUrl, warn) {
+// Données Chaldea : modes d'obtention + date de sortie JP (bannières en repli, facultatives).
+async function loadChaldea(opts, servantsUrl, warn) {
   try {
-    return obtainMap(await fetchExport(OBTAIN_URL, opts));
+    const list = await fetchExport(OBTAIN_URL, opts);
+    const summons = await fetchExport(SUMMONS_URL, opts).catch((err) => {
+      warn(`[fetch-fgo] bannières Chaldea indisponibles (${err.message}) — dates JP sans repli`);
+      return [];
+    });
+    return { obtains: obtainMap(list), released: releaseMap(list, summons) };
   } catch (err) {
     warn(`[fetch-fgo] modes d'obtention indisponibles (${err.message}) — reprise du catalogue précédent`);
-    const prev = await readFile(servantsUrl, 'utf8').then(JSON.parse, () => null);
-    return new Map((prev?.servants || []).filter((s) => Array.isArray(s.obtain)).map((s) => [s.id, s.obtain]));
+    const prev = (await readFile(servantsUrl, 'utf8').then(JSON.parse, () => null))?.servants || [];
+    return {
+      obtains: new Map(prev.filter((s) => Array.isArray(s.obtain)).map((s) => [s.id, s.obtain])),
+      released: new Map(prev.filter((s) => s.releasedJP).map((s) => [s.id, s.releasedJP])),
+    };
   }
 }
 
@@ -94,10 +104,10 @@ export async function run({
 
   const servantsUrl = new URL('servants.json', outDir);
   const cesUrl = new URL('ces.json', outDir);
-  const obtains = await loadObtains(opts, servantsUrl, warn);
+  const { obtains, released } = await loadChaldea(opts, servantsUrl, warn);
 
   const overrides = await readJsonOr(overridesPath, {});
-  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides, obtains);
+  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides, obtains, released);
   const ces = buildCes(raw.cesJP, raw.cesNA);
   checkFloor('servants', servants.length, minServants);
   checkFloor('CEs', ces.length, minCes);
@@ -105,7 +115,9 @@ export async function run({
   checkDrop('CEs', ces.length, await previousCount(cesUrl, 'ces.json'), maxDropRatio);
 
   const generatedAt = now().toISOString();
-  const servantsCatalog = { generatedAt, source: SOURCE_SERVANTS, count: servants.length, servants };
+  const servantsCatalog = {
+    generatedAt, source: SOURCE_SERVANTS, count: servants.length, naLagDays: naLagDays(servants, generatedAt), servants,
+  };
   const cesCatalog = { generatedAt, source: SOURCE_CES, count: ces.length, ces };
   await writeFile(servantsUrl, `${JSON.stringify(servantsCatalog, null, 2)}\n`, 'utf8');
   await writeFile(cesUrl, `${JSON.stringify(cesCatalog, null, 2)}\n`, 'utf8');
