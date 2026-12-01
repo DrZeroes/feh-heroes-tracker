@@ -40,12 +40,12 @@ function draw(ctx) {
   const setField = (f) => (v, input) => {
     const next = setServantField(col(), id, f, v);
     ctx.save(next);
-    input.value = next.servants[id][f];
+    if (next.servants[id]) input.value = next.servants[id][f];
   };
   const setGoalField = (f) => (v, input) => {
     const next = setGoal(col(), id, { ...col().servants[id].goal, [f]: v });
     ctx.save(next);
-    input.value = next.servants[id].goal[f];
+    if (next.servants[id]?.goal) input.value = next.servants[id].goal[f];
   };
   const deckLabel = (c) => (c ? t(`npCard.${c}`) : '?');
 
@@ -110,7 +110,7 @@ function draw(ctx) {
       // R4 : l'objectif part de l'état actuel du servant.
       parts.push(h('button', {
         type: 'button', class: 'lang', text: t('detail.goalSet'),
-        onclick: () => redraw(setGoal(col(), id, Object.fromEntries(FATEGC_FIELDS.map((f) => [f, own[f]])))),
+        onclick: () => redraw(setGoal(col(), id, Object.fromEntries(FATEGC_FIELDS.map((f) => [f, col().servants[id][f]])))),
       }));
     }
   }
