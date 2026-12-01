@@ -1,0 +1,585 @@
+{
+ "servantsJP": [
+  {
+   "id": 800100,
+   "collectionNo": 1,
+   "name": "Mash Kyrielight",
+   "type": "heroine",
+   "className": "shielder",
+   "rarity": 4,
+   "attribute": "earth",
+   "gender": "female",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 2,
+     "name": "genderFemale"
+    },
+    {
+     "id": 300,
+     "name": "alignmentLawful"
+    },
+    {
+     "id": 303,
+     "name": "alignmentGood"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "2",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Takashi Takeuchi",
+    "cv": "Rie Takahashi",
+    "costume": {
+     "800130": {
+      "costumeCollectionNo": 1,
+      "shortName": "Swimsuit of Everlasting Summer"
+     },
+     "800140": {
+      "costumeCollectionNo": 8,
+      "shortName": "Ortinax"
+     },
+     "800150": {
+      "costumeCollectionNo": 35,
+      "shortName": "Ortinax (Refurbished)"
+     },
+     "800151": {
+      "costumeCollectionNo": 0,
+      "shortName": "Ortinax"
+     },
+     "800160": {
+      "costumeCollectionNo": 45,
+      "shortName": "Swimsuit of Everlasting Summer Ver. 02"
+     },
+     "800170": {
+      "costumeCollectionNo": 63,
+      "shortName": "Bright Voyager"
+     },
+     "800190": {
+      "costumeCollectionNo": 123,
+      "shortName": "Paladin"
+     },
+     "800200": {
+      "costumeCollectionNo": 0,
+      "shortName": "Paladin"
+     },
+     "800210": {
+      "costumeCollectionNo": 141,
+      "shortName": "常夏の水着Ver.03"
+     }
+    }
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_8001000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/800100/800100a@1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": 200100,
+   "collectionNo": 11,
+   "name": "Emiya",
+   "type": "normal",
+   "className": "archer",
+   "rarity": 4,
+   "attribute": "human",
+   "gender": "male",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 1,
+     "name": "genderMale"
+    },
+    {
+     "id": 302,
+     "name": "alignmentNeutral"
+    },
+    {
+     "id": 305,
+     "name": "alignmentBalanced"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "2",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    },
+    {
+     "card": "2",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Takashi Takeuchi",
+    "cv": "Junichi Suwabe",
+    "costume": {
+     "200130": {
+      "costumeCollectionNo": 44,
+      "shortName": "Summer Casual"
+     }
+    }
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_2001000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/200100/200100a@1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": 2501400,
+   "collectionNo": 413,
+   "name": "Aozaki Aoko",
+   "type": "normal",
+   "className": "foreigner",
+   "rarity": 5,
+   "attribute": "human",
+   "gender": "female",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 2,
+     "name": "genderFemale"
+    },
+    {
+     "id": 300,
+     "name": "alignmentLawful"
+    },
+    {
+     "id": 303,
+     "name": "alignmentGood"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Koyama Hirokazu",
+    "cv": "Haruka Tomatsu",
+    "costume": {}
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_25014000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/2501400/2501400a@1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": 1700100,
+   "collectionNo": 83,
+   "name": "Solomon",
+   "type": "enemyCollectionDetail",
+   "className": "loreGrandCaster",
+   "rarity": 5,
+   "attribute": "beast",
+   "gender": "male",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 1,
+     "name": "genderMale"
+    },
+    {
+     "id": 301,
+     "name": "alignmentChaotic"
+    },
+    {
+     "id": 303,
+     "name": "alignmentGood"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Takashi Takeuchi",
+    "cv": "",
+    "costume": {}
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {}
+    },
+    "charaGraph": {
+     "ascension": {}
+    }
+   }
+  },
+  {
+   "id": 4000100,
+   "collectionNo": 444,
+   "name": "U-Olga Marie",
+   "type": "normal",
+   "className": "unBeastOlgaMarie",
+   "rarity": 5,
+   "attribute": "star",
+   "gender": "female",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 2,
+     "name": "genderFemale"
+    },
+    {
+     "id": 300,
+     "name": "alignmentLawful"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "2",
+     "effectFlags": [
+      "attackEnemyAll"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Takashi Takeuchi",
+    "cv": "Madoka Yonezawa",
+    "costume": {
+     "4000130": {
+      "costumeCollectionNo": 136,
+      "shortName": "地球大統領"
+     }
+    }
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_40001000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/4000100/4000100a@1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": 3300100,
+   "collectionNo": 377,
+   "name": "Sodom's Beast/Draco",
+   "type": "normal",
+   "className": "beast",
+   "rarity": 5,
+   "attribute": "beast",
+   "gender": "female",
+   "cards": [
+    "3",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 2,
+     "name": "genderFemale"
+    },
+    {
+     "id": 301,
+     "name": "alignmentChaotic"
+    },
+    {
+     "id": 304,
+     "name": "alignmentEvil"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "1",
+     "effectFlags": [
+      "attackEnemyOne"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "WADARCO",
+    "cv": "Sakura Tange",
+    "costume": {}
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_33001000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/3300100/3300100a@1.png"
+     }
+    }
+   }
+  },
+  {
+   "id": 102600,
+   "collectionNo": 10,
+   "name": "Chevalier d'Eon",
+   "type": "normal",
+   "className": "saber",
+   "rarity": 4,
+   "attribute": "human",
+   "gender": "unknown",
+   "cards": [
+    "3",
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   "traits": [
+    {
+     "id": 3,
+     "name": "genderUnknown"
+    },
+    {
+     "id": 302,
+     "name": "alignmentNeutral"
+    },
+    {
+     "id": 305,
+     "name": "alignmentBalanced"
+    }
+   ],
+   "noblePhantasms": [
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    },
+    {
+     "card": "1",
+     "effectFlags": [
+      "support"
+     ]
+    }
+   ],
+   "profile": {
+    "illustrator": "Daisuke Moriyama",
+    "cv": "Chiwa Saito",
+    "costume": {}
+   },
+   "extraAssets": {
+    "faces": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/Faces/f_1026000.png"
+     }
+    },
+    "charaGraph": {
+     "ascension": {
+      "1": "https://static.atlasacademy.io/JP/CharaGraph/102600/102600a@1.png"
+     }
+    }
+   }
+  }
+ ],
+ "servantsNA": [
+  {
+   "collectionNo": 1,
+   "name": "Mash Kyrielight"
+  },
+  {
+   "collectionNo": 10,
+   "name": "Chevalier d'Eon"
+  },
+  {
+   "collectionNo": 11,
+   "name": "Emiya"
+  },
+  {
+   "collectionNo": 83,
+   "name": "Solomon"
+  },
+  {
+   "collectionNo": 377,
+   "name": "Sodom's Beast/Draco"
+  },
+  {
+   "collectionNo": 413,
+   "name": "Aozaki Aoko"
+  }
+ ],
+ "cesJP": [
+  {
+   "id": 9400010,
+   "collectionNo": 1,
+   "name": "Tenacity",
+   "type": "servantEquip",
+   "flag": "normal",
+   "rarity": 1,
+   "face": "https://static.atlasacademy.io/JP/Faces/f_94000100.png"
+  },
+  {
+   "id": 9400020,
+   "collectionNo": 2,
+   "name": "Meditation",
+   "type": "servantEquip",
+   "flag": "normal",
+   "rarity": 1,
+   "face": "https://static.atlasacademy.io/JP/Faces/f_94000200.png"
+  },
+  {
+   "id": 9300010,
+   "collectionNo": 191,
+   "name": "Crown of the Star",
+   "type": "servantEquip",
+   "flag": "svtEquipFriendShip",
+   "rarity": 4,
+   "face": "https://static.atlasacademy.io/JP/Faces/f_93000100.png"
+  },
+  {
+   "id": 9409400,
+   "collectionNo": 2683,
+   "name": "人理の徒",
+   "type": "servantEquip",
+   "flag": "normal",
+   "rarity": 5,
+   "face": "https://static.atlasacademy.io/JP/Faces/f_94094000.png"
+  }
+ ],
+ "cesNA": [
+  {
+   "collectionNo": 1,
+   "name": "Tenacity"
+  },
+  {
+   "collectionNo": 2,
+   "name": "Meditation"
+  },
+  {
+   "collectionNo": 191,
+   "name": "Crown of the Star"
+  }
+ ]
+}
