@@ -1,4 +1,4 @@
-// scripts/serve.mjs — serveur statique local. Usage: node scripts/serve.mjs [port]
+// scripts/serve.mjs — serveur statique local (racine du repo : hub + jeux). Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
