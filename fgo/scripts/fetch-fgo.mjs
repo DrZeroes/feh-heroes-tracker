@@ -1,6 +1,7 @@
 // fgo/scripts/fetch-fgo.mjs - régénère fgo/data/servants.json + ces.json depuis Atlas Academy.
 // Usage : node fgo/scripts/fetch-fgo.mjs
 import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
 import { buildServants, buildCes } from './lib/normalize.mjs';
@@ -15,21 +16,35 @@ const SOURCE_SERVANTS = 'Atlas Academy exports (JP nice_servant_lore_lang_en + N
 const SOURCE_CES = 'Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)';
 
 async function readJsonOr(url, fallback) {
+  let text;
   try {
-    return JSON.parse(await readFile(url, 'utf8'));
+    text = await readFile(url, 'utf8');
   } catch (err) {
     if (err.code === 'ENOENT') return fallback;
     throw err;
   }
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    if (err instanceof SyntaxError) {
+      throw new Error(`[fetch-fgo] invalid JSON in ${path.basename(fileURLToPath(url))}: ${err.message}`);
+    }
+    throw err;
+  }
 }
 
-async function previousCount(url) {
+async function previousCount(url, label) {
+  let prev;
   try {
-    const prev = JSON.parse(await readFile(url, 'utf8'));
-    return typeof prev.count === 'number' ? prev.count : null;
-  } catch {
-    return null;
+    prev = JSON.parse(await readFile(url, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw new Error(`[fetch-fgo] refusing to write: previous ${label} is unreadable (${err.message}) — fix or delete it`);
   }
+  if (typeof prev?.count !== 'number') {
+    throw new Error(`[fetch-fgo] refusing to write: previous ${label} is unreadable (no numeric count) — fix or delete it`);
+  }
+  return prev.count;
 }
 
 function checkFloor(label, count, min) {
@@ -70,8 +85,8 @@ export async function run({
   const cesUrl = new URL('ces.json', outDir);
   checkFloor('servants', servants.length, minServants);
   checkFloor('CEs', ces.length, minCes);
-  checkDrop('servants', servants.length, await previousCount(servantsUrl), maxDropRatio);
-  checkDrop('CEs', ces.length, await previousCount(cesUrl), maxDropRatio);
+  checkDrop('servants', servants.length, await previousCount(servantsUrl, 'servants.json'), maxDropRatio);
+  checkDrop('CEs', ces.length, await previousCount(cesUrl, 'ces.json'), maxDropRatio);
 
   const generatedAt = now().toISOString();
   const servantsCatalog = { generatedAt, source: SOURCE_SERVANTS, count: servants.length, servants };

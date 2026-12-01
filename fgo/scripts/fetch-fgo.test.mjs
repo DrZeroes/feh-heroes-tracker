@@ -73,3 +73,22 @@ test('run : un export en échec → rejet, rien n\'est écrit', async () => {
   await assert.rejects(run(base(outDir, { fetchImpl: broken })), /HTTP 404.*NA\/basic_equip\.json/);
   assert.deepEqual(await readdir(outDir), []);
 });
+test('run : servants.json précédent corrompu → refus explicite, fichier intact', async () => {
+  const outDir = await tmpDir();
+  await writeFile(new URL('servants.json', outDir), '{oops');
+  await assert.rejects(run(base(outDir)), /previous servants\.json is unreadable/);
+  assert.equal(await readFile(new URL('servants.json', outDir), 'utf8'), '{oops');
+});
+test('run : chute > 10 % des CE vs fichier précédent → refus', async () => {
+  const outDir = await tmpDir();
+  await writeFile(new URL('ces.json', outDir), `${JSON.stringify({ count: 100, ces: [] })}\n`);
+  await assert.rejects(run(base(outDir)), /refusing to write.*4 CEs vs previous 100/);
+  assert.deepEqual(await readdir(outDir), ['ces.json']);
+});
+test('run : overrides JSON invalide → erreur nommée, rien n\'est écrit', async () => {
+  const outDir = await tmpDir();
+  const overridesPath = new URL('servants.overrides.json', outDir);
+  await writeFile(overridesPath, '{bad');
+  await assert.rejects(run(base(outDir, { overridesPath })), /invalid JSON in servants\.overrides\.json/);
+  assert.deepEqual(await readdir(outDir), ['servants.overrides.json']);
+});
