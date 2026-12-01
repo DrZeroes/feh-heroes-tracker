@@ -21,9 +21,7 @@
   "filter.sort": "Sort",
   "server.na": "NA only",
   "server.all": "NA + JP",
-  "sort.id-desc": "Newest first",
-  "sort.id-asc": "Oldest first",
-  "sort.name": "Name A→Z",
+  "sort.name": "Name",
   "sort.rarity": "Rarity",
   "facet.classGroup": "Class",
   "facet.rarity": "Rarity",
@@ -53,7 +51,7 @@
   "rarity.3": "3★",
   "rarity.4": "4★",
   "rarity.5": "5★",
-  "attribute.human": "Man",
+  "attribute.human": "Human",
   "attribute.sky": "Sky",
   "attribute.earth": "Earth",
   "attribute.star": "Star",
@@ -200,5 +198,12 @@
   "release.estimate": "≈ {date} (estimate)",
   "release.soon": "Imminent (estimate {date} passed)",
   "release.unknown": "Unknown",
-  "about.releaseNote": "JP release dates come from the Chaldea app data. For a servant not yet on NA, the NA date is an estimate: JP date + the current NA gap ({days} days)."
+  "about.releaseNote": "JP release dates come from the Chaldea app data. For a servant not yet on NA, the NA date is an estimate: JP date + the current NA gap ({days} days).",
+  "sort.id": "No.",
+  "filter.trait": "Traits",
+  "filter.traitAdd": "Add a trait…",
+  "filter.traitRemove": "Remove {trait}",
+  "detail.number": "No.",
+  "detail.svtId": "Atlas ID",
+  "detail.traits": "Traits"
 }

@@ -53,7 +53,7 @@ test('normalizeServant : Mash (forme complète)', () => {
   const m = normalizeServant(byNo(1), naS);
   assert.deepEqual(Object.keys(m), [
     'id', 'name', 'className', 'classGroup', 'rarity', 'attribute', 'deck', 'npCard', 'npTarget',
-    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable', 'obtain', 'releasedJP',
+    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable', 'obtain', 'releasedJP', 'svtId', 'traits',
   ]);
   assert.equal(m.id, 1);
   assert.equal(m.name, 'Mash Kyrielight');
@@ -168,4 +168,17 @@ test('releaseMap : repli sur la première bannière JP (puSvt)', async () => {
   assert.equal(m.get(413), '2024-04-26', 'releasedAt prioritaire');
   assert.equal(m.get(470), '2026-05-29', 'première bannière (la plus ancienne)');
   assert.equal(m.has(472), false);
+});
+test('traitsOf / svtId : traits utiles (sans genre, classe, attribut, alignement, rareté), triés', async () => {
+  const { traitsOf } = await import('./normalize.mjs');
+  assert.deepEqual(traitsOf([
+    { name: 'genderFemale' }, { name: 'classSaber' }, { name: 'attributeEarth' }, { name: 'alignmentGood' },
+    { name: 'fiveStarServant' }, { name: 'servant' }, { name: 'canBeInBattle' }, { name: 'unknown' },
+    { name: 'king' }, { name: 'dragon' }, { name: 'king' },
+  ]), ['dragon', 'king']);
+  assert.deepEqual(traitsOf(undefined), []);
+  const m = normalizeServant(byNo(1), naS);
+  assert.equal(m.svtId, 800100);
+  assert.ok(m.traits.includes('humanoid'));
+  assert.ok(!m.traits.some((x) => /^(gender|class|attribute|alignment)[A-Z]/.test(x)));
 });

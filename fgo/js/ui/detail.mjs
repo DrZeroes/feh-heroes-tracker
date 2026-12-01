@@ -4,7 +4,7 @@ import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
   setWanted, setWantedPriority, setWantedNote,
 } from '../collection.mjs';
-import { costumeOptions, naRelease } from '../catalog-view.mjs';
+import { costumeOptions, naRelease, traitLabel } from '../catalog-view.mjs';
 import { servantCard } from './cards.mjs';
 
 let currentId = null;
@@ -83,6 +83,8 @@ function draw(ctx) {
     h('p', { class: 'sub', text: `#${s.id}${s.naAvailable ? '' : ` · ${t('card.jpOnly')}`}` }),
     portrait(s.imageFull || s.image, s.name, s.name.slice(0, 2), 'big'),
     h('dl', { class: 'info' },
+      h('dt', { text: t('detail.number') }), h('dd', { text: `#${s.id}` }),
+      h('dt', { text: t('detail.svtId') }), h('dd', { text: s.svtId != null ? String(s.svtId) : '—' }),
       h('dt', { text: t('detail.class') }), h('dd', { text: `${t(`classGroup.${s.classGroup}`)} · ${stars(s.rarity)}` }),
       h('dt', { text: t('detail.attribute') }), h('dd', { text: t(`attribute.${s.attribute}`) }),
       h('dt', { text: t('detail.alignments') }), h('dd', { text: s.alignments.map((a) => t(`alignment.${a}`)).join(' · ') || '—' }),
@@ -94,7 +96,8 @@ function draw(ctx) {
       h('dt', { text: t('detail.releaseJp') }), h('dd', { text: s.releasedJP ? formatDate(s.releasedJP, ctx.state.lang) : '—' }),
       h('dt', { text: t('detail.releaseNa') }), h('dd', { text: naText(s, ctx) }),
       h('dt', { text: t('detail.illustrator') }), h('dd', { text: s.illustrator || '—' }),
-      h('dt', { text: t('detail.voice') }), h('dd', { text: s.voice || '—' })),
+      h('dt', { text: t('detail.voice') }), h('dd', { text: s.voice || '—' }),
+      h('dt', { text: t('detail.traits') }), h('dd', { class: 'traits', text: (s.traits || []).map(traitLabel).join(' · ') || '—' })),
     h('label', { class: 'toggle' },
       h('input', {
         type: 'checkbox', checked: !!own,

@@ -106,3 +106,16 @@
 .filter-panel > summary:hover { filter: brightness(1.08); }
 .filter-arrows { font-size: 1.05rem; line-height: 1; opacity: .85; }
 .filter-panel[open] > summary .filter-arrows { opacity: 1; }
+/* ligne du haut : statut et tri en boutons segmentés ; sélecteur de traits */
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg-btn { border: 0; border-right: 1px solid var(--border); background: transparent; color: var(--fg); padding: .4rem .7rem;
+  cursor: pointer; font: inherit; font-size: .85rem; }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.sort-dir { font-weight: 700; }
+.trait-picker { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.trait-picker select { padding: .4rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); }
+.trait-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.trait-tag { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--fg);
+  border-radius: 999px; padding: .2rem .6rem; cursor: pointer; font: inherit; font-size: .8rem; }
+.info dd.traits { font-size: .78rem; line-height: 1.4; }

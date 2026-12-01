@@ -23,7 +23,7 @@ const VIEW_MODULES = {
 const VIEWS = Object.keys(VIEW_MODULES);
 const $ = (sel) => document.querySelector(sel);
 
-const listPrefs = (status = 'all') => ({ query: '', filters: {}, status, naOnly: true, sort: 'id-desc' });
+const listPrefs = (status = 'all') => ({ query: '', filters: {}, traits: [], status, naOnly: true, sort: 'id-desc' });
 const defaultPrefs = () => ({
   catalogue: listPrefs(),
   chaldea: listPrefs('owned'),
