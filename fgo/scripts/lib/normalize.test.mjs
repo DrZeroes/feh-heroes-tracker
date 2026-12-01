@@ -53,7 +53,7 @@ test('normalizeServant : Mash (forme complète)', () => {
   const m = normalizeServant(byNo(1), naS);
   assert.deepEqual(Object.keys(m), [
     'id', 'name', 'className', 'classGroup', 'rarity', 'attribute', 'deck', 'npCard', 'npTarget',
-    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable',
+    'alignments', 'gender', 'illustrator', 'voice', 'costumes', 'image', 'imageFull', 'naAvailable', 'obtain',
   ]);
   assert.equal(m.id, 1);
   assert.equal(m.name, 'Mash Kyrielight');
@@ -129,4 +129,15 @@ test('buildServants : jouables seulement, triés par id', () => {
 });
 test('buildCes : triées par id', () => {
   assert.deepEqual(buildCes(fx.cesJP, fx.cesNA).map((e) => e.id), [1, 2, 191, 2683]);
+});
+test('obtainMap / obtain : modes d\'obtention Chaldea, ordre stable, absent → []', async () => {
+  const { obtainMap, OBTAIN_ORDER } = await import('./normalize.mjs');
+  assert.deepEqual(OBTAIN_ORDER, ['permanent', 'limited', 'story', 'friendPoint', 'eventReward', 'clearReward', 'heroine', 'unavailable']);
+  const m = obtainMap(fx.chaldeaServants);
+  assert.deepEqual(m.get(11), ['permanent', 'friendPoint'], 'trié selon OBTAIN_ORDER');
+  const list = buildServants(fx.servantsJP, fx.servantsNA, {}, m);
+  assert.deepEqual(list.find((s) => s.id === 1).obtain, ['heroine']);
+  assert.deepEqual(list.find((s) => s.id === 413).obtain, ['limited']);
+  assert.deepEqual(normalizeServant(byNo(10), naS).obtain, [], 'sans carte → []');
+  assert.deepEqual(obtainMap([{ collectionNo: 5, obtains: ['weird', 'limited'] }, { collectionNo: 0 }]).get(5), ['limited', 'weird']);
 });

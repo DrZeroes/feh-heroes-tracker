@@ -76,3 +76,11 @@ test('fetchExport : TimeoutError de fetch → retry puis échec', async () => {
   );
   assert.equal(n, 2);
 });
+test('fetchExport : URL absolue utilisée telle quelle', async () => {
+  let seen;
+  const out = await fetchExport('https://example.org/data/servants.json', {
+    fetchImpl: async (url) => { seen = url; return ok([1]); }, sleepImpl: noSleep,
+  });
+  assert.deepEqual(out, [1]);
+  assert.equal(seen, 'https://example.org/data/servants.json');
+});

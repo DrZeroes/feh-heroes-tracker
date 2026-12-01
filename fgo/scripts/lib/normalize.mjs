@@ -35,7 +35,7 @@ export function naNameMap(list) {
   return new Map((list || []).filter((x) => x.collectionNo > 0).map((x) => [x.collectionNo, x.name]));
 }
 
-export function normalizeServant(s, naNames) {
+export function normalizeServant(s, naNames, obtains = new Map()) {
   const np = (s.noblePhantasms || [])[0] || {};
   return {
     id: s.collectionNo,
@@ -56,6 +56,7 @@ export function normalizeServant(s, naNames) {
     image: s.extraAssets?.faces?.ascension?.['1'] ?? null,
     imageFull: s.extraAssets?.charaGraph?.ascension?.['1'] ?? null,
     naAvailable: naNames.has(s.collectionNo),
+    obtain: obtains.get(s.collectionNo) ?? [],
   };
 }
 
@@ -82,13 +83,26 @@ export function applyOverrides(items, overrides) {
 
 const byId = (a, b) => a.id - b.id;
 
-export function buildServants(jp, na, overrides = {}) {
+export function buildServants(jp, na, overrides = {}, obtains = new Map()) {
   const naNames = naNameMap(na);
-  const list = jp.filter(isPlayableServant).map((s) => normalizeServant(s, naNames));
+  const list = jp.filter(isPlayableServant).map((s) => normalizeServant(s, naNames, obtains));
   return applyOverrides(list, overrides).sort(byId);
 }
 
 export function buildCes(jp, na) {
   const naNames = naNameMap(na);
   return jp.filter(isCe).map((e) => normalizeCe(e, naNames)).sort(byId);
+}
+
+// Modes d'obtention (données de l'appli Chaldea, chaldea-center/chaldea-data, wiki/servants.json).
+export const OBTAIN_ORDER = ['permanent', 'limited', 'story', 'friendPoint', 'eventReward', 'clearReward', 'heroine', 'unavailable'];
+const obtainRank = (o) => { const i = OBTAIN_ORDER.indexOf(o); return i < 0 ? OBTAIN_ORDER.length : i; };
+
+export function obtainMap(list) {
+  const m = new Map();
+  for (const s of list || []) {
+    if (!(s.collectionNo > 0) || !Array.isArray(s.obtains)) continue;
+    m.set(s.collectionNo, [...new Set(s.obtains)].sort((a, b) => obtainRank(a) - obtainRank(b) || a.localeCompare(b)));
+  }
+  return m;
 }

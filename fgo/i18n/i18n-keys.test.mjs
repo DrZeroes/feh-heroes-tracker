@@ -41,7 +41,7 @@ test('clés dynamiques : facettes, tris, CE, champs, paliers, avertissements', (
 test('valeurs réelles du catalogue : toutes libellées', () => {
   const keys = new Set();
   for (const s of servants) {
-    for (const f of FACETS) keys.add(`${f}.${s[f]}`);
+    for (const f of FACETS) for (const v of (Array.isArray(s[f]) ? s[f] : [s[f]])) keys.add(`${f}.${v}`);
     for (const a of s.alignments) keys.add(`alignment.${a}`);
   }
   for (const c of ces) keys.add(`ceType.${c.ceType}`);

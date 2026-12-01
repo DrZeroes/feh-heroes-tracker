@@ -57,3 +57,11 @@ test('wishlistSummary / ceSummary', () => {
   c = setCe(setCe(setCe(c, 1, {}), 191, { mlb: true }), 99999, {});
   assert.deepEqual(ceSummary(c, [{ id: 1 }, { id: 2 }, { id: 191 }]), { owned: 2, total: 3, mlb: 1 });
 });
+test('completion : facette multivaluée (un servant compte dans chacun de ses modes)', () => {
+  const servants = [{ id: 1, obtain: ['permanent', 'friendPoint'] }, { id: 2, obtain: ['limited'] }, { id: 3, obtain: [] }];
+  assert.deepEqual(completion(servants, new Set(['1']), 'obtain', ['permanent', 'limited', 'friendPoint']), [
+    { value: 'permanent', owned: 1, total: 1 },
+    { value: 'limited', owned: 0, total: 1 },
+    { value: 'friendPoint', owned: 1, total: 1 },
+  ]);
+});

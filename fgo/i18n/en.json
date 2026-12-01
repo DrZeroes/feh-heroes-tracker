@@ -181,5 +181,17 @@
   "about.privacy": "Privacy",
   "about.privacyBody": "Your collection stays in this browser (localStorage). Nothing is sent anywhere; use Export to back it up.",
   "about.legal": "Legal",
-  "about.fanSite": "Unofficial fan site. Fate/Grand Order © TYPE-MOON / FGO PROJECT."
+  "about.fanSite": "Unofficial fan site. Fate/Grand Order © TYPE-MOON / FGO PROJECT.",
+  "facet.obtain": "Availability",
+  "obtain.permanent": "Permanent",
+  "obtain.limited": "Limited",
+  "obtain.story": "Story-locked",
+  "obtain.friendPoint": "Friend Points (FP)",
+  "obtain.eventReward": "Event reward",
+  "obtain.clearReward": "Quest reward",
+  "obtain.heroine": "Mash",
+  "obtain.unavailable": "Unavailable",
+  "stats.byObtain": "By availability",
+  "detail.obtain": "Availability",
+  "about.obtainSource": "Availability (permanent, limited, FP, event or quest reward…) comes from the open-source Chaldea app data (chaldea-center/chaldea-data)."
 }

@@ -21,6 +21,7 @@ export function render(root, ctx) {
     gauge('stats.byRarity', 'rarity'),
     gauge('stats.byAttribute', 'attribute'),
     gauge('stats.byNpCard', 'npCard'),
+    gauge('stats.byObtain', 'obtain'),
     barBlock(t('stats.counters'), COUNTERS.map((k) => ({ label: t(`stats.${k}`), count: c[k] }))),
   );
   if (tl.length) root.append(barBlock(t('stats.timeline'), tl.map((r) => ({ label: r.month, count: r.count }))));

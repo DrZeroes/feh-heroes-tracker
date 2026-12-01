@@ -22,6 +22,7 @@ export function servantCard(s, ctx) {
       icon ? h('img', { class: 'class-icon', src: icon, alt: cls, title: cls, loading: 'lazy' }) : null),
     h('span', { class: 'stars', text: stars(s.rarity) }),
     s.npTarget ? h('span', { class: 'np-target', text: t(`npTargetShort.${s.npTarget}`) }) : null,
+    s.obtain?.length ? h('span', { class: 'obtain', text: s.obtain.map((o) => t(`obtain.${o}`)).join(' · ') }) : null,
     h('span', { class: 'name', text: s.name }),
     h('div', { class: 'badges' },
       own ? h('span', { class: 'badge', text: `NP${own.npLevel}` }) : null,

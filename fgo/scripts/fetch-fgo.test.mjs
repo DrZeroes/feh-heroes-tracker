@@ -4,11 +4,12 @@ import { readFile, writeFile, mkdtemp, readdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { run, EXPORTS } from './fetch-fgo.mjs';
+import { run, EXPORTS, OBTAIN_URL } from './fetch-fgo.mjs';
 
 const fx = JSON.parse(await readFile(new URL('./fixtures/atlas-sample.json', import.meta.url), 'utf8'));
 const byPath = Object.fromEntries(Object.entries(EXPORTS).map(([k, p]) => [p, fx[k]]));
 const fetchImpl = async (url) => {
+  if (url === OBTAIN_URL) return { ok: true, status: 200, json: async () => fx.chaldeaServants };
   const key = Object.keys(byPath).find((p) => url.endsWith(`/${p}`));
   if (!key) return { ok: false, status: 404, json: async () => ({}) };
   return { ok: true, status: 200, json: async () => byPath[key] };
@@ -91,4 +92,24 @@ test('run : overrides JSON invalide → erreur nommée, rien n\'est écrit', asy
   await writeFile(overridesPath, '{bad');
   await assert.rejects(run(base(outDir, { overridesPath })), /invalid JSON in servants\.overrides\.json/);
   assert.deepEqual(await readdir(outDir), ['servants.overrides.json']);
+});
+test('run : modes d\'obtention Chaldea intégrés', async () => {
+  const outDir = await tmpDir();
+  await run(base(outDir));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  assert.deepEqual(s.servants.find((x) => x.id === 11).obtain, ['permanent', 'friendPoint']);
+  assert.deepEqual(s.servants.find((x) => x.id === 413).obtain, ['limited']);
+  assert.match(s.source, /Chaldea/);
+});
+test('run : Chaldea indisponible → obtention reprise du fichier précédent, avertissement, Atlas écrit', async () => {
+  const outDir = await tmpDir();
+  await writeFile(new URL('servants.json', outDir), `${JSON.stringify({ count: 6, servants: [{ id: 413, obtain: ['limited'] }] })}\n`);
+  const warnings = [];
+  const noChaldea = async (url) => (url === OBTAIN_URL ? { ok: false, status: 404, json: async () => ({}) } : fetchImpl(url));
+  await run(base(outDir, { fetchImpl: noChaldea, warn: (m) => warnings.push(m) }));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  assert.deepEqual(s.servants.find((x) => x.id === 413).obtain, ['limited']);
+  assert.deepEqual(s.servants.find((x) => x.id === 1).obtain, []);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /obtention indisponibles/);
 });

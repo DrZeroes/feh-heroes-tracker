@@ -12,7 +12,7 @@ export async function fetchExport(path, {
   timeoutMs = 120000,
   userAgent = DEFAULT_UA,
 } = {}) {
-  const url = `${ATLAS_BASE}/${path}`;
+  const url = /^https?:\/\//.test(path) ? path : `${ATLAS_BASE}/${path}`; // URL absolue acceptée (source hors Atlas)
   let attempt = 0;
   // Échec réseau (fetch ou lecture du corps) : back-off puis retry, ou échec après maxRetries.
   const backOffOrThrow = async (err) => {

@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
-import { buildServants, buildCes } from './lib/normalize.mjs';
+import { buildServants, buildCes, obtainMap } from './lib/normalize.mjs';
 
 export const EXPORTS = {
   servantsJP: 'JP/nice_servant_lore_lang_en.json',
@@ -12,7 +12,7 @@ export const EXPORTS = {
   cesJP: 'JP/basic_equip_lang_en.json',
   cesNA: 'NA/basic_equip.json',
 };
-const SOURCE_SERVANTS = 'Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant)';
+const SOURCE_SERVANTS = 'Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant) + Chaldea (chaldea-center/chaldea-data, obtain)';
 const SOURCE_CES = 'Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)';
 
 async function readJsonOr(url, fallback) {
@@ -59,6 +59,20 @@ function checkDrop(label, count, prev, maxDropRatio) {
   }
 }
 
+// Modes d'obtention : source secondaire (Chaldea). En cas d'échec on garde ceux du catalogue précédent
+// plutôt que de bloquer la mise à jour Atlas.
+export const OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/servants.json';
+
+async function loadObtains(opts, servantsUrl, warn) {
+  try {
+    return obtainMap(await fetchExport(OBTAIN_URL, opts));
+  } catch (err) {
+    warn(`[fetch-fgo] modes d'obtention indisponibles (${err.message}) — reprise du catalogue précédent`);
+    const prev = await readFile(servantsUrl, 'utf8').then(JSON.parse, () => null);
+    return new Map((prev?.servants || []).filter((s) => Array.isArray(s.obtain)).map((s) => [s.id, s.obtain]));
+  }
+}
+
 export async function run({
   fetchImpl = globalThis.fetch,
   sleepImpl,
@@ -69,6 +83,7 @@ export async function run({
   maxDropRatio = 0.9,
   outDir = new URL('../data/', import.meta.url),
   overridesPath = new URL('../data/servants.overrides.json', import.meta.url),
+  warn = (msg) => console.warn(msg),
 } = {}) {
   const opts = { fetchImpl };
   if (sleepImpl) opts.sleepImpl = sleepImpl;
@@ -77,12 +92,13 @@ export async function run({
   const raw = {};
   for (const [key, path] of Object.entries(EXPORTS)) raw[key] = await fetchExport(path, opts);
 
-  const overrides = await readJsonOr(overridesPath, {});
-  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides);
-  const ces = buildCes(raw.cesJP, raw.cesNA);
-
   const servantsUrl = new URL('servants.json', outDir);
   const cesUrl = new URL('ces.json', outDir);
+  const obtains = await loadObtains(opts, servantsUrl, warn);
+
+  const overrides = await readJsonOr(overridesPath, {});
+  const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides, obtains);
+  const ces = buildCes(raw.cesJP, raw.cesNA);
   checkFloor('servants', servants.length, minServants);
   checkFloor('CEs', ces.length, minCes);
   checkDrop('servants', servants.length, await previousCount(servantsUrl, 'servants.json'), maxDropRatio);

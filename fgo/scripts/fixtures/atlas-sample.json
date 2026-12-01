@@ -581,5 +581,50 @@
    "collectionNo": 191,
    "name": "Crown of the Star"
   }
+ ],
+ "chaldeaServants": [
+  {
+   "collectionNo": 1,
+   "obtains": [
+    "heroine"
+   ]
+  },
+  {
+   "collectionNo": 10,
+   "obtains": [
+    "permanent"
+   ]
+  },
+  {
+   "collectionNo": 11,
+   "obtains": [
+    "friendPoint",
+    "permanent"
+   ]
+  },
+  {
+   "collectionNo": 377,
+   "obtains": [
+    "limited"
+   ]
+  },
+  {
+   "collectionNo": 413,
+   "obtains": [
+    "limited"
+   ]
+  },
+  {
+   "collectionNo": 444,
+   "obtains": [
+    "limited"
+   ]
+  },
+  {
+   "collectionNo": 83,
+   "obtains": [
+    "unavailable"
+   ]
+  }
  ]
 }

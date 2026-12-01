@@ -90,6 +90,7 @@ function draw(ctx) {
         text: s.npCard ? [t(`npCard.${s.npCard}`), s.npTarget ? t(`npTarget.${s.npTarget}`) : null].filter(Boolean).join(' · ') : '—',
       }),
       h('dt', { text: t('detail.deck') }), h('dd', {}, s.deck.map((c) => h('span', { class: `chip np-${c ?? 'none'}`, text: deckLabel(c).slice(0, 1) }))),
+      h('dt', { text: t('detail.obtain') }), h('dd', { text: (s.obtain || []).map((o) => t(`obtain.${o}`)).join(' · ') || '—' }),
       h('dt', { text: t('detail.illustrator') }), h('dd', { text: s.illustrator || '—' }),
       h('dt', { text: t('detail.voice') }), h('dd', { text: s.voice || '—' })),
     h('label', { class: 'toggle' },

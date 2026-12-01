@@ -31,9 +31,10 @@ export function completion(servants, owned, facet, order = []) {
   const total = new Map();
   const own = new Map();
   for (const s of servants) {
-    const v = s[facet];
-    total.set(v, (total.get(v) || 0) + 1);
-    if (owned.has(String(s.id))) own.set(v, (own.get(v) || 0) + 1);
+    for (const v of (Array.isArray(s[facet]) ? s[facet] : [s[facet]])) { // facette multivaluée (obtain)
+      total.set(v, (total.get(v) || 0) + 1);
+      if (owned.has(String(s.id))) own.set(v, (own.get(v) || 0) + 1);
+    }
   }
   const extra = [...total.keys()].filter((v) => !order.includes(v)).sort((a, b) => String(a).localeCompare(String(b)));
   return [...order.filter((v) => total.has(v)), ...extra]

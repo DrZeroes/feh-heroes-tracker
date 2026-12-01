@@ -11,6 +11,7 @@ export function render(root, ctx) {
     })),
     h('p', { class: 'about' }, h('a', { href: 'https://atlasacademy.io/', target: '_blank', rel: 'noopener', text: 'atlasacademy.io' })),
     sec(t('about.fategc'), t('about.fategcBody')),
+    h('p', { class: 'about', text: t('about.obtainSource') }),
     sec(t('about.privacy'), t('about.privacyBody')),
     sec(t('about.legal'), t('about.fanSite')),
   );

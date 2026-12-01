@@ -15,7 +15,7 @@ const S = [
 const ids = (l) => l.map((s) => s.id);
 
 test('constantes', () => {
-  assert.deepEqual(FACETS, ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender']);
+  assert.deepEqual(FACETS, ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender', 'obtain']);
   assert.equal(ORDERS.classGroup.length, 15);
   assert.deepEqual(ORDERS.rarity, [5, 4, 3, 2, 1, 0]);
   assert.deepEqual(SORTS, ['id-desc', 'id-asc', 'name', 'rarity']);
@@ -79,7 +79,7 @@ test('costumeOptions : doublons numérotés, nom vide → #N', () => {
 });
 test('filtres multiples (boutons) : OU dans une facette, ET entre facettes', async () => {
   const { selectedValues, toggleValue, CHIP_FACETS, SELECT_FACETS, classIconUrl } = await import('./catalog-view.mjs');
-  assert.deepEqual(CHIP_FACETS, ['classGroup', 'rarity', 'npCard', 'npTarget']);
+  assert.deepEqual(CHIP_FACETS, ['classGroup', 'rarity', 'npCard', 'npTarget', 'obtain']);
   assert.deepEqual(SELECT_FACETS, ['attribute', 'gender']);
   assert.deepEqual(selectedValues(['5', 4, '', null]), ['5', '4']);
   assert.deepEqual(selectedValues('arts'), ['arts']);
@@ -92,4 +92,16 @@ test('filtres multiples (boutons) : OU dans une facette, ET entre facettes', asy
   assert.deepEqual(ids(filterServants(S, { filters: { rarity: [] } })), [1, 11, 413, 10]);
   assert.equal(classIconUrl('saber'), 'https://static.atlasacademy.io/JP/ClassIcons/class3_1.png');
   assert.equal(classIconUrl('nope'), null);
+});
+test('facette multivaluée obtain : options aplaties, un mode coché suffit', () => {
+  const L = [
+    { id: 1, obtain: ['heroine'], naAvailable: true, name: 'a' },
+    { id: 11, obtain: ['permanent', 'friendPoint'], naAvailable: true, name: 'b' },
+    { id: 413, obtain: ['limited'], naAvailable: true, name: 'c' },
+    { id: 9, obtain: [], naAvailable: true, name: 'd' },
+  ];
+  assert.deepEqual(facetOptions(L, 'obtain'), ['permanent', 'limited', 'friendPoint', 'heroine']);
+  assert.deepEqual(ids(filterServants(L, { filters: { obtain: ['friendPoint'] } })), [11]);
+  assert.deepEqual(ids(filterServants(L, { filters: { obtain: ['limited', 'heroine'] } })), [1, 413]);
+  assert.deepEqual(ids(filterServants(L, { filters: { obtain: [] } })), [1, 11, 413, 9]);
 });

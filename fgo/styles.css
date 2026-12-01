@@ -98,3 +98,4 @@
 .class-icon { position: absolute; top: .2rem; left: .2rem; width: 1.6rem; height: 1.6rem; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
 .card .stars { display: block; margin-top: .3rem; color: #e0a800; font-size: .8rem; letter-spacing: .05em; }
 .card .np-target { display: block; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.card .obtain { display: block; font-size: .64rem; color: var(--muted); margin-top: .1rem; }

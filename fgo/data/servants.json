@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T10:58:04.850Z",
-  "source": "Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant)",
+  "generatedAt": "2026-12-01T13:16:13.332Z",
+  "source": "Atlas Academy exports (JP nice_servant_lore_lang_en + NA basic_servant) + Chaldea (chaldea-center/chaldea-data, obtain)",
   "count": 475,
   "servants": [
     {
@@ -66,7 +66,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_8001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/800100/800100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "heroine"
+      ]
     },
     {
       "id": 2,
@@ -99,7 +102,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100100/100100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 3,
@@ -132,7 +138,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100200/100200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 4,
@@ -160,7 +169,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100300/100300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint",
+        "eventReward"
+      ]
     },
     {
       "id": 5,
@@ -201,7 +214,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100500/100500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 6,
@@ -234,7 +250,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100800/100800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 7,
@@ -262,7 +281,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101300/101300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 8,
@@ -295,7 +318,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101800/101800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 9,
@@ -323,7 +349,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102200/102200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 10,
@@ -351,7 +381,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102600/102600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 11,
@@ -384,7 +417,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200100/200100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 12,
@@ -412,7 +448,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200200/200200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 13,
@@ -445,7 +484,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200300/200300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 14,
@@ -473,7 +516,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200500/200500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 15,
@@ -506,7 +552,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201200/201200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 16,
@@ -534,7 +584,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201300/201300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 17,
@@ -562,7 +615,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300100/300100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 18,
@@ -590,7 +647,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300500/300500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 19,
@@ -618,7 +678,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300600/300600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 20,
@@ -646,7 +709,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300700/300700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 21,
@@ -674,7 +741,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300900/300900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 22,
@@ -702,7 +772,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301000/301000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 23,
@@ -735,7 +809,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400100/400100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 24,
@@ -763,7 +841,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400600/400600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 25,
@@ -796,7 +877,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400800/400800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 26,
@@ -824,7 +908,12 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401100/401100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 27,
@@ -857,7 +946,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401400/401400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 28,
@@ -885,7 +978,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401500/401500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 29,
@@ -913,7 +1010,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401700/401700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 30,
@@ -941,7 +1041,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401900/401900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 31,
@@ -969,7 +1072,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500100/500100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 32,
@@ -997,7 +1104,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500200/500200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 33,
@@ -1025,7 +1135,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500500/500500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 34,
@@ -1053,7 +1166,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500700/500700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 35,
@@ -1081,7 +1197,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501400/501400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 36,
@@ -1109,7 +1229,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501500/501500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 37,
@@ -1137,7 +1260,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501900/501900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 38,
@@ -1170,7 +1296,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5021000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502100/502100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story",
+        "clearReward"
+      ]
     },
     {
       "id": 39,
@@ -1198,7 +1328,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600100/600100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 40,
@@ -1226,7 +1359,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600200/600200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 41,
@@ -1254,7 +1390,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601000/601000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 42,
@@ -1282,7 +1421,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601100/601100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 43,
@@ -1315,7 +1458,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601200/601200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 44,
@@ -1343,7 +1489,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601300/601300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 45,
@@ -1371,7 +1520,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601400/601400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 46,
@@ -1399,7 +1551,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601700/601700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 47,
@@ -1427,7 +1582,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700100/700100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 48,
@@ -1455,7 +1613,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700200/700200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 49,
@@ -1483,7 +1644,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700300/700300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 50,
@@ -1511,7 +1676,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700500/700500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 51,
@@ -1544,7 +1712,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700600/700600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 52,
@@ -1572,7 +1743,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700700/700700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 53,
@@ -1600,7 +1774,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700900/700900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 54,
@@ -1628,7 +1805,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701000/701000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 55,
@@ -1656,7 +1836,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701100/701100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 56,
@@ -1689,7 +1873,12 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701300/701300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 57,
@@ -1717,7 +1906,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701500/701500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 58,
@@ -1750,7 +1942,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701600/701600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 59,
@@ -1783,7 +1978,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900100/900100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 60,
@@ -1811,7 +2009,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200900/200900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 61,
@@ -1839,7 +2040,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502600/502600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 62,
@@ -1867,7 +2071,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500300/500300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 63,
@@ -1895,7 +2102,12 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200600/200600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 64,
@@ -1923,7 +2135,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301600/301600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 65,
@@ -1951,7 +2167,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400300/400300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 66,
@@ -1979,7 +2198,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400900/400900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 67,
@@ -2007,7 +2229,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501700/501700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 68,
@@ -2040,7 +2265,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102700/102700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 69,
@@ -2068,7 +2296,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2024000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202400/202400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 70,
@@ -2101,7 +2332,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301300/301300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 71,
@@ -2129,7 +2363,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300200/300200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 72,
@@ -2157,7 +2395,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101400/101400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 73,
@@ -2185,7 +2427,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402200/402200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 74,
@@ -2213,7 +2458,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500400/500400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 75,
@@ -2246,7 +2494,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600500/600500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 76,
@@ -2283,7 +2534,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100900/100900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 77,
@@ -2311,7 +2565,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201100/201100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 78,
@@ -2339,7 +2596,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301900/301900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 79,
@@ -2372,7 +2632,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501000/501000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 80,
@@ -2400,7 +2664,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501100/501100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 81,
@@ -2433,7 +2701,12 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600700/600700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 82,
@@ -2461,7 +2734,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700400/700400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 84,
@@ -2494,7 +2770,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201500/201500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 85,
@@ -2535,7 +2814,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300400/300400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 86,
@@ -2568,7 +2850,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601800/601800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 87,
@@ -2596,7 +2881,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301100/301100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 88,
@@ -2624,7 +2912,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301200/301200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 89,
@@ -2652,7 +2943,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/700800/700800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 90,
@@ -2679,7 +2973,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100600/100600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 91,
@@ -2720,7 +3017,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102800/102800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 92,
@@ -2748,7 +3048,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602300/602300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 93,
@@ -2781,7 +3084,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900200/900200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 94,
@@ -2814,7 +3120,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400400/400400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 95,
@@ -2842,7 +3151,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201800/201800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 96,
@@ -2875,7 +3188,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100200/1100200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 97,
@@ -2903,7 +3219,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/701400/701400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 98,
@@ -2936,7 +3255,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702000/702000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 99,
@@ -2973,7 +3295,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401300/401300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 100,
@@ -3006,7 +3331,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502300/502300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 101,
@@ -3034,7 +3362,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101900/101900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 102,
@@ -3062,7 +3393,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301700/301700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 103,
@@ -3090,7 +3424,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502500/502500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 104,
@@ -3118,7 +3455,12 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501600/501600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 105,
@@ -3146,7 +3488,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201000/201000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 106,
@@ -3179,7 +3525,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100300/1100300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 107,
@@ -3207,7 +3556,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100100/1100100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 108,
@@ -3235,7 +3587,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/400200/400200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 109,
@@ -3263,7 +3618,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601500/601500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 110,
@@ -3291,7 +3649,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600300/600300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 111,
@@ -3319,7 +3681,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502000/502000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 112,
@@ -3352,7 +3717,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6021000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602100/602100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 113,
@@ -3380,7 +3748,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502200/502200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 114,
@@ -3408,7 +3779,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702300/702300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 115,
@@ -3436,7 +3810,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402300/402300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 116,
@@ -3464,7 +3841,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702200/702200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 117,
@@ -3497,7 +3877,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/601900/601900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 118,
@@ -3525,7 +3909,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401200/401200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 119,
@@ -3553,7 +3940,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302000/302000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 120,
@@ -3586,7 +3976,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501200/501200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 121,
@@ -3619,7 +4012,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102000/102000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 122,
@@ -3652,7 +4048,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/200800/200800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 123,
@@ -3689,7 +4088,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/100700/100700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 124,
@@ -3722,7 +4124,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600900/600900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 125,
@@ -3750,7 +4156,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201400/201400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 126,
@@ -3787,7 +4197,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101200/101200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story",
+        "clearReward"
+      ]
     },
     {
       "id": 127,
@@ -3815,7 +4229,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500900/500900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 128,
@@ -3843,7 +4260,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3024000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302400/302400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 129,
@@ -3871,7 +4291,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202600/202600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 130,
@@ -3899,7 +4322,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502700/502700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 131,
@@ -3927,7 +4353,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202500/202500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 132,
@@ -3955,7 +4384,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4024000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402400/402400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 133,
@@ -3983,7 +4415,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6024000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602400/602400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 134,
@@ -4011,7 +4446,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302500/302500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 135,
@@ -4039,7 +4477,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900400/900400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 136,
@@ -4072,7 +4513,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/502800/502800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 137,
@@ -4100,7 +4544,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202700/202700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 138,
@@ -4128,7 +4575,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101000/101000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 139,
@@ -4156,7 +4606,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/600800/600800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 140,
@@ -4184,7 +4637,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300300/300300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 141,
@@ -4212,7 +4668,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302600/302600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 142,
@@ -4240,7 +4699,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202000/202000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 143,
@@ -4273,7 +4735,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/300800/300800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 144,
@@ -4301,7 +4766,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/401800/401800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 145,
@@ -4334,7 +4802,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/501800/501800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 146,
@@ -4362,7 +4833,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302700/302700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 147,
@@ -4390,7 +4864,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100400/1100400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 148,
@@ -4418,7 +4895,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302800/302800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story",
+        "clearReward"
+      ]
     },
     {
       "id": 150,
@@ -4455,7 +4936,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/500800/500800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 153,
@@ -4483,7 +4967,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/101700/101700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 154,
@@ -4511,7 +4998,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602500/602500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 155,
@@ -4539,7 +5029,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7024000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702400/702400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 156,
@@ -4572,7 +5065,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202300/202300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 157,
@@ -4600,7 +5096,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/201600/201600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 158,
@@ -4628,7 +5127,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100500/1100500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 159,
@@ -4661,7 +5163,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602600/602600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 160,
@@ -4694,7 +5199,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/102900/102900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 161,
@@ -4727,7 +5235,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702500/702500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 162,
@@ -4755,7 +5266,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702600/702600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 163,
@@ -4783,7 +5297,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000200/1000200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 164,
@@ -4816,7 +5333,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000100/1000100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 165,
@@ -4844,7 +5364,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103000/103000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 166,
@@ -4872,7 +5395,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300100/2300100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 167,
@@ -4900,7 +5426,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000300/1000300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 169,
@@ -4928,7 +5457,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503000/503000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 170,
@@ -4956,7 +5488,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602700/602700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 171,
@@ -4989,7 +5524,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702700/702700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 172,
@@ -5017,7 +5555,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4025000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402500/402500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 173,
@@ -5045,7 +5586,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900500/900500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 174,
@@ -5078,7 +5622,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702800/702800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 175,
@@ -5106,7 +5653,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503200/503200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 176,
@@ -5134,7 +5684,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103100/103100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 177,
@@ -5162,7 +5715,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602800/602800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 178,
@@ -5190,7 +5746,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/702900/702900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 179,
@@ -5218,7 +5777,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4027000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402700/402700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 180,
@@ -5246,7 +5808,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202800/202800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 181,
@@ -5274,7 +5839,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/302900/302900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 182,
@@ -5302,7 +5870,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4026000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402600/402600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 183,
@@ -5335,7 +5906,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303000/303000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 184,
@@ -5363,7 +5937,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2021000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202100/202100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 185,
@@ -5391,7 +5968,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/602900/602900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 186,
@@ -5419,7 +5999,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/301400/301400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 187,
@@ -5447,7 +6031,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103200/103200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 188,
@@ -5475,7 +6062,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603000/603000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 189,
@@ -5512,7 +6102,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603100/603100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 190,
@@ -5540,7 +6133,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000400/1000400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 191,
@@ -5568,7 +6164,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000500/1000500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 192,
@@ -5596,7 +6195,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503300/503300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 193,
@@ -5624,7 +6226,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303100/303100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 194,
@@ -5652,7 +6257,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503400/503400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 195,
@@ -5680,7 +6288,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500100/2500100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 196,
@@ -5713,7 +6324,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303200/303200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 197,
@@ -5741,7 +6355,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202200/202200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 198,
@@ -5769,7 +6386,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500200/2500200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 199,
@@ -5797,7 +6417,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603200/603200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 200,
@@ -5825,7 +6448,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/202900/202900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 201,
@@ -5853,7 +6479,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503500/503500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 202,
@@ -5881,7 +6510,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703000/703000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 203,
@@ -5909,7 +6541,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503600/503600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 204,
@@ -5937,7 +6573,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100600/1100600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 205,
@@ -5965,7 +6604,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4028000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402800/402800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 206,
@@ -5998,7 +6640,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4029000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/402900/402900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 207,
@@ -6026,7 +6671,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203000/203000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 208,
@@ -6054,7 +6702,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503800/503800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 209,
@@ -6087,7 +6738,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000700/1000700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 210,
@@ -6124,7 +6778,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603300/603300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 211,
@@ -6152,7 +6809,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4030000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403000/403000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 212,
@@ -6180,7 +6840,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203100/203100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 213,
@@ -6213,7 +6876,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103300/103300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 214,
@@ -6241,7 +6907,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303300/303300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 215,
@@ -6269,7 +6938,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/503900/503900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 216,
@@ -6297,7 +6969,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203200/203200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 217,
@@ -6325,7 +7000,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303400/303400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 218,
@@ -6353,7 +7031,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603400/603400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 219,
@@ -6381,7 +7062,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703100/703100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 220,
@@ -6418,7 +7102,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300200/2300200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 221,
@@ -6446,7 +7133,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103400/103400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 222,
@@ -6474,7 +7164,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500300/2500300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 223,
@@ -6502,7 +7195,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103500/103500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 224,
@@ -6530,7 +7226,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000800/1000800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 225,
@@ -6558,7 +7257,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504000/504000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 226,
@@ -6586,7 +7288,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703200/703200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 227,
@@ -6619,7 +7324,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103600/103600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 228,
@@ -6647,7 +7355,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303500/303500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 229,
@@ -6675,7 +7386,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900600/900600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 230,
@@ -6703,7 +7417,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603500/603500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 231,
@@ -6731,7 +7448,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4031000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403100/403100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 232,
@@ -6759,7 +7479,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303600/303600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 233,
@@ -6796,7 +7519,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900700/900700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 234,
@@ -6824,7 +7550,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1037000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103700/103700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 235,
@@ -6861,7 +7590,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603600/603600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 236,
@@ -6889,7 +7621,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504100/504100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 237,
@@ -6917,7 +7652,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504200/504200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 238,
@@ -6954,7 +7692,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1000900/1000900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 239,
@@ -6982,7 +7723,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6037000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603700/603700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 241,
@@ -7010,7 +7754,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4032000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403200/403200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 242,
@@ -7038,7 +7785,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900800/900800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 243,
@@ -7066,7 +7816,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603900/603900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 244,
@@ -7094,7 +7847,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300300/2300300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 245,
@@ -7122,7 +7878,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103900/103900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 246,
@@ -7150,7 +7909,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203400/203400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 247,
@@ -7188,7 +7951,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703300/703300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 248,
@@ -7216,7 +7982,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2033000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203300/203300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 249,
@@ -7249,7 +8018,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504300/504300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 250,
@@ -7277,7 +8049,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100700/1100700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 251,
@@ -7305,7 +8080,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703500/703500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 252,
@@ -7338,7 +8116,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303800/303800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 253,
@@ -7371,7 +8152,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403500/403500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 254,
@@ -7399,7 +8183,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/103800/103800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 255,
@@ -7427,7 +8214,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2035000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203500/203500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 256,
@@ -7455,7 +8245,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/303900/303900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 257,
@@ -7488,7 +8281,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403400/403400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 258,
@@ -7516,7 +8312,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504400/504400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 259,
@@ -7544,7 +8343,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/603800/603800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 260,
@@ -7572,7 +8374,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7034000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703400/703400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint"
+      ]
     },
     {
       "id": 261,
@@ -7605,7 +8410,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703600/703600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 262,
@@ -7633,7 +8441,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203600/203600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 263,
@@ -7661,7 +8472,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4036000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403600/403600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 264,
@@ -7689,7 +8503,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104000/104000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 265,
@@ -7717,7 +8534,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/900900/900900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 266,
@@ -7750,7 +8570,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304000/304000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 267,
@@ -7778,7 +8601,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604000/604000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 268,
@@ -7811,7 +8637,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1100900/1100900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 269,
@@ -7839,7 +8668,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2037000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203700/203700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 270,
@@ -7867,7 +8699,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104100/104100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 271,
@@ -7895,7 +8730,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203900/203900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 272,
@@ -7923,7 +8761,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/203800/203800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 273,
@@ -7956,7 +8797,11 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403900/403900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 274,
@@ -7984,7 +8829,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404000/404000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 275,
@@ -8012,7 +8860,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500400/2500400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 276,
@@ -8040,7 +8891,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204000/204000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 277,
@@ -8081,7 +8935,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403800/403800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 278,
@@ -8109,7 +8966,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104200/104200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 279,
@@ -8137,7 +8997,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304100/304100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 280,
@@ -8165,7 +9028,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304200/304200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 281,
@@ -8193,7 +9059,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500500/2500500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 282,
@@ -8221,7 +9090,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7037000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703700/703700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 283,
@@ -8249,7 +9121,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304300/304300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 284,
@@ -8277,7 +9152,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5045000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504500/504500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 285,
@@ -8305,7 +9183,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300400/2300400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 286,
@@ -8333,7 +9214,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204200/204200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 287,
@@ -8361,7 +9245,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7038000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703800/703800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 288,
@@ -8389,7 +9276,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304400/304400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 289,
@@ -8417,7 +9307,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500700/2500700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 290,
@@ -8445,7 +9338,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1045000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104500/104500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 291,
@@ -8473,7 +9369,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404100/404100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 292,
@@ -8501,7 +9400,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901000/901000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 293,
@@ -8538,7 +9440,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104400/104400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 294,
@@ -8571,7 +9476,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204100/204100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 295,
@@ -8599,7 +9507,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500600/2500600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 296,
@@ -8632,7 +9543,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4037000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/403700/403700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 297,
@@ -8665,7 +9579,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001000/1001000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 298,
@@ -8698,7 +9615,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104700/104700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 299,
@@ -8731,7 +9651,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104600/104600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 300,
@@ -8764,7 +9687,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304600/304600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 301,
@@ -8792,7 +9718,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104800/104800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 302,
@@ -8820,7 +9749,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104900/104900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 303,
@@ -8848,7 +9780,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101000/1101000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 304,
@@ -8876,7 +9811,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604100/604100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 305,
@@ -8909,7 +9847,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901100/901100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 306,
@@ -8937,7 +9878,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7039000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/703900/703900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 307,
@@ -8965,7 +9909,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504600/504600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 308,
@@ -8993,7 +9940,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500800/2500800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 309,
@@ -9026,7 +9976,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7040000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704000/704000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 310,
@@ -9054,7 +10007,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105000/105000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 311,
@@ -9087,7 +10043,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204300/204300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 312,
@@ -9128,7 +10087,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304800/304800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 313,
@@ -9161,7 +10123,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304700/304700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 314,
@@ -9194,7 +10159,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604200/604200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 315,
@@ -9222,7 +10190,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404200/404200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 316,
@@ -9259,7 +10231,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800100/2800100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 317,
@@ -9287,7 +10262,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105100/105100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 318,
@@ -9315,7 +10293,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204400/204400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 319,
@@ -9343,7 +10324,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504800/504800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 320,
@@ -9371,7 +10355,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901200/901200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 321,
@@ -9399,7 +10386,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101100/1101100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 322,
@@ -9427,7 +10417,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4045000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404500/404500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 323,
@@ -9455,7 +10448,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7041000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704100/704100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 324,
@@ -9483,7 +10479,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501000/2501000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 325,
@@ -9511,7 +10510,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2045000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204500/204500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 326,
@@ -9539,7 +10541,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404600/404600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 327,
@@ -9567,7 +10572,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504900/504900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 328,
@@ -9595,7 +10603,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101200/1101200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 329,
@@ -9623,7 +10634,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305000/305000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 330,
@@ -9651,7 +10665,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505000/505000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 331,
@@ -9679,7 +10696,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404300/404300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 332,
@@ -9707,7 +10727,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404400/404400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 334,
@@ -9735,7 +10758,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2500900/2500900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 335,
@@ -9763,7 +10789,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800200/2800200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 336,
@@ -9791,7 +10820,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001100/1001100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 337,
@@ -9819,7 +10851,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105300/105300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 338,
@@ -9847,7 +10882,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001200/1001200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 339,
@@ -9875,7 +10913,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001300/1001300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 340,
@@ -9903,7 +10944,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/504700/504700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 341,
@@ -9931,7 +10975,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/304900/304900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 342,
@@ -9959,7 +11006,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404700/404700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 343,
@@ -9992,7 +11042,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105200/105200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 344,
@@ -10020,7 +11073,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/104300/104300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 345,
@@ -10048,7 +11104,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7042000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704200/704200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 346,
@@ -10081,7 +11140,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901300/901300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 347,
@@ -10109,7 +11171,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305100/305100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 348,
@@ -10137,7 +11202,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505100/505100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 349,
@@ -10165,7 +11234,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404800/404800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 350,
@@ -10193,7 +11265,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204600/204600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 351,
@@ -10220,7 +11295,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300500/2300500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 352,
@@ -10248,7 +11326,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001400/1001400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 353,
@@ -10276,7 +11358,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28003000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800300/2800300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 354,
@@ -10304,7 +11389,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1054000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105400/105400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 355,
@@ -10337,7 +11425,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704300/704300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 356,
@@ -10365,7 +11456,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101400/1101400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 357,
@@ -10398,7 +11492,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901400/901400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 358,
@@ -10426,7 +11523,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505200/505200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 359,
@@ -10459,7 +11559,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6045000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604500/604500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 360,
@@ -10492,7 +11595,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604400/604400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 361,
@@ -10525,7 +11631,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6043000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604300/604300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 362,
@@ -10553,7 +11662,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7044000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704400/704400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 363,
@@ -10581,7 +11693,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105500/105500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 364,
@@ -10614,7 +11729,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901500/901500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 365,
@@ -10642,7 +11760,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604600/604600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 366,
@@ -10670,7 +11791,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/404900/404900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 367,
@@ -10698,7 +11822,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28004000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800400/2800400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 368,
@@ -10726,7 +11853,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305300/305300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 369,
@@ -10754,7 +11884,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001500/1001500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 370,
@@ -10782,7 +11915,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11015000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101500/1101500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 371,
@@ -10819,7 +11955,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604700/604700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 372,
@@ -10847,7 +11986,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28005000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800500/2800500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 373,
@@ -10880,7 +12022,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501100/2501100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 374,
@@ -10908,7 +12053,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901600/901600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 375,
@@ -10941,7 +12089,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204700/204700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 376,
@@ -10969,7 +12120,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001600/1001600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 377,
@@ -10997,7 +12151,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_33001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/3300100/3300100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 378,
@@ -11025,7 +12182,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604800/604800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 379,
@@ -11053,7 +12213,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1057000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105700/105700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 380,
@@ -11081,7 +12244,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/604900/604900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 381,
@@ -11109,7 +12275,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3054000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305400/305400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 382,
@@ -11137,7 +12306,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7046000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704600/704600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 383,
@@ -11165,7 +12337,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204800/204800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 384,
@@ -11193,7 +12368,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1056000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105600/105600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 385,
@@ -11220,7 +12398,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505300/505300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 386,
@@ -11248,7 +12429,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7047000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704700/704700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 387,
@@ -11276,7 +12460,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405000/405000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 388,
@@ -11309,7 +12496,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101600/1101600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 389,
@@ -11337,7 +12527,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501200/2501200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 390,
@@ -11365,7 +12558,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901700/901700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 391,
@@ -11393,7 +12589,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/204900/204900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 392,
@@ -11421,7 +12620,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800600/2800600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 393,
@@ -11454,7 +12656,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501300/2501300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 394,
@@ -11482,7 +12687,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205000/205000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 395,
@@ -11510,7 +12718,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205100/205100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 396,
@@ -11538,7 +12750,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1058000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105800/105800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent",
+        "friendPoint"
+      ]
     },
     {
       "id": 397,
@@ -11566,7 +12782,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405200/405200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 398,
@@ -11594,7 +12813,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7048000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704800/704800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 399,
@@ -11622,7 +12844,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205200/205200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 400,
@@ -11650,7 +12875,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901800/901800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 401,
@@ -11678,7 +12906,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405300/405300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 402,
@@ -11706,7 +12937,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1059000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/105900/105900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 403,
@@ -11734,7 +12968,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101800/1101800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 404,
@@ -11762,7 +12999,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5054000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505400/505400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 405,
@@ -11790,7 +13030,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1060000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106000/106000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 406,
@@ -11818,7 +13061,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405500/405500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 407,
@@ -11846,7 +13092,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101300/1101300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 408,
@@ -11879,7 +13128,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/605000/605000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 409,
@@ -11907,7 +13159,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101700/1101700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 410,
@@ -11935,7 +13190,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800700/2800700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 413,
@@ -11963,7 +13221,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501400/2501400a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 414,
@@ -11991,7 +13252,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7049000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/704900/704900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 415,
@@ -12018,7 +13282,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505500/505500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 416,
@@ -12043,7 +13310,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001700/1001700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 417,
@@ -12071,7 +13341,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_33002000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/3300200/3300200a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 418,
@@ -12108,7 +13381,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300900/2300900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 419,
@@ -12136,7 +13412,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305500/305500a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 420,
@@ -12164,7 +13443,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1101900/1101900a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 421,
@@ -12192,7 +13474,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23006000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300600/2300600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 422,
@@ -12220,7 +13505,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2301000/2301000a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 423,
@@ -12248,7 +13536,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25016000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501600/2501600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 424,
@@ -12276,7 +13567,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23007000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300700/2300700a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 425,
@@ -12304,7 +13599,11 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2300800/2300800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "friendPoint",
+        "clearReward"
+      ]
     },
     {
       "id": 426,
@@ -12337,7 +13636,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10018000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001800/1001800a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 427,
@@ -12370,7 +13672,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205300/205300a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 428,
@@ -12403,7 +13708,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3056000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305600/305600a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 429,
@@ -12431,7 +13739,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7050000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705000/705000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 430,
@@ -12459,7 +13770,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28008000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800800/2800800a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 431,
@@ -12487,7 +13801,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28009000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2800900/2800900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 432,
@@ -12515,7 +13832,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1061000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106100/106100a@1.png",
-      "naAvailable": true
+      "naAvailable": true,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 433,
@@ -12543,7 +13863,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3057000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305700/305700a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 434,
@@ -12571,7 +13894,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1062000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106200/106200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 435,
@@ -12599,7 +13925,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5058000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505800/505800a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 437,
@@ -12632,7 +13961,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28010000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2801000/2801000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 438,
@@ -12660,7 +13992,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_9019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/901900/901900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 439,
@@ -12688,7 +14023,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3058000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305800/305800a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "story"
+      ]
     },
     {
       "id": 440,
@@ -12716,7 +14054,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705100/705100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 441,
@@ -12749,7 +14090,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2801100/2801100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 442,
@@ -12777,7 +14121,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3059000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/305900/305900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 444,
@@ -12809,7 +14156,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_40001000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/4000100/4000100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 445,
@@ -12837,7 +14187,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1063000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106300/106300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 446,
@@ -12865,7 +14218,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4058000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405800/405800a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 447,
@@ -12893,7 +14249,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705200/705200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 448,
@@ -12923,7 +14282,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23011000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2301100/2301100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 449,
@@ -12950,7 +14312,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3060000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/306000/306000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 450,
@@ -12978,7 +14343,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2054000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205400/205400a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 451,
@@ -13006,7 +14374,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10019000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1001900/1001900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 452,
@@ -13034,7 +14405,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4057000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405700/405700a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 453,
@@ -13067,7 +14441,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6051000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/605100/605100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 454,
@@ -13095,7 +14472,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11021000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1102100/1102100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 455,
@@ -13128,7 +14508,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3061000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/306100/306100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 456,
@@ -13161,7 +14544,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1064000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106400/106400a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 457,
@@ -13189,7 +14575,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3062000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/306200/306200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 458,
@@ -13217,7 +14606,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1102200/1102200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 459,
@@ -13245,7 +14637,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2801200/2801200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "clearReward"
+      ]
     },
     {
       "id": 461,
@@ -13273,7 +14668,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1065000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106500/106500a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 462,
@@ -13301,7 +14699,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5059000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505900/505900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 463,
@@ -13329,7 +14730,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6052000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/605200/605200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "permanent"
+      ]
     },
     {
       "id": 464,
@@ -13357,7 +14761,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1002000/1002000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 465,
@@ -13390,7 +14797,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3064000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/306400/306400a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 466,
@@ -13418,7 +14828,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1066000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106600/106600a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 467,
@@ -13446,7 +14859,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5056000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/505600/505600a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 468,
@@ -13474,7 +14890,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4056000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405600/405600a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 469,
@@ -13502,7 +14921,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11020000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1102000/1102000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 470,
@@ -13530,7 +14952,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205500/205500a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 471,
@@ -13558,7 +14983,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_10022000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1002200/1002200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 472,
@@ -13586,7 +15014,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_1067000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/106700/106700a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 473,
@@ -13614,7 +15045,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_3063000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/306300/306300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 474,
@@ -13642,7 +15076,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_6053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/605300/605300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 475,
@@ -13670,7 +15107,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7053000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705300/705300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 476,
@@ -13698,7 +15138,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_23012000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2301200/2301200a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 477,
@@ -13726,7 +15169,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_5060000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/506000/506000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 478,
@@ -13754,7 +15200,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4059000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/405900/405900a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 479,
@@ -13782,7 +15231,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_11023000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/1102300/1102300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 480,
@@ -13810,7 +15262,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_2056000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/205600/205600a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 481,
@@ -13843,7 +15298,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28013000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2801300/2801300a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 482,
@@ -13871,7 +15329,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7054000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705400/705400a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 483,
@@ -13899,7 +15360,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4060000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/406000/406000a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 484,
@@ -13927,7 +15391,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_28014000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2801400/2801400a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 485,
@@ -13955,7 +15422,10 @@
       "costumes": [],
       "image": "https://static.atlasacademy.io/JP/Faces/f_4061000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/406100/406100a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     },
     {
       "id": 486,
@@ -13988,7 +15458,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_7055000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/705500/705500a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "eventReward"
+      ]
     },
     {
       "id": 487,
@@ -14021,7 +15494,10 @@
       ],
       "image": "https://static.atlasacademy.io/JP/Faces/f_25017000.png",
       "imageFull": "https://static.atlasacademy.io/JP/CharaGraph/2501700/2501700a@1.png",
-      "naAvailable": false
+      "naAvailable": false,
+      "obtain": [
+        "limited"
+      ]
     }
   ]
 }

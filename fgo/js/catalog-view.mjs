@@ -1,7 +1,7 @@
 // fgo/js/catalog-view.mjs - facettes, libellés, filtres et tri du catalogue FGO. Pur, sans DOM.
-import { CLASS_ORDER } from '../scripts/lib/normalize.mjs';
+import { CLASS_ORDER, OBTAIN_ORDER } from '../scripts/lib/normalize.mjs';
 
-export const FACETS = ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender'];
+export const FACETS = ['classGroup', 'rarity', 'attribute', 'npCard', 'npTarget', 'gender', 'obtain'];
 export const ORDERS = {
   classGroup: CLASS_ORDER,
   rarity: [5, 4, 3, 2, 1, 0],
@@ -9,6 +9,7 @@ export const ORDERS = {
   npCard: ['buster', 'arts', 'quick'],
   npTarget: ['st', 'aoe', 'support'],
   gender: ['female', 'male', 'other'],
+  obtain: OBTAIN_ORDER,
 };
 export const CE_TYPES = [
   'normal', 'svtEquipFriendShip', 'svtEquipEvent', 'svtEquipEventReward', 'svtEquipCampaign',
@@ -19,7 +20,7 @@ export const SORTS = ['id-desc', 'id-asc', 'name', 'rarity'];
 export const labelKey = (facet, value) => `${facet}.${value}`;
 
 // Facettes affichées en boutons (sélection multiple) ; les autres restent en listes déroulantes.
-export const CHIP_FACETS = ['classGroup', 'rarity', 'npCard', 'npTarget'];
+export const CHIP_FACETS = ['classGroup', 'rarity', 'npCard', 'npTarget', 'obtain'];
 export const SELECT_FACETS = FACETS.filter((f) => !CHIP_FACETS.includes(f));
 
 // Icônes de classe Atlas Academy (classId du jeu, cadre doré « 3 »).
@@ -43,7 +44,7 @@ export function toggleValue(v, value) {
 }
 
 export function facetOptions(list, facet) {
-  const present = new Set(list.map((s) => s[facet]).filter((v) => v != null));
+  const present = new Set(list.flatMap((s) => (Array.isArray(s[facet]) ? s[facet] : [s[facet]])).filter((v) => v != null));
   const order = ORDERS[facet] || [];
   const extra = [...present].filter((v) => !order.includes(v)).sort((a, b) => String(a).localeCompare(String(b)));
   return [...order.filter((v) => present.has(v)), ...extra];
@@ -71,7 +72,8 @@ export function filterServants(list, {
     if (naOnly && !s.naAvailable) return false;
     for (const f of FACETS) {
       const vals = selectedValues(filters[f]);
-      if (vals.length && !vals.includes(String(s[f]))) return false;
+      const own = Array.isArray(s[f]) ? s[f].map(String) : [String(s[f])]; // facette multivaluée (obtain)
+      if (vals.length && !vals.some((v) => own.includes(v))) return false;
     }
     if (!statusOk(String(s.id), status, owned, wanted)) return false;
     return matchesQuery(s, query, ['name', 'illustrator', 'voice']);
