@@ -1,19 +1,47 @@
-// fgo/js/banners.mjs - bannières NA à venir, estimées à partir des bannières JP (date JP + décalage NA).
+// fgo/js/banners.mjs - bannières NA à venir, estimées à partir des bannières JP : date JP + décalage NA
+// (mesuré sur les derniers événements NA), ramenée dans le mois annoncé par le wiki quand la bannière
+// appartient à un événement de sa feuille de route.
 const DAY = 86400000;
 export const addDays = (iso, days) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
+const monthEnd = (ym) => new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).toISOString().slice(0, 10);
 
-// banners : [{ id, startJP, endJP, servants:[id] … }] ; col : collection (servants possédés, wanted).
+// Événement du wiki auquel appartient une bannière : début JP de la bannière dans la fenêtre JP de
+// l'événement (1 jour de marge avant) ; si plusieurs, celui qui a commencé le plus près.
+export function matchEvent(banner, events = []) {
+  let best = null;
+  for (const e of events) {
+    if (!e.startJP || !e.eta) continue;
+    const from = daysBetween(e.startJP, banner.startJP);
+    if (from < -1 || banner.startJP > (e.endJP || e.startJP)) continue;
+    if (!best || Math.abs(from) < best.d) best = { e, d: Math.abs(from) };
+  }
+  return best?.e ?? null;
+}
+
+// Décale [start, end] pour que start tombe dans le mois 'YYYY-MM' (durée conservée).
+export function clampToMonth(start, end, ym) {
+  const lo = `${ym}-01`;
+  const hi = monthEnd(ym);
+  const shift = start < lo ? daysBetween(start, lo) : start > hi ? daysBetween(start, hi) : 0;
+  return shift ? [addDays(start, shift), addDays(end, shift)] : [start, end];
+}
+
+// banners : [{ id, startJP, endJP, servants:[id] … }] ; col : collection (servants possédés, wanted) ;
+// events : feuille de route du wiki ([{ name, eta, startJP, endJP, image }]).
 // Renvoie les bannières dont la fin NA estimée n'est pas passée, de la plus proche à la plus lointaine,
-// avec pour chacune : naStart / naEnd estimés, live (en cours), et les servants mis en avant annotés.
-export function upcomingBanners(banners, lagDays, todayIso, col, byId) {
+// avec : naStart / naEnd estimés, live (en cours), event (wiki), servants mis en avant annotés.
+export function upcomingBanners(banners, lagDays, todayIso, col, byId, events = []) {
   if (!Number.isFinite(lagDays)) return [];
   const today = todayIso.slice(0, 10);
   const owned = col?.servants || {};
   const wanted = col?.wanted || {};
   const out = [];
   for (const b of banners || []) {
-    const naStart = addDays(b.startJP, lagDays);
-    const naEnd = addDays(b.endJP || b.startJP, lagDays);
+    const event = matchEvent(b, events);
+    let naStart = addDays(b.startJP, lagDays);
+    let naEnd = addDays(b.endJP || b.startJP, lagDays);
+    if (event) [naStart, naEnd] = clampToMonth(naStart, naEnd, event.eta);
     if (naEnd < today) continue;
     const servants = (b.servants || []).map((n) => {
       const s = byId.get(String(n));
@@ -22,10 +50,17 @@ export function upcomingBanners(banners, lagDays, todayIso, col, byId) {
     if (!servants.length) continue;
     const missing = servants.filter((x) => !x.owned);
     out.push({
-      ...b, naStart, naEnd, live: naStart <= today, servants,
+      ...b, naStart, naEnd, live: naStart <= today, servants, event,
       wanted: missing.some((x) => x.wanted),
       interesting: missing.some((x) => x.wanted || x.s.rarity >= 4),
     });
   }
   return out.sort((a, b) => a.naStart.localeCompare(b.naStart) || a.id.localeCompare(b.id));
+}
+
+// Événements de la feuille de route dont le mois annoncé n'est pas passé, dans l'ordre.
+export function upcomingEvents(events, todayIso) {
+  const month = todayIso.slice(0, 7);
+  return (events || []).filter((e) => e.eta && e.eta >= month)
+    .sort((a, b) => a.eta.localeCompare(b.eta) || String(a.startJP).localeCompare(String(b.startJP)));
 }

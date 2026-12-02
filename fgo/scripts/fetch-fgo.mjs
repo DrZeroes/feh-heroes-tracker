@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
+import { fetchRoadmap, WIKI } from './lib/fandom.mjs';
 import { buildServants, buildCes, obtainMap, releaseMap, naLagDays, bannerList } from './lib/normalize.mjs';
 
 export const EXPORTS = {
@@ -96,6 +97,7 @@ export async function run({
   outDir = new URL('../data/', import.meta.url),
   overridesPath = new URL('../data/servants.overrides.json', import.meta.url),
   warn = (msg) => console.warn(msg),
+  loadRoadmap = () => fetchRoadmap({ fetchImpl, now: now() }),
 } = {}) {
   const opts = { fetchImpl };
   if (sleepImpl) opts.sleepImpl = sleepImpl;
@@ -116,14 +118,24 @@ export async function run({
   checkDrop('servants', servants.length, await previousCount(servantsUrl, 'servants.json'), maxDropRatio);
   checkDrop('CEs', ces.length, await previousCount(cesUrl, 'ces.json'), maxDropRatio);
 
+  // Calendrier NA du wiki : décalage réel mesuré (remplace l'estimation par le dernier servant NA) ;
+  // en cas d'échec on garde l'ancien roadmap.json et l'estimation simple.
+  let roadmap = null;
+  try { roadmap = await loadRoadmap(); } catch (err) { warn(`[fetch-fgo] calendrier du wiki indisponible (${err.message})`); }
+
   const generatedAt = now().toISOString();
   const servantsCatalog = {
-    generatedAt, source: SOURCE_SERVANTS, count: servants.length, naLagDays: naLagDays(servants, generatedAt), servants,
+    generatedAt, source: SOURCE_SERVANTS, count: servants.length, naLagDays: roadmap?.lagDays ?? naLagDays(servants, generatedAt), servants,
   };
   const cesCatalog = { generatedAt, source: SOURCE_CES, count: ces.length, ces };
   await writeFile(servantsUrl, `${JSON.stringify(servantsCatalog, null, 2)}\n`, 'utf8');
   await writeFile(cesUrl, `${JSON.stringify(cesCatalog, null, 2)}\n`, 'utf8');
   // Bannières JP récentes (couvre le décalage NA) ; si Chaldea est indisponible on garde l'ancien fichier.
+  if (roadmap) {
+    const out = { generatedAt, source: `${WIKI} (Event List (US), CC BY-SA)`, lagDays: roadmap.lagDays, anchors: roadmap.anchors, events: roadmap.events };
+    await writeFile(new URL('roadmap.json', outDir), `${JSON.stringify(out, null, 2)}
+`, 'utf8');
+  }
   if (summons) {
     const since = Math.floor(Date.parse(generatedAt) / 1000) - BANNER_WINDOW_DAYS * 86400;
     const banners = bannerList(summons, since);

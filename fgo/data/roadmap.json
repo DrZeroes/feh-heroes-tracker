@@ -1,0 +1,437 @@
+{
+  "generatedAt": "2026-12-01T13:46:58.233Z",
+  "source": "https://fategrandorder.fandom.com (Event List (US), CC BY-SA)",
+  "lagDays": 720,
+  "anchors": [
+    {
+      "page": "Advanced Quest Part 17",
+      "naStart": "2025-12-30",
+      "startJP": "2023-12-31",
+      "lag": 730
+    },
+    {
+      "page": "Id Chapter Release",
+      "naStart": "2026-03-11",
+      "startJP": "2024-03-20",
+      "lag": 721
+    },
+    {
+      "page": "Id Summoning Campaign 2",
+      "naStart": "2026-03-13",
+      "startJP": "2024-03-23",
+      "lag": 720
+    },
+    {
+      "page": "Id Summoning Campaign 3",
+      "naStart": "2026-03-15",
+      "startJP": "2024-03-25",
+      "lag": 720
+    },
+    {
+      "page": "Id Summoning Campaign 4",
+      "naStart": "2026-03-17",
+      "startJP": "2024-03-27",
+      "lag": 720
+    },
+    {
+      "page": "Past Collaboration Events Summoning Campaign",
+      "naStart": "2026-03-27",
+      "startJP": "2024-04-17",
+      "lag": 709
+    },
+    {
+      "page": "Witch on the Holy Night Collaboration Event",
+      "naStart": "2026-03-30",
+      "startJP": "2024-04-26",
+      "lag": 703
+    },
+    {
+      "page": "Advanced Quest Part 18",
+      "naStart": "2026-05-28",
+      "startJP": "2024-05-29",
+      "lag": 729
+    },
+    {
+      "page": "Interlude Campaign 19",
+      "naStart": "2026-05-10",
+      "startJP": "2024-05-31",
+      "lag": 709
+    },
+    {
+      "page": "Dancing Dragon Castle Pre-Release Campaign",
+      "naStart": "2026-06-04",
+      "startJP": "2024-06-19",
+      "lag": 715
+    },
+    {
+      "page": "Interlude Campaign 20",
+      "naStart": "2026-06-04",
+      "startJP": "2024-06-21",
+      "lag": 713
+    },
+    {
+      "page": "Dancing Dragon Castle",
+      "naStart": "2026-06-12",
+      "startJP": "2024-06-28",
+      "lag": 714
+    },
+    {
+      "page": "Hunting Quests Part XIV",
+      "naStart": "2026-06-26",
+      "startJP": "2024-07-24",
+      "lag": 702
+    },
+    {
+      "page": "Archetype Inception Chapter Release",
+      "naStart": "2026-07-29",
+      "startJP": "2024-08-28",
+      "lag": 700
+    },
+    {
+      "page": "Lostbelt No.4 Clear Support Campaign",
+      "naStart": "2026-09-01",
+      "startJP": "2024-09-01",
+      "lag": 730
+    },
+    {
+      "page": "Lostbelt No.5 Clear Support Campaign",
+      "naStart": "2026-09-30",
+      "startJP": "2024-10-01",
+      "lag": 729
+    },
+    {
+      "page": "Lostbelt No.6 Clear Support Campaign",
+      "naStart": "2026-10-31",
+      "startJP": "2024-11-01",
+      "lag": 729
+    },
+    {
+      "page": "Mystery House Crafters Pre-Release Campaign",
+      "naStart": "2026-11-05",
+      "startJP": "2024-11-06",
+      "lag": 729
+    },
+    {
+      "page": "Mystery House Crafters",
+      "naStart": "2026-11-13",
+      "startJP": "2024-11-13",
+      "lag": 730
+    },
+    {
+      "page": "Interlude Campaign 21",
+      "naStart": "2026-11-20",
+      "startJP": "2024-11-27",
+      "lag": 723
+    }
+  ],
+  "events": [
+    {
+      "page": "Christmas 2024",
+      "name": "Christmas 2026",
+      "eta": "2026-12",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Christmas2024.png",
+      "startJP": "2024-12-11",
+      "endJP": "2024-12-24"
+    },
+    {
+      "page": "Space Phantasmoon",
+      "name": "Space Phantasmoon",
+      "eta": "2026-12",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Spacephantasmoon.png",
+      "startJP": "2024-12-25",
+      "endJP": "2025-01-03"
+    },
+    {
+      "page": "New Year Campaign 2025",
+      "name": "New Year Campaign 2027",
+      "eta": "2027-01",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Newyear2025_cp.png",
+      "startJP": "2025-01-01",
+      "endJP": "2025-01-15"
+    },
+    {
+      "page": "My Little Dragon",
+      "name": "My Little Dragon",
+      "eta": "2027-01",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/My_little_dragon.png",
+      "startJP": "2025-01-15",
+      "endJP": "2025-02-05"
+    },
+    {
+      "page": "Ordeal Call III Permanent Release",
+      "name": "Ordeal Call III Permanent Release",
+      "eta": "2027-02",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Oc3_summer_mi.png",
+      "startJP": "2025-02-01",
+      "endJP": "2025-03-31"
+    },
+    {
+      "page": "Valentine 2025",
+      "name": "Valentine 2027",
+      "eta": "2027-02",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Valentine2025.png",
+      "startJP": "2025-02-12",
+      "endJP": "2025-03-05"
+    },
+    {
+      "page": "His Name is Dante",
+      "name": "His Name is Dante",
+      "eta": "2027-03",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Cbc2025_onjae.png",
+      "startJP": "2025-03-05",
+      "endJP": "2025-03-26"
+    },
+    {
+      "page": "31M Downloads Campaign",
+      "name": "31M Downloads Campaign",
+      "eta": "2027-03",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/3100man.png",
+      "startJP": "2025-04-09",
+      "endJP": "2025-04-30"
+    },
+    {
+      "page": "Trinity Metatronius Chapter Release",
+      "name": "Trinity Metatronius Chapter Release",
+      "eta": "2027-04",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Trinitymetatroniusbanner.png",
+      "startJP": "2025-04-30",
+      "endJP": "2025-05-31"
+    },
+    {
+      "page": "Wings of Lacrimation",
+      "name": "Wings of Lacrimation",
+      "eta": "2027-05",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Wings_of_Lacrimation.png",
+      "startJP": "2025-06-04",
+      "endJP": "2025-06-25"
+    },
+    {
+      "page": "Indra's Great Trials",
+      "name": "Indra's Great Trials",
+      "eta": "2027-06",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Indra's_Great_Trials.png",
+      "startJP": "2025-07-02",
+      "endJP": "2025-07-14"
+    },
+    {
+      "page": "Fate/Grand Order ～10th Anniversary～",
+      "name": "Fate/Grand Order ～10th Anniversary～",
+      "eta": "2027-07",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/10th_anniversary.png",
+      "startJP": "2025-08-03",
+      "endJP": "2025-08-13"
+    },
+    {
+      "page": "Chaldea U-Summer Island",
+      "name": "Chaldea U-Summer Island",
+      "eta": "2027-07",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Chaldea_U-Summer_Island.png",
+      "startJP": "2025-08-13",
+      "endJP": "2025-09-03"
+    },
+    {
+      "page": "32M Downloads Campaign",
+      "name": "32M Downloads Campaign",
+      "eta": "2027-08",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/3200man.png",
+      "startJP": "2025-08-29",
+      "endJP": "2025-09-12"
+    },
+    {
+      "page": "Vanished Beginning",
+      "name": "Vanished Beginning",
+      "eta": "2027-08",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Vanished_beginning.png",
+      "startJP": "2025-09-05",
+      "endJP": "2025-09-24"
+    },
+    {
+      "page": "GUDAGUDA Shinsengumi The End",
+      "name": "GUDAGUDA Shinsengumi The End",
+      "eta": "2027-09",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Gudaguda_shinsengumi_the_end.png",
+      "startJP": "2025-09-24",
+      "endJP": "2025-10-15"
+    },
+    {
+      "page": "33M Downloads Campaign",
+      "name": "33M Downloads Campaign",
+      "eta": "2027-10",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/3300man.png",
+      "startJP": "2025-10-08",
+      "endJP": "2025-10-22"
+    },
+    {
+      "page": "Halloween 2025 Event",
+      "name": "Halloween 2027 Event",
+      "eta": "2027-10",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Halloween2025_event.png",
+      "startJP": "2025-10-22",
+      "endJP": "2025-11-12"
+    },
+    {
+      "page": "Final Chapter Preface (Arc 2)",
+      "name": "Final Chapter Preface (Arc 2)",
+      "eta": "2027-12",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Arc_2_Finale_Prologue_Banner.png"
+    },
+    {
+      "page": "Final Logistics Operation",
+      "name": "Final Logistics Operation",
+      "eta": "2027-12",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Final_Logistics_Operation.png",
+      "startJP": "2025-12-03",
+      "endJP": "2025-12-10"
+    },
+    {
+      "page": "Arc 2 Final Chapter Release",
+      "name": "Arc 2 Final Chapter Release",
+      "eta": "2027-12",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Final_Chapter_Banner.png",
+      "startJP": "2025-12-20",
+      "endJP": "2025-12-31"
+    },
+    {
+      "page": "New Year Campaign 2026",
+      "name": "New Year Campaign 2028",
+      "eta": "2028-01",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Newyear2026_cp.png",
+      "startJP": "2026-01-01",
+      "endJP": "2026-01-14"
+    },
+    {
+      "page": "The Beginning of After Time",
+      "name": "The Beginning of After Time",
+      "eta": "2028-01",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/The_Beginning_of_After_Time_Banner.png"
+    },
+    {
+      "page": "Chaldean Floralia",
+      "name": "Chaldean Floralia",
+      "eta": "2028-01",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Chaldean_floralia.png",
+      "startJP": "2026-01-23",
+      "endJP": "2026-02-13"
+    },
+    {
+      "page": "Valentine 2026",
+      "name": "Valentine 2028",
+      "eta": "2028-02",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Valentine_2026_Banner.png",
+      "startJP": "2026-02-13",
+      "endJP": "2026-03-06"
+    },
+    {
+      "page": "My Kind of Abduction",
+      "name": "My Kind of Abduction",
+      "eta": "2028-03",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Cbc2026_banner.png",
+      "startJP": "2026-03-11",
+      "endJP": "2026-03-25"
+    },
+    {
+      "page": "Sea Monster Crisis Rerun",
+      "name": "Sea Monster Crisis Rerun",
+      "eta": "2028-03",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/SeaMonsterCrisisRerunBanner.png",
+      "startJP": "2026-03-19",
+      "endJP": "2026-04-09"
+    },
+    {
+      "page": "34M Downloads Campaign",
+      "name": "34M Downloads Campaign",
+      "eta": "2028-04",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/3400man.png",
+      "startJP": "2026-04-08",
+      "endJP": "2026-04-22"
+    },
+    {
+      "page": "Fate/strange Fake Collaboration Event",
+      "name": "Fate/strange Fake Collaboration Event",
+      "eta": "2028-04",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Fsf_collab.png",
+      "startJP": "2026-04-25",
+      "endJP": "2026-05-16"
+    },
+    {
+      "page": "Past Chaldea Chapter Release",
+      "name": "Past Chaldea Chapter Release",
+      "eta": "2028-05",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/PastChaldeabanner.png",
+      "startJP": "2026-06-03",
+      "endJP": "2026-06-24"
+    },
+    {
+      "page": "Records of the Enma-Tei's Prosperity (Summer Prep Edition)",
+      "name": "Records of the Enma-Tei's Prosperity (Summer Prep Edition)",
+      "eta": "2028-05",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Enma-tei_pre_summer.png",
+      "startJP": "2026-06-12",
+      "endJP": "2026-06-26"
+    },
+    {
+      "page": "Waiting for You at the End of Spring",
+      "name": "Waiting for You at the End of Spring",
+      "eta": "2028-06",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Waiting_for_you.png",
+      "startJP": "2026-07-01",
+      "endJP": "2026-07-22"
+    },
+    {
+      "page": "Fate/Grand Order ～11th Anniversary～",
+      "name": "Fate/Grand Order ～11th Anniversary～",
+      "eta": "2028-07",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/11th_anniversary.png",
+      "startJP": "2026-08-02",
+      "endJP": "2026-08-12"
+    },
+    {
+      "page": "Azrael Mausoleum",
+      "name": "Azrael Mausoleum",
+      "eta": "2028-07",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/AzraelMausoleumBanner.png",
+      "startJP": "2026-08-02",
+      "endJP": "2026-08-24"
+    },
+    {
+      "page": "Chaldea Great Southern Sea Showdown!",
+      "name": "Chaldea Great Southern Sea Showdown!",
+      "eta": "2028-07",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Chaldea_Great_Southern_Sea_Showdown!.png",
+      "startJP": "2026-08-12",
+      "endJP": "2026-09-02"
+    },
+    {
+      "page": "35M Downloads Campaign",
+      "name": "35M Downloads Campaign",
+      "eta": "2028-08",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/3500man.png",
+      "startJP": "2026-09-02",
+      "endJP": "2026-09-16"
+    },
+    {
+      "page": "Waxing Moon Clashing Swords Chronicles Rerun",
+      "name": "Waxing Moon Clashing Swords Chronicles Rerun",
+      "eta": "2028-09",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Re_sr_collaboration.png",
+      "startJP": "2026-10-14",
+      "endJP": "2026-11-04"
+    },
+    {
+      "page": "Halloween 2026 Event",
+      "name": "Halloween 2028 Event",
+      "eta": "2028-10",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/Halloween_2026_Event.png",
+      "startJP": "2026-09-16",
+      "endJP": "2026-10-07"
+    },
+    {
+      "page": "GUDAGUDA Puni Puni Wars!",
+      "name": "GUDAGUDA Puni Puni Wars!",
+      "eta": "2028-11",
+      "image": "https://fategrandorder.fandom.com/wiki/Special:FilePath/2026gudaguda_banner.png",
+      "startJP": "2026-11-11",
+      "endJP": "2026-12-02"
+    }
+  ]
+}
