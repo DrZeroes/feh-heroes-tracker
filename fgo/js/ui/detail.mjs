@@ -2,7 +2,7 @@
 import { h, portrait, selectEl, fieldInput, stars, formatDate } from './dom.mjs';
 import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
-  setWanted, setWantedPriority, setWantedNote, maxSkills } from '../collection.mjs';
+  setWanted, setWantedPriority, setWantedNote, setFields, SKILL_FIELDS, APPEND_FIELDS } from '../collection.mjs';
 import { costumeOptions, naRelease, traitLabel } from '../catalog-view.mjs';
 import { servantCard } from './cards.mjs';
 
@@ -111,16 +111,22 @@ function draw(ctx) {
   if (own) {
     const group = (fields, labelOf = (f) => t(`field.${f}`)) => h('div', { class: 'fields' },
       fields.map((f) => fieldInput(f, own[f], labelOf(f), setField(f))));
+    // « Tous à [N] ✓ » au bout d'une ligne : N modifiable (10 par défaut).
+    const withBulk = (row, fields, min) => {
+      const n = h('input', { type: 'number', class: 'num-in bulk-in', min, max: 10, step: 1, value: 10, 'aria-label': t('detail.setAll') });
+      row.append(h('div', { class: 'bulk' }, h('span', { text: t('detail.setAll') }), h('div', { class: 'bulk-ctl' }, n,
+        h('button', { type: 'button', class: 'lang', text: t('detail.apply'), onclick: () => { if (live()) redraw(setFields(col(), id, fields, n.value)); } }))));
+      return row;
+    };
     const options = costumeOptions(s);
     const validIds = new Set(options.map((o) => o.id));
     parts.push(
       group(['npLevel', 'level', 'grails', 'bond', 'hpFou', 'atkFou']),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
         textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
-      h('div', { class: 'skills-head' }, h('h3', { text: t('detail.skills') }),
-        h('button', { type: 'button', class: 'lang', text: t('detail.maxSkills'), onclick: () => { if (live()) redraw(maxSkills(col(), id)); } })),
-      group(['skill1', 'skill2', 'skill3']),
-      group(['append1', 'append2', 'append3', 'append4', 'append5']),
+      h('h3', { text: t('detail.skills') }),
+      withBulk(group(SKILL_FIELDS), SKILL_FIELDS, 1),
+      withBulk(group(APPEND_FIELDS), APPEND_FIELDS, 0),
       h('h3', { text: t('detail.cards') }),
       group(['card1', 'card2', 'card3', 'card4', 'card5'], (f) => `${t(`field.${f}`)} · ${deckLabel(s.deck[Number(f.slice(4)) - 1])}`),
     );

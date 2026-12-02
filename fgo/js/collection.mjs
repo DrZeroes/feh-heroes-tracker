@@ -154,12 +154,13 @@ export function ownedIds(col) {
   return new Set(Object.keys(col.servants));
 }
 
-export const SKILL_FIELDS = ['skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5'];
+export const SKILL_FIELDS = ['skill1', 'skill2', 'skill3'];
+export const APPEND_FIELDS = ['append1', 'append2', 'append3', 'append4', 'append5'];
 
-// Bouton « Tout au max » : skills et appends au niveau 10.
-export function maxSkills(col, id) {
+// « Tous à N » : met plusieurs champs d'un servant à la même valeur (bornée champ par champ).
+export function setFields(col, id, fields, value) {
   const cur = col.servants[key(id)];
   if (!cur) return col;
-  const patch = Object.fromEntries(SKILL_FIELDS.map((f) => [f, BOUNDS[f][1]]));
+  const patch = Object.fromEntries(fields.filter((f) => EDITABLE.has(f)).map((f) => [f, value]));
   return withSection(col, 'servants', { ...col.servants, [key(id)]: normServant({ ...cur, ...patch }) });
 }

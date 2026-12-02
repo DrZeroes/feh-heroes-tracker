@@ -123,11 +123,15 @@ test('SERVANT_DEFAULTS.costumes gelé, chaque servant a son propre tableau', () 
   assert.notEqual(c.servants['1'].costumes, SERVANT_DEFAULTS.costumes);
 });
 
-test('maxSkills : skills et appends à 10, le reste intact', async () => {
-  const { maxSkills, SKILL_FIELDS } = await import('./collection.mjs');
+test('setFields : skills ou appends à une même valeur bornée, le reste intact', async () => {
+  const { setFields, SKILL_FIELDS, APPEND_FIELDS } = await import('./collection.mjs');
   const c = setServantField(addServant(emptyCollection('2026-12-01'), 413, '2026-12-01'), 413, 'level', 90);
-  const m = maxSkills(c, 413);
-  for (const f of SKILL_FIELDS) assert.equal(m.servants['413'][f], 10);
+  const m = setFields(c, 413, SKILL_FIELDS, 9);
+  for (const f of SKILL_FIELDS) assert.equal(m.servants['413'][f], 9);
+  for (const f of APPEND_FIELDS) assert.equal(m.servants['413'][f], 0);
   assert.equal(m.servants['413'].level, 90);
-  assert.equal(maxSkills(c, 999), c, 'servant absent → inchangé');
+  const a = setFields(c, 413, APPEND_FIELDS, 42);
+  for (const f of APPEND_FIELDS) assert.equal(a.servants['413'][f], 10, 'borné à 10');
+  assert.equal(setFields(c, 413, SKILL_FIELDS, 0).servants['413'].skill1, 1, 'skill min 1');
+  assert.equal(setFields(c, 999, SKILL_FIELDS, 10), c, 'servant absent → inchangé');
 });
