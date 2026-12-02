@@ -1,8 +1,498 @@
 {
-  "generatedAt": "2026-11-02T14:03:23.601Z",
+  "generatedAt": "2026-12-02T08:35:42.849Z",
   "source": "feheroes.fandom.com Cargo API (Units + UnitStats + LegendaryHero + MythicHero + SummoningAvailability)",
-  "count": 1428,
+  "count": 1437,
   "heroes": [
+    {
+      "id": "Alvig Past-Trekker",
+      "name": "Alvíg",
+      "title": "Past-Trekker",
+      "titleFr": null,
+      "person": "Alvíg",
+      "color": "r",
+      "weapon": "tome",
+      "move": "cavalry",
+      "gender": "female",
+      "origin": "Fire Emblem Heroes",
+      "origins": [
+        "Fire Emblem Heroes"
+      ],
+      "category": "attuned",
+      "properties": [
+        "attuned"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "恒星ホリグチ",
+      "actorEn": [
+        "Alejandra Reynoso"
+      ],
+      "actorJp": [
+        "吉田有里"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/d/d0/Alvig_Past-Trekker_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/a/a4/Alvig_Past-Trekker_Face.webp",
+      "releaseDate": "2026-11-27",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1437,
+      "stats": {
+        "base": [
+          16,
+          12,
+          10,
+          3,
+          10
+        ],
+        "growth": [
+          45,
+          80,
+          90,
+          25,
+          80
+        ]
+      }
+    },
+    {
+      "id": "Dimitri Echoing Roar",
+      "name": "Dimitri",
+      "title": "Echoing Roar",
+      "titleFr": null,
+      "person": "Dimitri",
+      "color": "v",
+      "weapon": "beast",
+      "move": "infantry",
+      "gender": "male",
+      "origin": "Fire Emblem: Three Houses,Fire Emblem Shadows",
+      "origins": [
+        "Fire Emblem: Three Houses",
+        "Fire Emblem Shadows"
+      ],
+      "category": "legendary",
+      "properties": [
+        "legendary",
+        "brave",
+        "hat"
+      ],
+      "blessing": "wind",
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "藤坂公彦",
+      "actorEn": [
+        "Chris Hackney"
+      ],
+      "actorJp": [
+        "石川界人"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/6/66/Dimitri_Echoing_Roar_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/7/7b/Dimitri_Echoing_Roar_Face.webp",
+      "releaseDate": "2026-11-27",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1435,
+      "stats": {
+        "base": [
+          19,
+          13,
+          11,
+          13,
+          3
+        ],
+        "growth": [
+          60,
+          85,
+          90,
+          80,
+          30
+        ]
+      }
+    },
+    {
+      "id": "Edelgard Sharpest Claws",
+      "name": "Edelgard",
+      "title": "Sharpest Claws",
+      "titleFr": null,
+      "person": "Edelgard",
+      "color": "b",
+      "weapon": "beast",
+      "move": "armored",
+      "gender": "female",
+      "origin": "Fire Emblem: Three Houses,Fire Emblem Shadows",
+      "origins": [
+        "Fire Emblem: Three Houses",
+        "Fire Emblem Shadows"
+      ],
+      "category": "legendary",
+      "properties": [
+        "legendary",
+        "brave"
+      ],
+      "blessing": "fire",
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "黒葉.K",
+      "actorEn": [
+        "Tara Platt"
+      ],
+      "actorJp": [
+        "加隈亜衣"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/2/29/Edelgard_Sharpest_Claws_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/6/60/Edelgard_Sharpest_Claws_Face.webp",
+      "releaseDate": "2026-11-27",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1436,
+      "stats": {
+        "base": [
+          25,
+          11,
+          8,
+          11,
+          8
+        ],
+        "growth": [
+          50,
+          90,
+          50,
+          90,
+          75
+        ]
+      }
+    },
+    {
+      "id": "Fimbulvetr The Bitter End",
+      "name": "Fimbulvetr",
+      "title": "The Bitter End",
+      "titleFr": null,
+      "person": "Fimbulvetr",
+      "color": "g",
+      "weapon": "tome",
+      "move": "infantry",
+      "gender": "female",
+      "origin": "Fire Emblem Heroes",
+      "origins": [
+        "Fire Emblem Heroes"
+      ],
+      "category": "mythic",
+      "properties": [
+        "mythic",
+        "mask",
+        "hat"
+      ],
+      "blessing": "dark",
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "四々九",
+      "actorEn": [
+        "Crystal Lee"
+      ],
+      "actorJp": [
+        "伊藤未来"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/1/18/Fimbulvetr_The_Bitter_End_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/9/9b/Fimbulvetr_The_Bitter_End_Face.webp",
+      "releaseDate": "2026-11-16",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1433,
+      "stats": {
+        "base": [
+          19,
+          11,
+          10,
+          10,
+          5
+        ],
+        "growth": [
+          50,
+          90,
+          50,
+          90,
+          50
+        ]
+      }
+    },
+    {
+      "id": "Lif Deadly Miracle",
+      "name": "Líf",
+      "title": "Deadly Miracle",
+      "titleFr": null,
+      "person": "Líf",
+      "color": "v",
+      "weapon": "axe",
+      "move": "cavalry",
+      "gender": "male",
+      "origin": "Fire Emblem Heroes",
+      "origins": [
+        "Fire Emblem Heroes"
+      ],
+      "category": "chosen",
+      "properties": [
+        "chosen"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "コザキユースケ",
+      "actorEn": [
+        "Edward Bosco"
+      ],
+      "actorJp": [
+        "前野智昭"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/c/cf/Lif_Deadly_Miracle_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/4/4d/Lif_Deadly_Miracle_Face.webp",
+      "releaseDate": "2026-11-16",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1434,
+      "stats": {
+        "base": [
+          18,
+          11,
+          8,
+          10,
+          8
+        ],
+        "growth": [
+          50,
+          90,
+          50,
+          90,
+          55
+        ]
+      }
+    },
+    {
+      "id": "Alexandra SterlingSilver",
+      "name": "Alexandra",
+      "title": "Sterling/Silver",
+      "titleFr": null,
+      "person": "Alexandra",
+      "color": "r",
+      "weapon": "sword",
+      "move": "flying",
+      "gender": "multi",
+      "origin": "Fire Emblem: Fortune's Weave",
+      "origins": [
+        "Fire Emblem: Fortune's Weave"
+      ],
+      "category": "duo",
+      "properties": [
+        "special",
+        "duo"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "ごましおポン酢",
+      "actorEn": [
+        "Natalie Rose",
+        "Brittany Lauda"
+      ],
+      "actorJp": [
+        "芝崎典子",
+        "飯田ヒカル"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/e/e2/Alexandra_SterlingSilver_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/2/29/Alexandra_SterlingSilver_Face.webp",
+      "releaseDate": "2026-11-06",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1429,
+      "stats": {
+        "base": [
+          16,
+          11,
+          11,
+          5,
+          14
+        ],
+        "growth": [
+          45,
+          80,
+          90,
+          50,
+          75
+        ]
+      }
+    },
+    {
+      "id": "Anna Covert Command",
+      "name": "Anna",
+      "title": "Covert Command",
+      "titleFr": null,
+      "person": "Anna",
+      "color": "g",
+      "weapon": "dagger",
+      "move": "infantry",
+      "gender": "female",
+      "origin": "Fire Emblem Heroes",
+      "origins": [
+        "Fire Emblem Heroes"
+      ],
+      "category": "aided",
+      "properties": [
+        "special",
+        "aided",
+        "aide"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "チーコ",
+      "actorEn": [
+        "Karen Strassman"
+      ],
+      "actorJp": [
+        "世戸さおり"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/3/3b/Anna_Covert_Command_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/e/ee/Anna_Covert_Command_Face.webp",
+      "releaseDate": "2026-11-06",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1431,
+      "stats": {
+        "base": [
+          17,
+          11,
+          10,
+          8,
+          10
+        ],
+        "growth": [
+          50,
+          80,
+          90,
+          30,
+          90
+        ]
+      }
+    },
+    {
+      "id": "Io Lone Ninja",
+      "name": "Io",
+      "title": "Lone Ninja",
+      "titleFr": null,
+      "person": "Io",
+      "color": "v",
+      "weapon": "axe",
+      "move": "cavalry",
+      "gender": "male",
+      "origin": "Fire Emblem: Fortune's Weave",
+      "origins": [
+        "Fire Emblem: Fortune's Weave"
+      ],
+      "category": "rearmed",
+      "properties": [
+        "special",
+        "rearmed"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "マキムラシュンスケ",
+      "actorEn": [
+        "Clifford Chapin"
+      ],
+      "actorJp": [
+        "小林秀行"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/b/b7/Io_Lone_Ninja_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/5/52/Io_Lone_Ninja_Face.webp",
+      "releaseDate": "2026-11-06",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1430,
+      "stats": {
+        "base": [
+          18,
+          11,
+          12,
+          11,
+          3
+        ],
+        "growth": [
+          50,
+          90,
+          80,
+          85,
+          30
+        ]
+      }
+    },
+    {
+      "id": "Ivy Icy Insight",
+      "name": "Ivy",
+      "title": "Icy Insight",
+      "titleFr": null,
+      "person": "Ivy",
+      "color": "b",
+      "weapon": "tome",
+      "move": "flying",
+      "gender": "female",
+      "origin": "Fire Emblem Engage",
+      "origins": [
+        "Fire Emblem Engage"
+      ],
+      "category": "special",
+      "properties": [
+        "special"
+      ],
+      "blessing": null,
+      "poolRarity": null,
+      "poolFlags": [],
+      "artist": "大熊まい",
+      "actorEn": [
+        "Reba Buhr"
+      ],
+      "actorJp": [
+        "日笠陽子"
+      ],
+      "image": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/6/66/Ivy_Icy_Insight_Face_FC.webp",
+      "imageFull": "https://static.wikia.nocookie.net/feheroes_gamepedia_en/images/a/ac/Ivy_Icy_Insight_Face.webp",
+      "releaseDate": "2026-11-06",
+      "nameFr": null,
+      "book": "10",
+      "partner": null,
+      "aliases": [],
+      "intId": 1432,
+      "stats": {
+        "base": [
+          15,
+          10,
+          12,
+          3,
+          13
+        ],
+        "growth": [
+          50,
+          90,
+          80,
+          25,
+          80
+        ]
+      }
+    },
     {
       "id": "Hector Of Strength",
       "name": "Hector",
@@ -1807,7 +2297,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "野間崇史",
       "actorEn": [
@@ -4997,7 +5487,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "otorihara",
       "actorEn": [
@@ -5909,7 +6399,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "п猫Ｒ",
       "actorEn": [
@@ -6669,7 +7159,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "スエカネクミコ",
       "actorEn": [
@@ -7579,7 +8069,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "めか",
       "actorEn": [
@@ -8757,7 +9247,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "あんべよしろう",
       "actorEn": [
@@ -10581,7 +11071,7 @@
         "notRandomized"
       ],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "Daisuke Izuka",
       "actorEn": [
@@ -11170,7 +11660,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "DAI-XT.",
       "actorEn": [
@@ -11867,7 +12357,7 @@
         "hat"
       ],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "黒井ススム",
       "actorEn": [
@@ -12675,7 +13165,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "夕子",
       "actorEn": [
@@ -13676,7 +14166,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "北千里",
       "actorEn": [
@@ -13887,7 +14377,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "添田一平",
       "actorEn": [
@@ -14044,7 +14534,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "鳴瀬うろこ",
       "actorEn": [
@@ -18389,7 +18879,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "TAPI岡",
       "actorEn": [
@@ -19101,7 +19591,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "恒星ホリグチ",
       "actorEn": [
@@ -19593,7 +20083,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "п猫Ｒ",
       "actorEn": [
@@ -20468,7 +20958,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "チーコ",
       "actorEn": [
@@ -21285,7 +21775,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "ワダサチコ",
       "actorEn": [
@@ -21339,7 +21829,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "村壱 雀",
       "actorEn": [
@@ -22251,9 +22741,10 @@
       "origins": [
         "Fire Emblem: Radiant Dawn"
       ],
-      "category": "special",
+      "category": "tempest",
       "properties": [
-        "special"
+        "special",
+        "tempest"
       ],
       "blessing": null,
       "poolRarity": null,
@@ -22416,7 +22907,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "鳴瀬うろこ",
       "actorEn": [
@@ -24605,7 +25096,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "茶ちえ",
       "actorEn": [
@@ -26465,7 +26956,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 3,
+      "poolRarity": 4,
       "poolFlags": [],
       "artist": "argon",
       "actorEn": [
@@ -28374,7 +28865,7 @@
         "tiara"
       ],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "Tobi",
       "actorEn": [
@@ -30573,7 +31064,7 @@
       "category": "standard",
       "properties": [],
       "blessing": null,
-      "poolRarity": 4,
+      "poolRarity": 3,
       "poolFlags": [],
       "artist": "廣岡政樹",
       "actorEn": [
@@ -39820,7 +40311,9 @@
       "category": "standard",
       "properties": [
         "brave",
-        "specRate_202402"
+        "specRate_202402",
+        "resplendent",
+        "askr"
       ],
       "blessing": null,
       "poolRarity": 5,
@@ -53068,9 +53561,7 @@
       ],
       "blessing": null,
       "poolRarity": 5,
-      "poolFlags": [
-        "specialRate"
-      ],
+      "poolFlags": [],
       "artist": "ミヤジマハル",
       "actorEn": [
         "Caitlyn Elizabeth"
@@ -53123,7 +53614,9 @@
       ],
       "blessing": null,
       "poolRarity": 5,
-      "poolFlags": [],
+      "poolFlags": [
+        "specialRate"
+      ],
       "artist": "kiyu",
       "actorEn": [
         "Kayli Mills"
@@ -53768,10 +54261,8 @@
         "notRandomized"
       ],
       "blessing": null,
-      "poolRarity": 5,
-      "poolFlags": [
-        "specialRate"
-      ],
+      "poolRarity": null,
+      "poolFlags": [],
       "artist": "山田孝太郎",
       "actorEn": [
         "Greg Chun",
@@ -59032,7 +59523,9 @@
       ],
       "category": "standard",
       "properties": [
-        "demoted_202004"
+        "demoted_202004",
+        "resplendent",
+        "muspell"
       ],
       "blessing": null,
       "poolRarity": 3,
