@@ -40,7 +40,7 @@ export function numberInput(value, { min, max, step = 1, label }, onChange) {
 }
 
 const UI_BOUNDS = {
-  level: [1, 120, 1], npLevel: [1, 5, 1], bond: [0, 15, 1], hpFou: [0, 2000, 10], atkFou: [0, 2000, 10],
+  level: [1, 120, 1], npLevel: [1, 5, 1], bond: [0, 15, 1], hpFou: [0, 3000, 10], atkFou: [0, 3000, 10],
   skill: [1, 10, 1], append: [0, 10, 1], card: [0, 500, 20], ascension: [0, 4, 1], grails: [0, 10, 1],
 };
 export const boundsOf = (field) => UI_BOUNDS[field] ?? UI_BOUNDS[field.replace(/\d+$/, '')];

@@ -9,7 +9,7 @@ export const FATEGC_FIELDS = [
 // [min, max, défaut, pas]
 const BOUNDS = {
   level: [1, 120, 1, 1], npLevel: [1, 5, 1, 1], bond: [0, 15, 0, 1],
-  hpFou: [0, 2000, 0, 1], atkFou: [0, 2000, 0, 1],
+  hpFou: [0, 3000, 0, 1], atkFou: [0, 3000, 0, 1],
   skill1: [1, 10, 1, 1], skill2: [1, 10, 1, 1], skill3: [1, 10, 1, 1],
   append1: [0, 10, 0, 1], append2: [0, 10, 0, 1], append3: [0, 10, 0, 1], append4: [0, 10, 0, 1], append5: [0, 10, 0, 1],
   card1: [0, 500, 0, 20], card2: [0, 500, 0, 20], card3: [0, 500, 0, 20], card4: [0, 500, 0, 20], card5: [0, 500, 0, 20],
