@@ -115,7 +115,7 @@ function draw(ctx) {
     const options = costumeOptions(s);
     const validIds = new Set(options.map((o) => o.id));
     parts.push(
-      group(['npLevel', 'level', 'ascension', 'grails', 'bond', 'hpFou', 'atkFou']),
+      group(['npLevel', 'level', 'grails', 'bond', 'hpFou', 'atkFou']),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
         textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
       h('h3', { text: t('detail.skills') }),

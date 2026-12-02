@@ -10,7 +10,7 @@ function dateInput(value, label, onChange) {
   return i;
 }
 
-const INLINE = ['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond'];
+const INLINE = ['npLevel', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond'];
 
 function row(s, ctx) {
   const { t } = ctx;
