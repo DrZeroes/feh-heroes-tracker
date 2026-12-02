@@ -108,3 +108,4 @@
 .booster-row .best { color: var(--owned); font-weight: 700; }
 .booster-row .muted { color: var(--muted); grid-column: 1 / -1; font-size: .8rem; }
 .chip-group.chip-set { grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); }
+.card.tcg .reprints { font-size: .68rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 .35rem; line-height: 1.3; }

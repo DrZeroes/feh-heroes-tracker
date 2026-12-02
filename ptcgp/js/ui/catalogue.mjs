@@ -4,15 +4,16 @@ import { filterBar } from './filters.mjs';
 import { tcgCard } from './cards.mjs';
 import { filterCards, sortCards } from '../catalog-view.mjs';
 import { ownedIds } from '../collection.mjs';
+import { collapseReprints } from '../prints.mjs';
 
 export function render(root, ctx) {
   const prefs = ctx.state.prefs.catalogue;
   const results = h('div');
   const draw = () => {
     const col = ctx.state.collection;
-    const list = sortCards(filterCards(ctx.state.cards, {
+    const list = collapseReprints(sortCards(filterCards(ctx.state.cards, {
       ...prefs, owned: ownedIds(col), wanted: new Set(Object.keys(col.wanted)),
-    }), prefs.sort, ctx.state.sets, ctx.state.lang);
+    }), prefs.sort, ctx.state.sets, ctx.state.lang), ctx.state.groups); // une carte par groupe de réimpressions
     results.replaceChildren(h('p', { class: 'grid-count', text: ctx.t('grid.count', { n: list.length }) }));
     if (!list.length) { results.append(h('p', { class: 'empty', text: ctx.t('grid.empty') })); return; }
     pagedGrid(results, list, (c) => tcgCard(c, ctx), ctx.t('grid.more'));

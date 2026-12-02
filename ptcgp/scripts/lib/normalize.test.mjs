@@ -38,7 +38,7 @@ test('buildCards : ids, noms FR, tri par extension puis numéro, champs absents'
   const bulba = cards[0];
   assert.deepEqual(bulba, {
     id: 'A1-001', set: 'A1', number: 1, name: { en: 'Bulbasaur', fr: 'Bulbizarre' }, rarity: 'C',
-    packs: ['Mewtwo'], element: 'grass', type: 'pokemon', stage: 'basic', health: 70,
+    packs: ['Mewtwo'], element: 'grass', type: 'pokemon', stage: 'basic', health: 70, print: 'cPK_10_000010_00_FUSHIGIDANE_C',
   });
   assert.equal(cards.find((c) => c.id === 'A1-004').stage, 'stage2');
   const surge = cards.find((c) => c.id === 'A1-226');

@@ -48,6 +48,7 @@ export function buildCards(extra, fr, sets) {
         type: c.type ?? null,
         stage: normStage(c.stage),
         health: c.health ?? null,
+        print: typeof c.image === 'string' ? c.image.replace(/\.webp$/, '') : null, // même illustration = même carte réimprimée
       };
     })
     .sort((a, b) => order.get(a.set) - order.get(b.set) || a.number - b.number);

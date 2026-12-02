@@ -1,8 +1,9 @@
 // ptcgp/js/ui/detail.mjs - fiche détail d'une carte.
 import { h, numberInput, selectEl } from './dom.mjs';
-import { setCount, setWanted, setWantedPriority, setWantedNote } from '../collection.mjs';
+import { setWanted, setWantedPriority, setWantedNote } from '../collection.mjs';
+import { linkedIds, setCountLinked } from '../prints.mjs';
 import { raritySymbol } from '../catalog-view.mjs';
-import { tcgCard, cardPicture } from './cards.mjs';
+import { tcgCard, cardPicture, refreshLinked } from './cards.mjs';
 
 let currentId = null;
 let dirty = false;
@@ -30,6 +31,7 @@ export function closeDetail(ctx) {
     for (const el of document.getElementById('view').querySelectorAll(`.card[data-id="${id}"]`)) {
       if (c) el.replaceWith(tcgCard(c, ctx)); else el.remove();
     }
+    refreshLinked(ctx, id); // réimpressions visibles dans la grille
     return;
   }
   ctx.rerender();
@@ -57,12 +59,13 @@ function draw(ctx) {
       ...row('detail.set', set ? `${c.set} · ${state.lang === 'en' ? set.name.en : set.name.fr}` : c.set),
       ...row('detail.rarity', c.rarity ? t(`rarity.${c.rarity}`) : '—'),
       ...row('detail.packs', c.packs.length ? c.packs.join(' · ') : t('detail.noPack')),
+      ...(linkedIds(state.groups, id).length > 1 ? row('detail.reprints', linkedIds(state.groups, id).filter((x) => x !== id).join(' · ')) : []),
       ...row('detail.element', c.element ? t(`element.${c.element}`) : '—'),
       ...row('detail.category', [c.type ? t(`type.${c.type}`) : null, c.stage ? t(`stage.${c.stage}`) : null].filter(Boolean).join(' · ') || '—'),
       ...row('detail.health', c.health != null ? String(c.health) : '—')),
     h('label', { class: 'field' }, h('span', { text: t('detail.copies') }),
       numberInput(n, { min: 0, max: 99, step: 1, label: t('detail.copies') }, (v, input) => {
-        const next = setCount(ctx.state.collection, id, v);
+        const next = setCountLinked(ctx.state.collection, ctx.state.groups, id, v);
         save(next);
         input.value = next.cards[id] || 0;
       })),
