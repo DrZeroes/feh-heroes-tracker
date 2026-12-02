@@ -109,3 +109,9 @@
 .booster-row .muted { color: var(--muted); grid-column: 1 / -1; font-size: .8rem; }
 .chip-group.chip-set { grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); }
 .card.tcg .reprints { font-size: .68rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 .35rem; line-height: 1.3; }
+/* Accueil : classement des boosters */
+.home-row { grid-template-columns: 1fr auto; }
+.home-row .chance { font-weight: 700; font-variant-numeric: tabular-nums; }
+.home-row .bar { grid-column: 1 / -1; height: .5rem; position: relative; overflow: hidden; border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 20%, var(--card)); }
+.home-row .bar > i { position: absolute; inset: 0 auto 0 0; background: var(--owned); }

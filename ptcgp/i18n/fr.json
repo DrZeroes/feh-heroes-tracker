@@ -112,5 +112,11 @@
   "about.fanSite": "Site de fan non officiel. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company.",
   "detail.reprints": "Même carte dans",
   "card.reprints": "Même carte dans {ids}",
-  "rarity.PROMO": "Promo"
+  "rarity.PROMO": "Promo",
+  "nav.dashboard": "Accueil",
+  "home.title": "Quel booster ouvrir ?",
+  "home.intro": "Chance d'obtenir au moins une carte que tu n'as pas encore en ouvrant un booster (d'après les taux de tirage ; une carte réimprimée ne compte qu'une fois).",
+  "home.chance": "{pct} % de carte nouvelle",
+  "home.none": "Plus rien à obtenir dans les boosters aux taux connus. Bravo !",
+  "home.showAll": "Voir les {n} boosters"
 }

@@ -52,3 +52,14 @@ test('setCompletion : total et par rareté dans l\'ordre', () => {
     byRarity: [{ rarity: 'C', owned: 1, total: 3 }, { rarity: 'U', owned: 1, total: 1 }],
   });
 });
+test('allBoosters : tous les boosters avec taux, classés par chance d\'une carte nouvelle', async () => {
+  const { allBoosters } = await import('./boosters.mjs');
+  const sets = [SET, { code: 'Y', packs: ['R'], pullRates: null }];
+  const res = allBoosters(CARDS, sets, new Set(['c1']));
+  assert.deepEqual(res.map((r) => [r.set, r.pack]), [['X', 'Q'], ['X', 'P']], 'sans taux exclus, pAny décroissant');
+  close(res[0].pAny, 1);
+  close(res[1].pAny, 0.875);
+  assert.equal(res[1].missing, 2);
+  const none = allBoosters(CARDS, sets, new Set(['c1', 'c2', 'u1', 'c3']));
+  assert.deepEqual(none, [], 'tout possédé → plus rien à conseiller');
+});

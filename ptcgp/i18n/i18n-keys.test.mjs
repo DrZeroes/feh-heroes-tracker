@@ -25,7 +25,7 @@ test('clés dynamiques', () => {
     ...CHIP_FACETS.map((f) => `facet.${f}`), ...ELEMENT_ORDER.map((e) => `element.${e}`),
     ...TYPE_ORDER.map((x) => `type.${x}`), ...RARITY_ORDER.map((r) => `rarity.${r}`),
     'stage.basic', 'stage.stage1', 'stage.stage2', ...SORTS.map((s) => `sort.${s}`),
-    ...['catalogue', 'sets', 'stats', 'wishlist', 'about'].map((v) => `nav.${v}`),
+    ...['catalogue', 'sets', 'stats', 'wishlist', 'about'].map((v) => `nav.${v}`), 'nav.dashboard',
     'status.all', 'status.owned', 'status.missing', 'status.wanted',
     'sheet.badUrl', 'sheet.private', 'sheet.network', 'sheet.unreachable', 'sheet.empty', 'priority.high', 'priority.normal',
   ]), []);

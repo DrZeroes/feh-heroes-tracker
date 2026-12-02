@@ -14,6 +14,7 @@ const LS_VIEW = 'ptcgp-view';
 const LS_PREFS = 'ptcgp-prefs';
 const SUPPORTED = ['en', 'fr'];
 const VIEW_MODULES = {
+  home: './js/ui/home.mjs',
   catalogue: './js/ui/catalogue.mjs',
   sets: './js/ui/sets-view.mjs',
   stats: './js/ui/stats-view.mjs',
@@ -30,7 +31,7 @@ const defaultPrefs = () => ({
 
 const state = {
   cards: [], sets: [], groups: new Map(), byId: new Map(), setByCode: new Map(), rarities: {}, meta: {},
-  collection: emptyCollection(), dicts: {}, lang: 'fr', t: (k) => k, view: 'catalogue', prefs: defaultPrefs(),
+  collection: emptyCollection(), dicts: {}, lang: 'fr', t: (k) => k, view: 'home', prefs: defaultPrefs(),
 };
 
 const readLs = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -100,7 +101,7 @@ async function renderView() {
 }
 
 function setView(v, { push = true } = {}) {
-  state.view = VIEWS.includes(v) ? v : 'catalogue';
+  state.view = VIEWS.includes(v) ? v : 'home';
   writeLs(LS_VIEW, state.view);
   if (push && location.hash !== `#/${state.view}`) history.replaceState(null, '', `#/${state.view}`);
   renderView();
@@ -170,7 +171,7 @@ async function main() {
   $('#theme-toggle').addEventListener('click', () => { toggleTheme(LS_THEME); syncThemeButton($('#theme-toggle'), state.t); });
   $('#lang-toggle').addEventListener('click', () => setLang(state.lang === 'en' ? 'fr' : 'en'));
   for (const tab of document.querySelectorAll('.tab')) tab.addEventListener('click', () => setView(tab.dataset.view));
-  window.addEventListener('hashchange', () => setView(hashView() || 'catalogue', { push: false }));
+  window.addEventListener('hashchange', () => setView(hashView() || 'home', { push: false }));
   $('#detail-close').addEventListener('click', () => ctx.closeDetail());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ctx.closeDetail(); });
   $('#export-btn').addEventListener('click', () => downloadJson(withUpdated(state.collection), 'ma-collection-ptcgp.json'));
@@ -201,7 +202,7 @@ async function main() {
   if (synced !== state.collection) ctx.save(synced);
   state.meta = { generatedAt: cards?.generatedAt ?? null, cardsCount: state.cards.length, setsCount: state.sets.length };
   applyStaticI18n();
-  setView(hashView() || readLs(LS_VIEW) || 'catalogue', { push: false });
+  setView(hashView() || readLs(LS_VIEW) || 'home', { push: false });
 }
 
 main();
