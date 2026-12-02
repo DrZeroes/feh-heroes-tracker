@@ -11,7 +11,7 @@ const REQUIRED = [
   'lang.en', 'lang.fr', 'theme.toLight', 'theme.toDark',
   'action.export', 'action.import', 'import.mode', 'import.merge', 'import.replace',
   'import.cancel', 'import.error', 'import.unknown', 'status.all', 'status.owned',
-  'status.missing', 'status.wanted',
+  'status.missing', 'status.wanted', 'error.view',
 ];
 
 test('shared en.json contient les clés communes', () => {

@@ -23,5 +23,6 @@
   "status.all": "All",
   "status.owned": "Owned",
   "status.missing": "Missing",
-  "status.wanted": "Wanted"
+  "status.wanted": "Wanted",
+  "error.view": "The site was just updated: reload the page (Ctrl+F5)."
 }

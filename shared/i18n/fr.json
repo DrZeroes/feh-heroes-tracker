@@ -23,5 +23,6 @@
   "status.all": "Tous",
   "status.owned": "Possédés",
   "status.missing": "Manquants",
-  "status.wanted": "Voulus"
+  "status.wanted": "Voulus",
+  "error.view": "Le site vient d'être mis à jour : recharge la page (Ctrl+F5)."
 }
