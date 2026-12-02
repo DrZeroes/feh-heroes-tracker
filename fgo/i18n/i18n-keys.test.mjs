@@ -29,7 +29,7 @@ test('clés dynamiques : facettes, tris, CE, champs, paliers, avertissements', (
     ...CE_TYPES.map((c) => `ceType.${c}`),
     ...SORTS.map((s) => `sort.${s}`),
     ...[...FATEGC_FIELDS, 'ascension', 'grails'].map((f) => `field.${f}`),
-    ...['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'bond'].map((f) => `short.${f}`),
+    ...['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond'].map((f) => `short.${f}`),
     ...COUNTERS.map((c) => `stats.${c}`),
     ...ORDERS.npTarget.map((v) => `npTargetShort.${v}`),
     'fategc.multipleProfiles', 'fategc.noProfile', 'priority.high', 'priority.normal',

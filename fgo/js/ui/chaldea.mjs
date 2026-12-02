@@ -4,7 +4,7 @@ import { filterBar } from './filters.mjs';
 import { filterServants, sortServants } from '../catalog-view.mjs';
 import { setServantField, removeServant } from '../collection.mjs';
 
-const INLINE = ['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'bond'];
+const INLINE = ['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond'];
 
 function row(s, ctx) {
   const { t } = ctx;
@@ -15,7 +15,7 @@ function row(s, ctx) {
       portrait(s.image, s.name, s.name.slice(0, 2), 'thumb'), h('span', { text: s.name })),
     h('div', { class: 'fields compact' }, INLINE.map((f) => {
       const [min, max, step] = boundsOf(f);
-      return h('label', { class: 'field' }, h('span', { text: t(`short.${f}`) }),
+      return h('label', { class: 'field', title: t(`field.${f}`) }, h('span', { text: t(`short.${f}`) }),
         numberInput(unit[f], { min, max, step, label: t(`field.${f}`) }, (v, input) => {
           const next = setServantField(ctx.state.collection, id, f, v);
           ctx.save(next);
