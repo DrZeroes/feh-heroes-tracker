@@ -16,6 +16,7 @@ export const CE_TYPES = [
   'svtEquipChocolate', 'svtEquipExp', 'svtEquipManaExchange', 'unknown',
 ];
 export const SORTS = ['id', 'name', 'rarity']; // clés de tri (sens : DEFAULT_DIR, inversable)
+export const CHALDEA_SORTS = [...SORTS, 'date']; // + date d'invocation (servants possédés)
 
 export const labelKey = (facet, value) => `${facet}.${value}`;
 
@@ -87,8 +88,9 @@ const SORT_KEYS = {
   id: (a, b) => a.id - b.id,
   name: (a, b) => a.name.localeCompare(b.name),
   rarity: (a, b) => a.rarity - b.rarity,
+  date: () => 0, // traité à part dans sortServants (dates de la collection)
 };
-export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc' };
+export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc', date: 'desc' };
 
 export function parseSort(sort) {
   const [key, dir] = String(sort || '').split('-');
@@ -96,9 +98,18 @@ export function parseSort(sort) {
   return { key, dir: dir === 'asc' || dir === 'desc' ? dir : DEFAULT_DIR[key] };
 }
 
-export function sortServants(list, sort = 'id-desc') {
+// dates : { [id]: 'AAAA-MM-JJ' | null } pour le tri 'date' ; sans date → toujours en fin de liste.
+export function sortServants(list, sort = 'id-desc', dates = {}) {
   const { key, dir } = parseSort(sort);
   const sign = dir === 'asc' ? 1 : -1;
+  if (key === 'date') {
+    const d = (s) => dates[String(s.id)] || null;
+    return list.slice().sort((a, b) => {
+      const x = d(a); const y = d(b);
+      if (!x || !y) return (!x) - (!y) || b.id - a.id;
+      return sign * x.localeCompare(y) || sign * (a.id - b.id);
+    });
+  }
   return list.slice().sort((a, b) => sign * SORT_KEYS[key](a, b) || sign * (a.id - b.id));
 }
 

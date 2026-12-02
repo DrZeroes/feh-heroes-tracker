@@ -23,6 +23,7 @@
   "server.all": "NA + JP",
   "sort.name": "Name",
   "sort.rarity": "Rarity",
+  "sort.date": "Summoned",
   "facet.classGroup": "Class",
   "facet.rarity": "Rarity",
   "facet.attribute": "Attribute",
