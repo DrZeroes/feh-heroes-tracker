@@ -1,7 +1,8 @@
 // ptcgp/scripts/lib/normalize.mjs - données flibustier/pokemon-tcg-pocket-database → catalogue. Pur.
 
 export const PROMO_TAB = { 'PROMO-A': 'P-A', 'PROMO-B': 'P-B', 'PROMO-C': 'P-C' };
-export const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'AR', 'SR', 'SAR', 'IM', 'UR', 'S', 'SSR', 'AN'];
+export const RARITY_ORDER = ['C', 'U', 'R', 'RR', 'AR', 'SR', 'SAR', 'IM', 'UR', 'S', 'SSR', 'AN', 'PROMO'];
+export const isPromoSet = (code) => /^PROMO-/.test(code); // en jeu, les promos n'affichent pas de rareté
 
 export const pad3 = (n) => String(n).padStart(3, '0');
 export const cardId = (set, number) => `${set}-${pad3(number)}`;
@@ -42,7 +43,8 @@ export function buildCards(extra, fr, sets) {
         set: c.set,
         number: c.number,
         name: { en: c.name, fr: frName.get(id) ?? c.name },
-        rarity: c.rarity ?? null,
+        rarity: isPromoSet(c.set) ? 'PROMO' : (c.rarity ?? null),
+        rarityCode: c.rarity ?? null, // code de la source (interne au jeu, aussi pour les promos)
         packs: c.packs || [],
         element: c.element ?? null,
         type: c.type ?? null,
