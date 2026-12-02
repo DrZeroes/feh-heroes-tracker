@@ -48,6 +48,7 @@ test('timeline : par mois, croissant, sans date ignoré', () => {
   let c = addServant(addServant(addServant(emptyCollection(), 1), 2), 3);
   c = setServantField(c, 1, 'date', '2026-11-30');
   c = setServantField(c, 2, 'date', '2026-10-02');
+  c = setServantField(c, 3, 'date', null);
   assert.deepEqual(timeline(c), [{ month: '2026-10', count: 1 }, { month: '2026-11', count: 1 }]);
 });
 test('wishlistSummary / ceSummary', () => {

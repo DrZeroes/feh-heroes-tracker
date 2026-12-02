@@ -41,18 +41,18 @@ function statusControl(ctx, prefs, onChange) {
   return group;
 }
 
-function sortControl(ctx, prefs, onChange) {
+function sortControl(ctx, prefs, onChange, sorts = SORTS) {
   const { t } = ctx;
   const arrows = new Map();
   const sync = () => {
     const { key, dir } = parseSort(prefs.sort);
-    for (const k of SORTS) {
+    for (const k of sorts) {
       const arrow = arrows.get(k); // la flèche est dans son bouton
       arrow.textContent = k === key ? (dir === 'asc' ? ' ↑' : ' ↓') : '';
       arrow.parentNode?.setAttribute('aria-pressed', String(k === key));
     }
   };
-  const items = SORTS.map((k) => {
+  const items = sorts.map((k) => {
     const arrow = h('span', { class: 'sort-dir', 'aria-hidden': 'true' });
     arrows.set(k, arrow);
     return { value: k, label: t(`sort.${k}`), extra: arrow };
@@ -93,14 +93,14 @@ function traitPicker(ctx, prefs, pool, onChange) {
 }
 
 // onChange(false) : relancer le filtrage ; onChange(true) : reconstruire toute la vue (réinitialisation).
-export function filterBar(ctx, prefs, pool, { showStatus = true } = {}, onChange) {
+export function filterBar(ctx, prefs, pool, { showStatus = true, sorts = SORTS } = {}, onChange) {
   const { t } = ctx;
   const wrap = h('section', { class: 'controls' });
   const search = h('input', { type: 'search', class: 'ctl-search', placeholder: t('search.placeholder'), value: prefs.query });
   search.addEventListener('input', () => { prefs.query = search.value; onChange(false); });
   wrap.append(search);
   if (showStatus) wrap.append(statusControl(ctx, prefs, onChange));
-  wrap.append(sortControl(ctx, prefs, onChange));
+  wrap.append(sortControl(ctx, prefs, onChange, sorts));
 
   const panel = h('details', { class: 'filter-panel', open: prefs.panelOpen !== false });
   panel.addEventListener('toggle', () => { prefs.panelOpen = panel.open; ctx.savePrefs(); });

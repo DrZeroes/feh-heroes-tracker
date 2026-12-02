@@ -143,3 +143,11 @@ test('traits : filtre ET, libellés, options par fréquence', async () => {
   assert.equal(traitLabel('hasSupereffectiveNPAgainstAlignmentGood'), 'Has Supereffective NP Against Alignment Good');
   assert.deepEqual(traitOptions(L), [{ name: 'king', count: 2 }, { name: 'dragon', count: 1 }]);
 });
+
+test('sortServants date : récentes d’abord, sans date en dernier, inversable', async () => {
+  const { sortServants } = await import('./catalog-view.mjs');
+  const L = [{ id: 1, name: 'a', rarity: 5 }, { id: 2, name: 'b', rarity: 4 }, { id: 3, name: 'c', rarity: 3 }];
+  const dates = { 1: '2025-01-01', 3: '2026-06-01' };
+  assert.deepEqual(sortServants(L, 'date-desc', dates).map((s) => s.id), [3, 1, 2]);
+  assert.deepEqual(sortServants(L, 'date-asc', dates).map((s) => s.id), [1, 3, 2]);
+});

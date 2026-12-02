@@ -69,9 +69,9 @@ test('migrateFgoCollection : tolère null et formes partielles', () => {
 });
 test('addServant / removeServant : immuables, ids nombre ou chaîne', () => {
   const c0 = emptyCollection('2026-12-01');
-  const c1 = addServant(c0, 413);
+  const c1 = addServant(c0, 413, '2026-12-02');
   assert.deepEqual(c0.servants, {});
-  assert.deepEqual(c1.servants['413'], SERVANT_DEFAULTS);
+  assert.deepEqual(c1.servants['413'], { ...SERVANT_DEFAULTS, date: '2026-12-02' }, 'date d’invocation = jour de l’ajout');
   assert.equal(addServant(c1, '413'), c1, 'déjà possédé → même objet');
   const c2 = removeServant(c1, '413');
   assert.deepEqual(c2.servants, {});

@@ -97,9 +97,10 @@ const without = (obj, k) => {
   return rest;
 };
 
-export function addServant(col, id) {
+// Nouveau servant : date d'invocation = aujourd'hui (modifiable ensuite).
+export function addServant(col, id, today = todayIso()) {
   if (col.servants[key(id)]) return col;
-  return withSection(col, 'servants', { ...col.servants, [key(id)]: normServant({}) });
+  return withSection(col, 'servants', { ...col.servants, [key(id)]: normServant({ date: today }) });
 }
 
 export function removeServant(col, id) {
