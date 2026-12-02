@@ -120,5 +120,9 @@
   "home.bestLabel": "Meilleure chance d'une carte nouvelle",
   "home.owned": "% possédé",
   "home.chanceLabel": "Chance d'une nouvelle carte",
-  "home.bestBadge": "★ Meilleur"
+  "home.bestBadge": "★ Meilleur",
+  "home.sortLabel": "Trier les boosters",
+  "home.sort.date": "Sortie",
+  "home.sort.owned": "% possédé",
+  "home.sort.chance": "Chance de nouvelle carte"
 }

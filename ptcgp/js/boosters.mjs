@@ -100,3 +100,18 @@ export function seriesBoosters(cards, sets, owned) {
   });
   return out.sort((a, b) => b.latest.localeCompare(a.latest));
 }
+
+// Tri des boosters d'une série : 'date' (sortie), 'owned' (% possédé) ou 'chance' (carte nouvelle).
+// Les boosters sans taux connu (chance null) restent toujours en fin de liste.
+export const HOME_SORTS = ['date', 'owned', 'chance'];
+export const HOME_DEFAULT_DIR = { date: 'desc', owned: 'asc', chance: 'desc' };
+export function sortPacks(packs, key = 'date', dir = HOME_DEFAULT_DIR[key] ?? 'desc') {
+  const val = { date: (p) => p.releaseDate, owned: (p) => p.pctOwned, chance: (p) => p.pAny }[key] ?? ((p) => p.releaseDate);
+  const sign = dir === 'asc' ? 1 : -1;
+  return packs.map((p, i) => [p, i]).sort(([a, i], [b, j]) => {
+    const x = val(a); const y = val(b);
+    if (x == null || y == null) return (x == null) - (y == null) || i - j;
+    const c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+    return sign * c || i - j;
+  }).map(([p]) => p);
+}

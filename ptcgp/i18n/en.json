@@ -120,5 +120,9 @@
   "home.bestLabel": "Best chance to pull a new card",
   "home.owned": "% owned",
   "home.chanceLabel": "Chance of a new card",
-  "home.bestBadge": "★ Best"
+  "home.bestBadge": "★ Best",
+  "home.sortLabel": "Sort boosters",
+  "home.sort.date": "Release",
+  "home.sort.owned": "% owned",
+  "home.sort.chance": "New card chance"
 }
