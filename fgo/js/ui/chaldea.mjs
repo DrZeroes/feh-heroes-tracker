@@ -16,9 +16,9 @@ function row(s, ctx, sortHead) {
   const { t } = ctx;
   const id = String(s.id);
   const unit = ctx.state.collection.servants[id];
-  return h('div', { class: 'row' },
+  return h('div', { class: 'row chaldea-row' },
     h('button', { type: 'button', class: 'row-head', onclick: () => ctx.openDetail(s.id) },
-      portrait(s.image, s.name, s.name.slice(0, 2), 'thumb'), h('span', { text: s.name })),
+      portrait(s.image, s.name, s.name.slice(0, 2), 'thumb'), h('span', { class: 'row-name', text: s.name })),
     h('div', { class: 'fields compact' }, INLINE.map((f) => {
       const [min, max, step] = boundsOf(f);
       const input = numberInput(unit[f], { min, max, step, label: t(`field.${f}`) }, (v, el) => {
