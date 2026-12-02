@@ -1,5 +1,5 @@
 // fgo/js/ui/detail.mjs - fiche détail d'un servant : infos catalogue + édition complète.
-import { h, portrait, selectEl, fieldInput, quickFill, stars, formatDate } from './dom.mjs';
+import { h, portrait, selectEl, fieldInput, quickFill, boundsOf, stars, formatDate } from './dom.mjs';
 import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
   setWanted, setWantedPriority, setWantedNote, setFields, SKILL_FIELDS, APPEND_FIELDS, maxLevel } from '../collection.mjs';
@@ -111,9 +111,14 @@ function draw(ctx) {
   if (own) {
     const group = (fields, labelOf = (f) => t(`field.${f}`)) => h('div', { class: 'fields' },
       fields.map((f) => fieldInput(f, own[f], labelOf(f), setField(f))));
-    // « Tous à [N] ✓ » au bout d'une ligne : N modifiable (10 par défaut).
-    const withBulk = (row, fields, min) => {
-      const n = h('input', { type: 'number', class: 'num-in bulk-in', min, max: 10, step: 1, value: 10, 'aria-label': t('detail.setAll') });
+    // « Tous à [N] ✓ » au bout d'une ligne : N modifiable, borné aux limites des champs (le modèle borne aussi).
+    const withBulk = (row, fields, def = 10) => {
+      const [min, max, step] = boundsOf(fields[0]);
+      const n = h('input', { type: 'number', class: 'num-in bulk-in', min, max, step, value: def, 'aria-label': t('detail.setAll') });
+      n.addEventListener('change', () => {
+        const v = Math.floor(Number(n.value));
+        n.value = Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : def;
+      });
       row.append(h('div', { class: 'bulk' }, h('span', { text: t('detail.setAll') }), h('div', { class: 'bulk-ctl' }, n,
         h('button', { type: 'button', class: 'lang', text: t('detail.apply'), onclick: () => { if (live()) redraw(setFields(col(), id, fields, n.value)); } }))));
       return row;
@@ -128,12 +133,12 @@ function draw(ctx) {
     const validIds = new Set(options.map((o) => o.id));
     parts.push(
       withLevelMax(group(['npLevel', 'level', 'grails', 'bond'])),
-      group(['hpFou', 'atkFou']),
+      withBulk(group(['hpFou', 'atkFou']), ['hpFou', 'atkFou'], 1000),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
         textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
       h('h3', { text: t('detail.skills') }),
-      withBulk(group(SKILL_FIELDS), SKILL_FIELDS, 1),
-      withBulk(group(APPEND_FIELDS), APPEND_FIELDS, 0),
+      withBulk(group(SKILL_FIELDS), SKILL_FIELDS),
+      withBulk(group(APPEND_FIELDS), APPEND_FIELDS),
       h('h3', { text: t('detail.cards') }),
       group(['card1', 'card2', 'card3', 'card4', 'card5'], (f) => `${t(`field.${f}`)} · ${deckLabel(s.deck[Number(f.slice(4)) - 1])}`),
     );

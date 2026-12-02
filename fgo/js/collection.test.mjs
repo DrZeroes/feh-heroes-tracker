@@ -140,3 +140,12 @@ test('maxLevel : niveau max sans graal par rareté', async () => {
   const { maxLevel } = await import('./collection.mjs');
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(maxLevel), [65, 60, 65, 70, 80, 90]);
 });
+
+test('bornes : Fou ≤ 2000, niveau ≤ 120, lien ≤ 15, cartes ≤ 500, NP ≥ 1', async () => {
+  const { setFields } = await import('./collection.mjs');
+  const c = addServant(emptyCollection('2026-12-02'), 1, '2026-12-02');
+  const f = setFields(c, 1, ['hpFou', 'atkFou'], 5000).servants['1'];
+  assert.deepEqual([f.hpFou, f.atkFou], [2000, 2000]);
+  const u = (k, v) => setServantField(c, 1, k, v).servants['1'][k];
+  assert.deepEqual([u('level', 999), u('bond', 99), u('card1', 777), u('npLevel', -3)], [120, 15, 500, 1]);
+});
