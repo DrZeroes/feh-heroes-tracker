@@ -1,0 +1,33 @@
+{
+  "_note": "Taux de secours saisis à la main (feuille « PTCGP Tracking », onglets C1/SP1), utilisés tant que flibustier/pokemon-tcg-pocket-database ne publie pas les siens. Fréquences des types de booster (normal / +1 / rare) reprises de la série B.",
+  "C1": {
+    "Regular Pack": {
+      "appearance_rate": 94.711, "cards": 5,
+      "slots": {
+        "1": { "C": 100 }, "2": { "C": 100 }, "3": { "C": 100 },
+        "4": { "U": 90, "R": 5, "RR": 1.668, "AR": 2.57, "SR": 0.297, "SAR": 0.198, "IM": 0.222, "UR": 0.039 },
+        "5": { "U": 60, "R": 20, "RR": 6.666, "AR": 10.29, "SR": 1.197, "SAR": 0.798, "IM": 0.889, "UR": 0.159 }
+      }
+    },
+    "Rare Pack": {
+      "appearance_rate": 0.05, "cards": 5,
+      "slots": {
+        "1": { "UR": 4, "IM": 4, "SR": 44, "AR": 48 }, "2": { "UR": 4, "IM": 4, "SR": 44, "AR": 48 },
+        "3": { "UR": 4, "IM": 4, "SR": 44, "AR": 48 }, "4": { "UR": 4, "IM": 4, "SR": 44, "AR": 48 },
+        "5": { "UR": 4, "IM": 4, "SR": 44, "AR": 48 }
+      }
+    },
+    "Regular Pack +1": {
+      "appearance_rate": 5.238, "cards": 6,
+      "slots": {
+        "1": { "C": 100 }, "2": { "C": 100 }, "3": { "C": 100 },
+        "4": { "U": 90, "R": 5, "RR": 1.668, "AR": 2.57, "SR": 0.297, "SAR": 0.198, "IM": 0.222, "UR": 0.039 },
+        "5": { "U": 60, "R": 20, "RR": 6.666, "AR": 10.29, "SR": 1.197, "SAR": 0.798, "IM": 0.889, "UR": 0.159 },
+        "6": { "S": 68.18, "SSR": 31.82 }
+      }
+    }
+  },
+  "SP1": {
+    "Regular Pack": { "appearance_rate": 100, "cards": 1, "slots": { "1": { "AR": 100 } } }
+  }
+}

@@ -63,3 +63,13 @@ export function buildSets(sets, pullRates, images) {
     pullRates: pullRates?.[s.code] ?? null,
   }));
 }
+
+// Taux de la source d'abord ; les taux saisis à la main ne servent que pour les extensions qu'elle n'a pas encore.
+export function mergePullRates(source, manual) {
+  const out = { ...(source || {}) };
+  for (const [code, rates] of Object.entries(manual || {})) {
+    if (code.startsWith('_')) continue;
+    if (!out[code]) out[code] = rates;
+  }
+  return out;
+}
