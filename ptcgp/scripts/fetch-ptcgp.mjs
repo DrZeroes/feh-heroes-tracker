@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { fetchExport, DEFAULT_UA } from '../../fgo/scripts/lib/atlas.mjs';
-import { flattenSets, buildCards, buildSets } from './lib/normalize.mjs';
+import { flattenSets, buildCards, buildSets, mergePullRates } from './lib/normalize.mjs';
 import { probeCandidates } from '../js/images.mjs';
 
 export const FLIB = 'https://raw.githubusercontent.com/flibustier/pokemon-tcg-pocket-database/main/dist/';
@@ -19,6 +19,15 @@ export async function probeImage(url, fetchImpl) {
     return !!res.ok;
   } catch {
     return false;
+  }
+}
+
+async function readManualRates(url) {
+  try {
+    return JSON.parse(await readFile(url, 'utf8'));
+  } catch (err) {
+    if (err.code === 'ENOENT') return {};
+    throw err;
   }
 }
 
@@ -68,7 +77,8 @@ export async function run({
     }
     if (!images.has(s.code)) warn(`[fetch-ptcgp] aucune image trouvée pour ${s.code} — vignettes de repli`);
   }
-  const sets = buildSets(flat, raw.pullRates, images);
+  const manual = await readManualRates(new URL('pullRates.manual.json', outDir));
+  const sets = buildSets(flat, mergePullRates(raw.pullRates, manual), images);
 
   const cardsUrl = new URL('cards.json', outDir);
   const setsUrl = new URL('sets.json', outDir);

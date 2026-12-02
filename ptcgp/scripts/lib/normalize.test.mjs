@@ -66,3 +66,10 @@ test('promos : rareté « PROMO » (pas de losanges en jeu), code d\'origine con
   assert.equal(p.rarityCode, 'C');
   assert.equal(cards.find((c) => c.id === 'A1-001').rarity, 'C');
 });
+
+test('mergePullRates : la source prime, le manuel comble les trous, les clés _ sont ignorées', async () => {
+  const { mergePullRates } = await import('./normalize.mjs');
+  const r = mergePullRates({ A1: { src: 1 } }, { _note: 'x', A1: { manual: 1 }, C1: { manual: 2 } });
+  assert.deepEqual(r, { A1: { src: 1 }, C1: { manual: 2 } });
+  assert.deepEqual(mergePullRates(null, null), {});
+});
