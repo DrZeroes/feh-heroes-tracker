@@ -1,8 +1,8 @@
 // fgo/js/ui/chaldea.mjs - onglet Ma Chaldéa : servants possédés, édition rapide en ligne.
-import { h, portrait, numberInput, boundsOf } from './dom.mjs';
+import { h, portrait, numberInput, boundsOf, quickFill } from './dom.mjs';
 import { filterBar } from './filters.mjs';
 import { filterServants, sortServants, CHALDEA_SORTS } from '../catalog-view.mjs';
-import { setServantField, removeServant } from '../collection.mjs';
+import { setServantField, removeServant, maxLevel } from '../collection.mjs';
 
 function dateInput(value, label, onChange) {
   const i = h('input', { type: 'date', class: 'date-in', value: value ?? '', 'aria-label': label });
@@ -21,12 +21,20 @@ function row(s, ctx) {
       portrait(s.image, s.name, s.name.slice(0, 2), 'thumb'), h('span', { text: s.name })),
     h('div', { class: 'fields compact' }, INLINE.map((f) => {
       const [min, max, step] = boundsOf(f);
-      return h('label', { class: 'field', title: t(`field.${f}`) }, h('span', { text: t(`short.${f}`) }),
-        numberInput(unit[f], { min, max, step, label: t(`field.${f}`) }, (v, input) => {
-          const next = setServantField(ctx.state.collection, id, f, v);
-          ctx.save(next);
-          input.value = next.servants[id][f];
+      const input = numberInput(unit[f], { min, max, step, label: t(`field.${f}`) }, (v, el) => {
+        const next = setServantField(ctx.state.collection, id, f, v);
+        ctx.save(next);
+        el.value = next.servants[id][f];
+      });
+      const head = h('span', { text: t(`short.${f}`) });
+      if (f === 'level') {
+        const top = maxLevel(s.rarity);
+        head.append(' ', quickFill(t('detail.levelMax', { n: top }), top, (v) => {
+          ctx.save(setServantField(ctx.state.collection, id, 'level', v));
+          input.value = ctx.state.collection.servants[id].level;
         }));
+      }
+      return h('label', { class: 'field', title: t(`field.${f}`) }, head, input);
     }), h('label', { class: 'field', title: t('detail.date') }, h('span', { text: t('short.date') }),
       dateInput(unit.date, t('detail.date'), (v) => ctx.save(setServantField(ctx.state.collection, id, 'date', v || null))))),
     h('button', {

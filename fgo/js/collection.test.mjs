@@ -135,3 +135,8 @@ test('setFields : skills ou appends à une même valeur bornée, le reste intact
   assert.equal(setFields(c, 413, SKILL_FIELDS, 0).servants['413'].skill1, 1, 'skill min 1');
   assert.equal(setFields(c, 999, SKILL_FIELDS, 10), c, 'servant absent → inchangé');
 });
+
+test('maxLevel : niveau max sans graal par rareté', async () => {
+  const { maxLevel } = await import('./collection.mjs');
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map(maxLevel), [65, 60, 65, 70, 80, 90]);
+});

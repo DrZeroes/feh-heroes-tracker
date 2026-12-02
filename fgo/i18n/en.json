@@ -105,6 +105,7 @@
   "detail.skills": "Skills",
   "detail.setAll": "Set all to",
   "detail.apply": "Apply",
+  "detail.levelMax": "Max level ({n})",
   "detail.cards": "Command cards",
   "detail.date": "Summoned on",
   "detail.costumes": "Costumes",
