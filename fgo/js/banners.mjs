@@ -36,6 +36,15 @@ export function upcomingBanners(banners, lagDays, todayIso, col, byId, events = 
   const today = todayIso.slice(0, 10);
   const owned = col?.servants || {};
   const wanted = col?.wanted || {};
+  // Première bannière JP de chaque servant (pour ceux sans date de sortie connue).
+  const firstSeen = new Map();
+  for (const b of [...(banners || [])].sort((x, y) => x.startJP.localeCompare(y.startJP))) {
+    for (const n of b.servants || []) if (!firstSeen.has(String(n))) firstSeen.set(String(n), b.id);
+  }
+  // Bannière de lancement : servant pas encore en NA, et bannière qui ouvre sa sortie JP (±1 j).
+  const isDebut = (s, b) => !s.naAvailable && (s.releasedJP
+    ? Math.abs(daysBetween(s.releasedJP, b.startJP)) <= 1
+    : firstSeen.get(String(s.id)) === b.id);
   const out = [];
   for (const b of banners || []) {
     const event = matchEvent(b, events);
@@ -45,13 +54,14 @@ export function upcomingBanners(banners, lagDays, todayIso, col, byId, events = 
     if (naEnd < today) continue;
     const servants = (b.servants || []).map((n) => {
       const s = byId.get(String(n));
-      return s ? { s, owned: !!owned[String(n)], wanted: !!wanted[String(n)], newNa: !s.naAvailable } : null;
+      return s ? { s, owned: !!owned[String(n)], wanted: !!wanted[String(n)], newNa: !s.naAvailable, debut: isDebut(s, b) } : null;
     }).filter(Boolean).sort((x, y) => y.s.rarity - x.s.rarity); // 5★ en premier
     if (!servants.length) continue;
     const missing = servants.filter((x) => !x.owned);
     out.push({
       ...b, naStart, naEnd, live: naStart <= today, servants, event,
       wanted: missing.some((x) => x.wanted),
+      debut: servants.some((x) => x.debut),
       interesting: missing.some((x) => x.wanted || x.s.rarity >= 4),
     });
   }

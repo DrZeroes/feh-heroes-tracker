@@ -33,6 +33,9 @@ test('upcomingBanners : fenêtre, dates NA estimées, en cours, intérêt', () =
   assert.equal(next.interesting, true);
   assert.equal(next.servants.length, 1, 'servant inconnu ignoré');
   assert.equal(next.servants[0].newNa, true);
+  assert.equal(next.servants[0].debut, true, 'sans date JP : première bannière où il apparaît');
+  assert.equal(next.debut, true);
+  assert.equal(live.debut, false, 'servants déjà en NA');
 });
 
 test('upcomingBanners : sans décalage connu → vide', () => {
@@ -74,4 +77,13 @@ test('upcomingEvents : mois courant inclus, passé exclu, tri', async () => {
   const { upcomingEvents } = await import('./banners.mjs');
   const ev = [{ name: 'B', eta: '2027-01' }, { name: 'old', eta: '2026-11' }, { name: 'A', eta: '2026-12' }, { name: 'x' }];
   assert.deepEqual(upcomingEvents(ev, '2026-12-05').map((e) => e.name), ['A', 'B']);
+});
+
+test('upcomingBanners : lancement repéré par la date de sortie JP, rediffusion exclue', () => {
+  const ids = new Map([['7', { id: 7, rarity: 5, naAvailable: false, releasedJP: '2025-05-01' }]]);
+  const list = upcomingBanners([
+    { id: 'debut', startJP: '2025-05-01', endJP: '2025-05-10', servants: [7] },
+    { id: 'rerun', startJP: '2025-08-01', endJP: '2025-08-10', servants: [7] },
+  ], 700, '2026-12-05', { servants: {}, wanted: {} }, ids);
+  assert.deepEqual(list.map((b) => [b.id, b.debut]), [['debut', true], ['rerun', false]]);
 });
