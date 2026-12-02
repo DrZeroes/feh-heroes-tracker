@@ -114,9 +114,10 @@
   "card.reprints": "Same card in {ids}",
   "rarity.PROMO": "Promo",
   "nav.dashboard": "Home",
-  "home.title": "Which booster should you open?",
-  "home.intro": "Chance of getting at least one card you don't have yet when opening one booster (from the official pull rates; duplicates across sets count once).",
-  "home.chance": "{pct} % new card",
-  "home.none": "Nothing left to get from boosters with known pull rates. Well done!",
-  "home.showAll": "Show all {n} boosters"
+  "home.intro": "Chance of getting at least one card you don't have yet when opening one booster, from the official pull rates (a card reprinted in several sets counts once).",
+  "home.series": "{series} Series",
+  "home.special": "Special",
+  "home.bestLabel": "Best chance to pull a new card",
+  "home.owned": "% owned",
+  "home.chanceLabel": "Chance of a new card"
 }

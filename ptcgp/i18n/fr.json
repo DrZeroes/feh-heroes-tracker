@@ -114,9 +114,10 @@
   "card.reprints": "Même carte dans {ids}",
   "rarity.PROMO": "Promo",
   "nav.dashboard": "Accueil",
-  "home.title": "Quel booster ouvrir ?",
-  "home.intro": "Chance d'obtenir au moins une carte que tu n'as pas encore en ouvrant un booster (d'après les taux de tirage ; une carte réimprimée ne compte qu'une fois).",
-  "home.chance": "{pct} % de carte nouvelle",
-  "home.none": "Plus rien à obtenir dans les boosters aux taux connus. Bravo !",
-  "home.showAll": "Voir les {n} boosters"
+  "home.intro": "Chance d'obtenir au moins une carte que tu n'as pas encore en ouvrant un booster, d'après les taux de tirage officiels (une carte réimprimée dans plusieurs extensions ne compte qu'une fois).",
+  "home.series": "Série {series}",
+  "home.special": "Spéciale",
+  "home.bestLabel": "Meilleure chance d'une carte nouvelle",
+  "home.owned": "% possédé",
+  "home.chanceLabel": "Chance d'une nouvelle carte"
 }
