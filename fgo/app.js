@@ -106,6 +106,13 @@ async function renderView() {
   const root = $('#view');
   root.replaceChildren();
   if (mod) mod.render(root, ctx);
+  else {
+    // Module introuvable ou incompatible : en général un mélange d'anciens et de nouveaux fichiers en cache.
+    const p = document.createElement('p');
+    p.className = 'load-error';
+    p.textContent = state.t('error.view');
+    root.append(p);
+  }
 }
 
 function setView(v, { push = true } = {}) {
