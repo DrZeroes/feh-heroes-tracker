@@ -147,7 +147,16 @@ test('traits : filtre ET, libellés, options par fréquence', async () => {
 test('sortServants date : récentes d’abord, sans date en dernier, inversable', async () => {
   const { sortServants } = await import('./catalog-view.mjs');
   const L = [{ id: 1, name: 'a', rarity: 5 }, { id: 2, name: 'b', rarity: 4 }, { id: 3, name: 'c', rarity: 3 }];
-  const dates = { 1: '2025-01-01', 3: '2026-06-01' };
+  const dates = { 1: { date: '2025-01-01' }, 3: { date: '2026-06-01' } };
   assert.deepEqual(sortServants(L, 'date-desc', dates).map((s) => s.id), [3, 1, 2]);
   assert.deepEqual(sortServants(L, 'date-asc', dates).map((s) => s.id), [1, 3, 2]);
+});
+
+test('sortServants colonnes de la collection : niveau, skill… ; non possédé en dernier', async () => {
+  const { sortServants, parseSort } = await import('./catalog-view.mjs');
+  const L = [{ id: 1, name: 'a', rarity: 5 }, { id: 2, name: 'b', rarity: 4 }, { id: 3, name: 'c', rarity: 3 }];
+  const units = { 1: { level: 80, skill1: 10 }, 2: { level: 90, skill1: 4 } };
+  assert.deepEqual(sortServants(L, 'level-desc', units).map((s) => s.id), [2, 1, 3]);
+  assert.deepEqual(sortServants(L, 'skill1-asc', units).map((s) => s.id), [2, 1, 3]);
+  assert.deepEqual(parseSort('bond'), { key: 'bond', dir: 'desc' });
 });

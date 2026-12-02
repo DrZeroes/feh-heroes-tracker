@@ -88,26 +88,28 @@ const SORT_KEYS = {
   id: (a, b) => a.id - b.id,
   name: (a, b) => a.name.localeCompare(b.name),
   rarity: (a, b) => a.rarity - b.rarity,
-  date: () => 0, // traité à part dans sortServants (dates de la collection)
 };
-export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc', date: 'desc' };
+// Tris sur les valeurs de la collection (colonnes de Ma Chaldéa + date d'invocation).
+export const UNIT_SORTS = ['npLevel', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond', 'date'];
+export const DEFAULT_DIR = { id: 'desc', name: 'asc', rarity: 'desc', ...Object.fromEntries(UNIT_SORTS.map((k) => [k, 'desc'])) };
 
 export function parseSort(sort) {
   const [key, dir] = String(sort || '').split('-');
-  if (!SORT_KEYS[key]) return { key: 'id', dir: 'desc' };
+  if (!SORT_KEYS[key] && !UNIT_SORTS.includes(key)) return { key: 'id', dir: 'desc' };
   return { key, dir: dir === 'asc' || dir === 'desc' ? dir : DEFAULT_DIR[key] };
 }
 
-// dates : { [id]: 'AAAA-MM-JJ' | null } pour le tri 'date' ; sans date → toujours en fin de liste.
-export function sortServants(list, sort = 'id-desc', dates = {}) {
+// units : { [id]: servant de la collection } pour les tris UNIT_SORTS ; valeur absente → toujours en fin de liste.
+export function sortServants(list, sort = 'id-desc', units = {}) {
   const { key, dir } = parseSort(sort);
   const sign = dir === 'asc' ? 1 : -1;
-  if (key === 'date') {
-    const d = (s) => dates[String(s.id)] || null;
+  if (UNIT_SORTS.includes(key)) {
+    const v = (s) => units[String(s.id)]?.[key] ?? null;
     return list.slice().sort((a, b) => {
-      const x = d(a); const y = d(b);
-      if (!x || !y) return (!x) - (!y) || b.id - a.id;
-      return sign * x.localeCompare(y) || sign * (a.id - b.id);
+      const x = v(a); const y = v(b);
+      if (x == null || y == null) return (x == null) - (y == null) || b.id - a.id;
+      const c = typeof x === 'string' ? x.localeCompare(y) : x - y;
+      return sign * c || b.id - a.id;
     });
   }
   return list.slice().sort((a, b) => sign * SORT_KEYS[key](a, b) || sign * (a.id - b.id));

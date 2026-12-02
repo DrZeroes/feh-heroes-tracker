@@ -125,3 +125,5 @@
 .bulk-in { width: 3.4rem; }
 .quick-fill { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 .15rem; font-size: .7rem; line-height: 1; vertical-align: middle; }
 .quick-fill:hover { color: var(--owned, var(--accent)); transform: scale(1.3); }
+.col-sort { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.col-sort:hover, .col-sort.is-on { color: var(--accent); font-weight: 700; }
