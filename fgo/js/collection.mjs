@@ -153,3 +153,13 @@ export function removeCe(col, id) {
 export function ownedIds(col) {
   return new Set(Object.keys(col.servants));
 }
+
+export const SKILL_FIELDS = ['skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5'];
+
+// Bouton « Tout au max » : skills et appends au niveau 10.
+export function maxSkills(col, id) {
+  const cur = col.servants[key(id)];
+  if (!cur) return col;
+  const patch = Object.fromEntries(SKILL_FIELDS.map((f) => [f, BOUNDS[f][1]]));
+  return withSection(col, 'servants', { ...col.servants, [key(id)]: normServant({ ...cur, ...patch }) });
+}

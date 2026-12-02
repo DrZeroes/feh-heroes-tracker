@@ -122,3 +122,12 @@ test('SERVANT_DEFAULTS.costumes gelé, chaque servant a son propre tableau', () 
   assert.notEqual(c.servants['1'].costumes, c.servants['2'].costumes);
   assert.notEqual(c.servants['1'].costumes, SERVANT_DEFAULTS.costumes);
 });
+
+test('maxSkills : skills et appends à 10, le reste intact', async () => {
+  const { maxSkills, SKILL_FIELDS } = await import('./collection.mjs');
+  const c = setServantField(addServant(emptyCollection('2026-12-01'), 413, '2026-12-01'), 413, 'level', 90);
+  const m = maxSkills(c, 413);
+  for (const f of SKILL_FIELDS) assert.equal(m.servants['413'][f], 10);
+  assert.equal(m.servants['413'].level, 90);
+  assert.equal(maxSkills(c, 999), c, 'servant absent → inchangé');
+});
