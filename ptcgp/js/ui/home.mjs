@@ -36,25 +36,27 @@ export function render(root, ctx) {
   for (const s of seriesBoosters(state.cards, state.sets, owned)) {
     const title = t('home.series', { series: s.series === 'Special' ? t('home.special') : s.series });
     const isBest = (p) => !!s.best && p.set === s.best.set && p.pack === s.best.pack;
-    const col = (p, cls, ...children) => h('td', {
-      class: `${cls}${isBest(p) ? ' is-best' : ''}`, style: `--hue:${setHue(p.set)}`, title: p.pack,
+    const cell = (tag, p, cls, ...children) => h(tag, {
+      class: `${cls}${isBest(p) ? ' is-best' : ''}`, style: `--hue:${setHue(p.set)}`, title: `${p.pack} (${p.set})`,
     }, ...children);
-    const n = s.packs.length;
+    const band = (label) => h('tr', {}, h('td', { class: 'pk-band', colspan: s.packs.length }, h('span', { text: label })));
     const table = h('table', { class: 'pack-table' },
+      h('thead', {}, h('tr', {}, ...s.packs.map((p) => cell('th', p, 'pk-head',
+        h('span', { class: 'pk-code', text: p.set }),
+        h('span', { class: 'pk-name', text: p.pack }),
+        isBest(p) ? h('span', { class: 'pk-best', text: t('home.bestBadge') }) : null)))),
       h('tbody', {},
-        h('tr', {}, h('th', { class: 'row-head', rowspan: 2, scope: 'row', text: title }),
-          ...s.packs.map((p) => col(p, 'pk-head', h('span', { class: 'pk-code', text: p.set }), h('span', { class: 'pk-name', text: p.pack })))),
-        h('tr', {}, ...s.packs.map((p) => col(p, 'pk-img', packImage(p.pack)))),
-        h('tr', {}, h('th', { class: 'row-head', rowspan: 4, scope: 'row' }),
-          h('td', { class: 'band', colspan: n, text: t('home.owned') })),
-        h('tr', {}, ...s.packs.map((p) => col(p, 'pk-val', pct(p.pctOwned)))),
-        h('tr', {}, h('td', { class: 'band', colspan: n, text: t('home.chanceLabel') })),
-        h('tr', {}, ...s.packs.map((p) => col(p, 'pk-val pk-chance', p.pAny == null ? '—' : pct(p.pAny, 3))))));
-    const block = h('section', { class: 'set-block series-block' });
+        h('tr', {}, ...s.packs.map((p) => cell('td', p, 'pk-img', packImage(p.pack)))),
+        band(t('home.owned')),
+        h('tr', {}, ...s.packs.map((p) => cell('td', p, 'pk-val', pct(p.pctOwned)))),
+        band(t('home.chanceLabel')),
+        h('tr', {}, ...s.packs.map((p) => cell('td', p, 'pk-val pk-chance pk-last', p.pAny == null ? '—' : pct(p.pAny, 3))))));
+
+    const block = h('section', { class: 'set-block series-block' }, h('h3', { text: title }));
     if (s.best) {
-      block.append(h('p', { class: 'series-best-line' },
-        h('strong', { text: `${title} · ${t('home.bestLabel')} : ` }),
-        h('span', { class: 'series-best-pct', text: pct(s.best.pAny, 3) }),
+      block.append(h('p', { class: 'sub series-best-line' },
+        `${t('home.bestLabel')} : `,
+        h('strong', { class: 'series-best-pct', text: pct(s.best.pAny, 3) }),
         ` — ${s.best.pack} (${s.best.set})`));
     }
     block.append(h('div', { class: 'pack-scroll' }, table));

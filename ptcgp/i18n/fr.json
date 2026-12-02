@@ -119,5 +119,6 @@
   "home.special": "Spéciale",
   "home.bestLabel": "Meilleure chance d'une carte nouvelle",
   "home.owned": "% possédé",
-  "home.chanceLabel": "Chance d'une nouvelle carte"
+  "home.chanceLabel": "Chance d'une nouvelle carte",
+  "home.bestBadge": "★ Meilleur"
 }

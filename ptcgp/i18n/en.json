@@ -119,5 +119,6 @@
   "home.special": "Special",
   "home.bestLabel": "Best chance to pull a new card",
   "home.owned": "% owned",
-  "home.chanceLabel": "Chance of a new card"
+  "home.chanceLabel": "Chance of a new card",
+  "home.bestBadge": "★ Best"
 }
