@@ -122,3 +122,17 @@ test('run : date de sortie JP et décalage NA', async () => {
   assert.equal(s.servants.find((x) => x.id === 1).releasedJP, '2015-04-26', 'repli bannière');
   assert.equal(s.naLagDays, 949, '2026-12-01 − 2024-04-26 (413, servant NA le plus récent avec date)');
 });
+test('run : banners.json écrit (bannières récentes seulement) ; Chaldea bannières KO → fichier précédent conservé', async () => {
+  const recent = { id: 'r', startTime: { JP: 1795165200 }, endTime: { JP: 1796356740 }, puSvt: [413] };
+  const withRecent = async (url) => (url === SUMMONS_URL
+    ? { ok: true, status: 200, json: async () => [{ startTime: { JP: 1430000000 }, puSvt: [1] }, recent] } : fetchImpl(url));
+  const outDir = await tmpDir();
+  await run(base(outDir, { fetchImpl: withRecent }));
+  const b = JSON.parse(await readFile(new URL('banners.json', outDir), 'utf8'));
+  assert.equal(b.count, 1);
+  assert.deepEqual(b.banners.map((x) => x.id), ['r']);
+
+  const noSummons = async (url) => (url === SUMMONS_URL ? { ok: false, status: 500, json: async () => ({}) } : fetchImpl(url));
+  await run(base(outDir, { fetchImpl: noSummons, warn: () => {}, sleepImpl: async () => {} }));
+  assert.equal(JSON.parse(await readFile(new URL('banners.json', outDir), 'utf8')).count, 1);
+});

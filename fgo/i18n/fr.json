@@ -212,5 +212,16 @@
   "filter.traitRemove": "Retirer {trait}",
   "detail.number": "N°",
   "detail.svtId": "ID Atlas",
-  "detail.traits": "Traits"
+  "detail.traits": "Traits",
+  "nav.banners": "Bannières à venir",
+  "banners.intro": "Bannières JP décalées à la date NA estimée : date JP + {days} jours (≈ {months} mois, le retard actuel du NA). Les dates réelles peuvent varier de quelques semaines ; certaines bannières JP n'arrivent jamais en NA ou sont regroupées autrement.",
+  "banners.interestingOnly": "Seulement celles qui m'intéressent (un 4★/5★ ou un servant de ma wishlist qui me manque)",
+  "banners.loading": "Chargement des bannières…",
+  "banners.unavailable": "Liste des bannières indisponible.",
+  "banners.count": "{n} bannières",
+  "banners.empty": "Aucune bannière à venir.",
+  "banners.live": "En cours (estimé)",
+  "banners.wanted": "Wishlist",
+  "banners.new": "Nouveau NA",
+  "banners.jpDates": "JP : {start} → {end}"
 }

@@ -17,6 +17,7 @@ const VIEW_MODULES = {
   chaldea: './js/ui/chaldea.mjs',
   stats: './js/ui/stats-view.mjs',
   wishlist: './js/ui/wishlist.mjs',
+  banners: './js/ui/banners.mjs',
   ces: './js/ui/ces.mjs',
   about: './js/ui/about.mjs',
 };
@@ -29,6 +30,7 @@ const defaultPrefs = () => ({
   chaldea: listPrefs('owned'),
   ces: { query: '', rarity: null, ceType: null, status: 'all', naOnly: true },
   wishlist: { missingOnly: false },
+  banners: { interestingOnly: false },
 });
 
 const state = {

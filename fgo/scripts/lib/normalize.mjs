@@ -146,3 +146,28 @@ export function traitsOf(traits) {
     && !TRAIT_SKIP.has(n) && !/^(gender|class|attribute|alignment)[A-Z]/.test(n) && !/StarServant$/.test(n));
   return [...new Set(names)].sort();
 }
+
+// Bannières JP (Chaldea summons) récentes, pour l'onglet « Bannières à venir » : la date NA est estimée
+// côté client (date JP + décalage NA). On ne garde que celles commencées après `sinceSec`.
+export function bannerList(summons, sinceSec) {
+  const out = [];
+  for (const b of summons || []) {
+    const start = b?.startTime?.JP;
+    const end = b?.endTime?.JP;
+    if (!Number.isFinite(start) || start < sinceSec) continue;
+    const svts = (b.puSvt || []).filter((n) => Number.isInteger(n) && n > 0);
+    if (!svts.length) continue;
+    out.push({
+      id: String(b.id ?? start),
+      name: typeof b.name === 'string' ? b.name : '',
+      type: b.type || 'limited',
+      startJP: jstDate(start),
+      endJP: Number.isFinite(end) && end > start ? jstDate(end) : jstDate(start),
+      image: b.officialBanner?.JP || b.banner?.JP || null,
+      imageAlt: b.officialBanner?.JP && b.banner?.JP ? b.banner.JP : null,
+      link: b.noticeLink?.JP || null,
+      servants: [...new Set(svts)],
+    });
+  }
+  return out.sort((a, b) => a.startJP.localeCompare(b.startJP) || a.id.localeCompare(b.id));
+}

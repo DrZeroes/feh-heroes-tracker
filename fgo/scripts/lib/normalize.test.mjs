@@ -182,3 +182,21 @@ test('traitsOf / svtId : traits utiles (sans genre, classe, attribut, alignement
   assert.ok(m.traits.includes('humanoid'));
   assert.ok(!m.traits.some((x) => /^(gender|class|attribute|alignment)[A-Z]/.test(x)));
 });
+
+test('bannerList : filtre par date, sans servant ignoré, dates JST, image officielle prioritaire', async () => {
+  const { bannerList } = await import('./normalize.mjs');
+  const list = bannerList([
+    { id: 'old', startTime: { JP: 100 }, puSvt: [1] },
+    { id: 'b', name: 'B', startTime: { JP: 1795165200 }, endTime: { JP: 1796356740 }, puSvt: [413, 415, 413],
+      officialBanner: { JP: 'https://o/b.png' }, banner: { JP: 'https://w/b.png' }, noticeLink: { JP: 'https://n/b' } },
+    { id: 'a', startTime: { JP: 1794992400 }, puSvt: [362], banner: { JP: 'https://w/a.png' } },
+    { id: 'none', startTime: { JP: 1794992400 }, puSvt: [] },
+  ], 1000);
+  assert.deepEqual(list.map((b) => b.id), ['a', 'b']);
+  assert.deepEqual(list[1], {
+    id: 'b', name: 'B', type: 'limited', startJP: '2026-11-20', endJP: '2026-12-04',
+    image: 'https://o/b.png', imageAlt: 'https://w/b.png', link: 'https://n/b', servants: [413, 415],
+  });
+  assert.equal(list[0].image, 'https://w/a.png');
+  assert.equal(list[0].imageAlt, null);
+});

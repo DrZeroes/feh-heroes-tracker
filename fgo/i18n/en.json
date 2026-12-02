@@ -212,5 +212,16 @@
   "filter.traitRemove": "Remove {trait}",
   "detail.number": "No.",
   "detail.svtId": "Atlas ID",
-  "detail.traits": "Traits"
+  "detail.traits": "Traits",
+  "nav.banners": "Upcoming banners",
+  "banners.intro": "JP banners shifted to their estimated NA date: JP date + {days} days (≈ {months} months, the current NA gap). Real dates can differ by a few weeks; some JP banners never come to NA or are grouped differently.",
+  "banners.interestingOnly": "Only the ones I care about (a 4★/5★ or a wishlisted servant I don't have)",
+  "banners.loading": "Loading banners…",
+  "banners.unavailable": "Banner list unavailable.",
+  "banners.count": "{n} banners",
+  "banners.empty": "No upcoming banner.",
+  "banners.live": "Running (estimate)",
+  "banners.wanted": "Wishlist",
+  "banners.new": "New on NA",
+  "banners.jpDates": "JP: {start} → {end}"
 }
