@@ -8,7 +8,7 @@ export const SORTS = ['id', 'name', 'rarity'];
 export const DEFAULT_DIR = { id: 'asc', name: 'asc', rarity: 'desc' };
 
 export const RARITY_SYMBOL = {
-  C: '◆', U: '◆◆', R: '◆◆◆', RR: '◆◆◆◆', AR: '★', SR: '★★', SAR: '★★', IM: '★★★', UR: '♛', S: '✦', SSR: '✦✦', AN: '✧',
+  C: '◆', U: '◆◆', R: '◆◆◆', RR: '◆◆◆◆', AR: '★', SR: '★★', SAR: '★★', IM: '★★★', UR: '♛', S: '✦', SSR: '✦✦', AN: '✧', PROMO: 'PROMO',
 };
 export const raritySymbol = (code) => RARITY_SYMBOL[code] ?? String(code ?? '');
 

@@ -111,5 +111,6 @@
   "about.legal": "Mentions légales",
   "about.fanSite": "Site de fan non officiel. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company.",
   "detail.reprints": "Même carte dans",
-  "card.reprints": "Même carte dans {ids}"
+  "card.reprints": "Même carte dans {ids}",
+  "rarity.PROMO": "Promo"
 }

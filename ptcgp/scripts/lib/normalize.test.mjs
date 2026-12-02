@@ -9,7 +9,8 @@ const fx = JSON.parse(await readFile(new URL('../fixtures/flibustier-sample.json
 
 test('constantes et ids', () => {
   assert.deepEqual(PROMO_TAB, { 'PROMO-A': 'P-A', 'PROMO-B': 'P-B', 'PROMO-C': 'P-C' });
-  assert.equal(RARITY_ORDER.length, 12);
+  assert.equal(RARITY_ORDER.length, 13);
+  assert.equal(RARITY_ORDER.at(-1), 'PROMO');
   assert.equal(pad3(7), '007');
   assert.equal(cardId('PROMO-A', 2), 'PROMO-A-002');
 });
@@ -38,7 +39,7 @@ test('buildCards : ids, noms FR, tri par extension puis numéro, champs absents'
   const bulba = cards[0];
   assert.deepEqual(bulba, {
     id: 'A1-001', set: 'A1', number: 1, name: { en: 'Bulbasaur', fr: 'Bulbizarre' }, rarity: 'C',
-    packs: ['Mewtwo'], element: 'grass', type: 'pokemon', stage: 'basic', health: 70, print: 'cPK_10_000010_00_FUSHIGIDANE_C',
+    rarityCode: 'C', packs: ['Mewtwo'], element: 'grass', type: 'pokemon', stage: 'basic', health: 70, print: 'cPK_10_000010_00_FUSHIGIDANE_C',
   });
   assert.equal(cards.find((c) => c.id === 'A1-004').stage, 'stage2');
   const surge = cards.find((c) => c.id === 'A1-226');
@@ -57,4 +58,11 @@ test('buildSets : image et taux de tirage', () => {
   assert.deepEqual(Object.keys(sets[0].pullRates), ['Regular Pack', 'Rare Pack']);
   assert.deepEqual(sets[3].image, { source: 'none', set: null });
   assert.equal(sets[3].pullRates, null);
+});
+test('promos : rareté « PROMO » (pas de losanges en jeu), code d\'origine conservé', () => {
+  const cards = buildCards(fx.cardsExtra, fx.cardsFr, flattenSets(fx.sets));
+  const p = cards.find((c) => c.id === 'PROMO-A-001');
+  assert.equal(p.rarity, 'PROMO');
+  assert.equal(p.rarityCode, 'C');
+  assert.equal(cards.find((c) => c.id === 'A1-001').rarity, 'C');
 });
