@@ -109,5 +109,6 @@
   "about.privacy": "Vie privée",
   "about.privacyBody": "Ta collection reste dans ce navigateur (localStorage). Rien n'est envoyé nulle part ; utilise Exporter pour la sauvegarder.",
   "about.legal": "Mentions légales",
-  "about.fanSite": "Site de fan non officiel. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company."
+  "about.fanSite": "Site de fan non officiel. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company.",
+  "detail.reprints": "Même carte dans"
 }

@@ -5,6 +5,7 @@ import { downloadJson, readJsonFile, withUpdated } from '../shared/collection-io
 import { emptyCollection, migratePtcgpCollection } from './js/collection.mjs';
 import { planImport, applySheetImport } from './js/io.mjs';
 import { importSheet } from './js/sheet-import.mjs';
+import { printGroups, syncLinked } from './js/prints.mjs';
 
 const LS_COLLECTION = 'ptcgp-collection-v1';
 const LS_LANG = 'ptcgp-lang';
@@ -28,7 +29,7 @@ const defaultPrefs = () => ({
 });
 
 const state = {
-  cards: [], sets: [], byId: new Map(), setByCode: new Map(), rarities: {}, meta: {},
+  cards: [], sets: [], groups: new Map(), byId: new Map(), setByCode: new Map(), rarities: {}, meta: {},
   collection: emptyCollection(), dicts: {}, lang: 'fr', t: (k) => k, view: 'catalogue', prefs: defaultPrefs(),
 };
 
@@ -128,7 +129,7 @@ async function onImportFile(file) {
   const merge = askMerge(t);
   let res;
   try { res = planImport(json, state.collection, { merge, cardIds: new Set(state.byId.keys()) }); } catch { alert(t('import.error')); return; }
-  ctx.save(res.collection);
+  ctx.save(syncLinked(res.collection, state.groups));
   if (res.unknown) alert(t('import.unknown', { n: res.unknown }));
   renderView();
   ctx.refreshDetail();
@@ -153,7 +154,7 @@ async function onImportSheet() {
   }
   if (Object.keys(res.cards).length === 0) { alert(t('sheet.empty')); return; }
   const merge = askMerge(t);
-  ctx.save(applySheetImport(state.collection, res.cards, merge));
+  ctx.save(syncLinked(applySheetImport(state.collection, res.cards, merge), state.groups));
   const msgs = [t('sheet.done', { cards: Object.keys(res.cards).length, read: res.read })];
   if (res.missingTabs.length) msgs.push(t('sheet.missingTabs', { tabs: res.missingTabs.join(', ') }));
   if (res.unknown) msgs.push(t('import.unknown', { n: res.unknown }));
@@ -195,6 +196,9 @@ async function main() {
   state.rarities = sets?.rarities || {};
   state.byId = new Map(state.cards.map((c) => [c.id, c]));
   state.setByCode = new Map(state.sets.map((s) => [s.code, s]));
+  state.groups = printGroups(state.cards);
+  const synced = syncLinked(state.collection, state.groups); // collections d'avant les réimpressions liées
+  if (synced !== state.collection) ctx.save(synced);
   state.meta = { generatedAt: cards?.generatedAt ?? null, cardsCount: state.cards.length, setsCount: state.sets.length };
   applyStaticI18n();
   setView(hashView() || readLs(LS_VIEW) || 'catalogue', { push: false });

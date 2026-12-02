@@ -109,5 +109,6 @@
   "about.privacy": "Privacy",
   "about.privacyBody": "Your collection stays in this browser (localStorage). Nothing is sent anywhere; use Export to back it up.",
   "about.legal": "Legal",
-  "about.fanSite": "Unofficial fan site. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company."
+  "about.fanSite": "Unofficial fan site. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company.",
+  "detail.reprints": "Same card in"
 }
