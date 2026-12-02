@@ -30,7 +30,7 @@ const defaultPrefs = () => ({
   chaldea: listPrefs('owned'),
   ces: { query: '', rarity: null, ceType: null, status: 'all', naOnly: true },
   wishlist: { missingOnly: false },
-  banners: { interestingOnly: false },
+  banners: { interestingOnly: false, newOnly: false },
 });
 
 const state = {

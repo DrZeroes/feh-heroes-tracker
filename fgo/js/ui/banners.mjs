@@ -48,7 +48,7 @@ function servantChip(x, ctx) {
   },
   portrait(x.s.image, x.s.name, x.s.name.slice(0, 2), 'thumb'),
   marks ? h('span', { class: 'banner-mark', text: marks }) : null,
-  x.newNa ? h('span', { class: 'badge badge-jp', text: t('banners.new') }) : null,
+  x.debut ? h('span', { class: 'badge badge-jp', text: t('banners.new') }) : null,
   h('span', { class: 'banner-svt-name', text: x.s.name }),
   h('span', { class: 'banner-svt-rar', text: stars(x.s.rarity) }));
 }
@@ -67,7 +67,13 @@ export function render(root, ctx) {
         type: 'checkbox', checked: prefs.interestingOnly,
         onchange: (e) => { prefs.interestingOnly = e.target.checked; ctx.savePrefs(); ctx.rerender(); },
       }),
-      h('span', { text: t('banners.interestingOnly') }))),
+      h('span', { text: t('banners.interestingOnly') })),
+    h('label', { class: 'toggle' },
+      h('input', {
+        type: 'checkbox', checked: prefs.newOnly,
+        onchange: (e) => { prefs.newOnly = e.target.checked; ctx.savePrefs(); ctx.rerender(); },
+      }),
+      h('span', { text: t('banners.newOnly') }))),
   );
   const list = h('div', { class: 'rows' }, h('p', { class: 'grid-count', text: t('banners.loading') }));
   root.append(list);
@@ -84,7 +90,7 @@ export function render(root, ctx) {
     const next = upcomingEvents(events, now);
     if (next.length) roadmapSlot.replaceChildren(roadmapSection(next, ctx));
     const all = upcomingBanners(banners, lagDays, now, state.collection, state.byId, events);
-    const shown = prefs.interestingOnly ? all.filter((b) => b.interesting) : all;
+    const shown = all.filter((b) => (!prefs.interestingOnly || b.interesting) && (!prefs.newOnly || b.debut));
     const fmt = (iso) => formatDate(iso, state.lang);
     list.replaceChildren(h('p', { class: 'grid-count', text: t('banners.count', { n: shown.length }) }));
     if (!shown.length) { list.append(h('p', { class: 'empty', text: t('banners.empty') })); return; }

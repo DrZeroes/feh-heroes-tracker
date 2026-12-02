@@ -222,11 +222,12 @@
   "banners.empty": "Aucune bannière à venir.",
   "banners.live": "En cours (estimé)",
   "banners.wanted": "Wishlist",
-  "banners.new": "Nouveau NA",
+  "banners.new": "1re fois",
   "banners.jpDates": "JP : {start} → {end}",
   "banners.introWiki": "Bannières JP décalées à la date NA estimée : date JP + {days} jours, le retard réel mesuré sur les {n} derniers événements NA (≈ 2 ans). Quand une bannière fait partie d'un événement du calendrier du wiki, la date est ramenée dans le mois annoncé par le wiki. Ça reste une estimation : certaines bannières JP n'arrivent jamais en NA ou sont regroupées autrement.",
   "banners.roadmap": "Événements NA à venir selon le wiki ({n})",
   "banners.roadmapSource": "Source : Fate/Grand Order Wiki (fandom), page « Event List (US) », contenu CC BY-SA. Mois estimés par la communauté.",
   "banners.event": "Événement",
-  "banners.wikiEta": "prévu en {month} selon le wiki"
+  "banners.wikiEta": "prévu en {month} selon le wiki",
+  "banners.newOnly": "Seulement les nouveaux servants (bannière de lancement)"
 }
