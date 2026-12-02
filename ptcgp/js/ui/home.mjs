@@ -29,6 +29,12 @@ function sortBar(t, sort, onChange) {
   return h('section', { class: 'controls' }, h('span', { class: 'home-sort-label', text: `${t('home.sortLabel')} :` }), group);
 }
 
+const FOLD_KEY = 'ptcgp.homeFolded';
+function loadFolded() {
+  try { const v = JSON.parse(localStorage.getItem(FOLD_KEY) || '[]'); return new Set(Array.isArray(v) ? v : []); } catch { return new Set(); }
+}
+function saveFolded(set) { try { localStorage.setItem(FOLD_KEY, JSON.stringify([...set])); } catch { /* ignoré */ } }
+
 const pct = (x, digits = 1) => `${(x * 100).toFixed(digits)} %`;
 
 // Teinte stable par extension (les données ne fournissent pas la couleur des boosters).
@@ -51,6 +57,7 @@ export function render(root, ctx) {
   const distinct = collapseReprints(state.cards, state.groups);
   const have = distinct.filter((c) => owned.has(c.id)).length;
   const sort = loadSort();
+  const folded = loadFolded();
 
   root.append(
     h('p', { class: 'stats-total', text: t('stats.total', { owned: have, total: distinct.length, pct: distinct.length ? Math.round((have * 100) / distinct.length) : 0 }) }),
@@ -78,9 +85,14 @@ export function render(root, ctx) {
         band(t('home.chanceLabel')),
         h('tr', {}, ...s.packs.map((p) => cell('td', p, 'pk-val pk-chance pk-last', p.pAny == null ? '—' : pct(p.pAny, 3))))));
 
-    const block = h('section', { class: 'set-block series-block' }, h('h3', { text: title }));
+    const summary = h('summary', { class: 'series-summary' }, h('h3', { text: title }));
+    const block = h('details', { class: 'set-block series-block', open: !folded.has(s.series) }, summary);
+    block.addEventListener('toggle', () => {
+      if (block.open) folded.delete(s.series); else folded.add(s.series);
+      saveFolded(folded);
+    });
     if (s.best) {
-      block.append(h('p', { class: 'sub series-best-line' },
+      summary.append(h('p', { class: 'sub series-best-line' },
         `${t('home.bestLabel')} : `,
         h('strong', { class: 'series-best-pct', text: pct(s.best.pAny, 3) }),
         ` — ${s.best.pack} (${s.best.set})`));

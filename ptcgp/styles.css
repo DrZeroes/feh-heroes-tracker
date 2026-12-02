@@ -139,3 +139,10 @@
 .pack-table .pk-chance.is-best { background: var(--owned); color: #fff; font-weight: 900; }
 .pack-table .pk-head.is-best { box-shadow: inset 0 3px 0 var(--owned); }
 .home-sort-label { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.series-summary { cursor: pointer; list-style: none; position: relative; padding-left: 1.4rem; }
+.series-summary::-webkit-details-marker { display: none; }
+.series-summary::before { content: '▸'; position: absolute; left: 0; top: .05rem; font-size: 1.1rem; color: var(--muted); transition: transform .15s; }
+.series-block[open] > .series-summary::before { transform: rotate(90deg); }
+.series-block:not([open]) .series-best-line { margin-bottom: 0; }
+.series-summary h3 { display: inline; }
+.series-summary .series-best-line { margin-top: .2rem; }
