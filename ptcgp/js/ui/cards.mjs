@@ -16,6 +16,12 @@ export function cardPicture(c, ctx, cls = 'portrait') {
   return img;
 }
 
+function reprintBadge(c, ctx) {
+  const others = linkedIds(ctx.state.groups, c.id).filter((x) => x !== c.id);
+  if (!others.length) return null;
+  return h('span', { class: 'reprints', title: ctx.t('card.reprints', { ids: others.join(', ') }), text: `+${others.length}` });
+}
+
 export function tcgCard(c, ctx) {
   const { t } = ctx;
   const n = ctx.state.collection.cards[c.id] || 0;
@@ -27,7 +33,9 @@ export function tcgCard(c, ctx) {
   const stop = (fn) => (e) => { e.stopPropagation(); fn(); };
   el.append(
     cardPicture(c, ctx),
-    h('span', { class: 'meta' }, h('span', { text: c.id }), h('span', { text: raritySymbol(c.rarity) })),
+    h('span', { class: 'meta' }, h('span', { text: c.id }),
+      reprintBadge(c, ctx),
+      h('span', { text: raritySymbol(c.rarity) })),
     h('span', { class: 'name', text: label(c, ctx.state.lang) }),
     h('div', { class: 'card-actions' },
       h('div', { class: 'counter' },

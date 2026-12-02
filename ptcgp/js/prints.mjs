@@ -34,3 +34,15 @@ export function syncLinked(col, groups) {
   }
   return out;
 }
+
+// Catalogue : une seule carte par groupe de réimpressions (la première rencontrée dans la liste triée/filtrée).
+export function collapseReprints(list, groups) {
+  const seen = new Set();
+  return list.filter((c) => {
+    const g = groups?.get(c.id);
+    if (!g) return true;
+    if (seen.has(g)) return false;
+    seen.add(g);
+    return true;
+  });
+}

@@ -41,3 +41,11 @@ test('syncLinked : aligne chaque groupe sur le plus grand nombre', () => {
   const done = syncLinked(c, g);
   assert.equal(syncLinked(done, g), done, 'déjà aligné → même objet');
 });
+test('collapseReprints : une carte par groupe, la première dans l\'ordre de la liste', async () => {
+  const { collapseReprints } = await import('./prints.mjs');
+  const g = printGroups(CARDS);
+  assert.deepEqual(collapseReprints(CARDS, g).map((c) => c.id), ['A1-218', 'A4b-313', 'X-001', 'X-002']);
+  const onlyA1a = CARDS.filter((c) => c.id !== 'A1-218');
+  assert.deepEqual(collapseReprints(onlyA1a, g).map((c) => c.id), ['A1a-063', 'A4b-313', 'X-001', 'X-002']);
+  assert.deepEqual(collapseReprints([...CARDS].reverse(), g).map((c) => c.id), ['X-002', 'X-001', 'A4b-313', 'A4b-312']);
+});
