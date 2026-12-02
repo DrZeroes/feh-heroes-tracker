@@ -164,3 +164,7 @@ export function setFields(col, id, fields, value) {
   const patch = Object.fromEntries(fields.filter((f) => EDITABLE.has(f)).map((f) => [f, value]));
   return withSection(col, 'servants', { ...col.servants, [key(id)]: normServant({ ...cur, ...patch }) });
 }
+
+// Niveau max sans graal selon la rareté (0★ 65, 1★ 60, 2★ 65, 3★ 70, 4★ 80, 5★ 90).
+const MAX_LEVEL = { 0: 65, 1: 60, 2: 65, 3: 70, 4: 80, 5: 90 };
+export const maxLevel = (rarity) => MAX_LEVEL[rarity] ?? 90;

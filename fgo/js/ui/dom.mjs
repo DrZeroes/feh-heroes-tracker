@@ -51,6 +51,14 @@ export function fieldInput(field, value, labelText, onChange) {
     numberInput(value, { min, max, step, label: labelText }, onChange));
 }
 
+// Petit bouton « ● » à placer après l'étiquette d'un champ : remplit l'entrée avec une valeur (ex. niveau max).
+export function quickFill(label, value, onFill) {
+  return h('button', {
+    type: 'button', class: 'quick-fill', title: label, 'aria-label': label,
+    onclick: (e) => { e.preventDefault(); onFill(value); },
+  }, '●');
+}
+
 export function pagedGrid(container, items, renderItem, moreLabel, page = 60) {
   const grid = h('div', { class: 'grid' });
   const more = h('button', { type: 'button', class: 'more', text: moreLabel });

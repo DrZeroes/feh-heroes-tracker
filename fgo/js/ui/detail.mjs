@@ -1,8 +1,8 @@
 // fgo/js/ui/detail.mjs - fiche détail d'un servant : infos catalogue + édition complète.
-import { h, portrait, selectEl, fieldInput, stars, formatDate } from './dom.mjs';
+import { h, portrait, selectEl, fieldInput, quickFill, stars, formatDate } from './dom.mjs';
 import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
-  setWanted, setWantedPriority, setWantedNote, setFields, SKILL_FIELDS, APPEND_FIELDS } from '../collection.mjs';
+  setWanted, setWantedPriority, setWantedNote, setFields, SKILL_FIELDS, APPEND_FIELDS, maxLevel } from '../collection.mjs';
 import { costumeOptions, naRelease, traitLabel } from '../catalog-view.mjs';
 import { servantCard } from './cards.mjs';
 
@@ -118,10 +118,17 @@ function draw(ctx) {
         h('button', { type: 'button', class: 'lang', text: t('detail.apply'), onclick: () => { if (live()) redraw(setFields(col(), id, fields, n.value)); } }))));
       return row;
     };
+    const withLevelMax = (row) => {
+      const lab = row.children[1]?.querySelector('span');
+      const top = maxLevel(s.rarity);
+      lab?.append(' ', quickFill(t('detail.levelMax', { n: top }), top, (v) => { if (live()) redraw(setServantField(col(), id, 'level', v)); }));
+      return row;
+    };
     const options = costumeOptions(s);
     const validIds = new Set(options.map((o) => o.id));
     parts.push(
-      group(['npLevel', 'level', 'grails', 'bond', 'hpFou', 'atkFou']),
+      withLevelMax(group(['npLevel', 'level', 'grails', 'bond'])),
+      group(['hpFou', 'atkFou']),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
         textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
       h('h3', { text: t('detail.skills') }),

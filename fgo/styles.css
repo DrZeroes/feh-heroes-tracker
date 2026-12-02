@@ -123,3 +123,5 @@
 .bulk { display: flex; flex-direction: column; font-size: .72rem; color: var(--muted); gap: .15rem; margin-left: auto; padding-left: .6rem; border-left: 1px dashed var(--border); }
 .bulk-ctl { display: flex; gap: .3rem; align-items: center; }
 .bulk-in { width: 3.4rem; }
+.quick-fill { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 .15rem; font-size: .7rem; line-height: 1; vertical-align: middle; }
+.quick-fill:hover { color: var(--owned, var(--accent)); transform: scale(1.3); }
