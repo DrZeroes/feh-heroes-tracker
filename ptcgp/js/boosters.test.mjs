@@ -63,3 +63,22 @@ test('allBoosters : tous les boosters avec taux, classés par chance d\'une cart
   const none = allBoosters(CARDS, sets, new Set(['c1', 'c2', 'u1', 'c3']));
   assert.deepEqual(none, [], 'tout possédé → plus rien à conseiller');
 });
+test('seriesBoosters : par série (récente d\'abord), % possédé et chance par booster, meilleur booster', async () => {
+  const { seriesBoosters } = await import('./boosters.mjs');
+  const sets = [
+    { code: 'X', series: 'A', releaseDate: '2024-01-01', packs: ['P', 'Q'], pullRates: SET.pullRates },
+    { code: 'Z', series: 'B', releaseDate: '2025-01-01', packs: ['R'], pullRates: null },
+    { code: 'PROMO-A', series: 'A', releaseDate: '2024-01-01', packs: ['Vol. 1'], pullRates: null },
+  ];
+  const cards = [...CARDS, card('z1', 'C', ['R'], 'Z'), card('pr', 'C', ['Vol. 1'], 'PROMO-A')];
+  const res = seriesBoosters(cards, sets, new Set(['c1']));
+  assert.deepEqual(res.map((s) => s.series), ['B', 'A'], 'série la plus récente d\'abord, promos exclues');
+  const a = res[1];
+  assert.deepEqual(a.packs.map((p) => [p.set, p.pack]), [['X', 'P'], ['X', 'Q']]);
+  const p = a.packs[0];
+  close(p.pctOwned, 1 / 3);
+  close(p.pAny, 0.875);
+  assert.equal(a.best.pack, 'Q', 'meilleure chance de la série');
+  assert.equal(res[0].best, null, 'pas de taux → pas de meilleur booster');
+  assert.equal(res[0].packs[0].pAny, null);
+});

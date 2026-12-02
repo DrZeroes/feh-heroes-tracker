@@ -71,3 +71,32 @@ export function allBoosters(cards, sets, owned) {
   }
   return out.sort((a, b) => b.pAny - a.pAny || b.expectedNew - a.expectedNew || a.set.localeCompare(b.set));
 }
+
+// Accueil par série (comme le tableur « PTCGP Tracking ») : pour chaque booster, % possédé de ses cartes
+// et chance d'au moins une carte nouvelle ; meilleur booster de la série. Les promos sont exclues.
+export function seriesBoosters(cards, sets, owned) {
+  const bySeries = new Map();
+  for (const set of sets) {
+    if (/^PROMO-/.test(set.code)) continue;
+    const inSet = cards.filter((c) => c.set === set.code);
+    const stats = new Map(boosterStats(cards, set, owned).map((b) => [b.pack, b]));
+    for (const pack of set.packs || []) {
+      const pool = inSet.filter((c) => c.packs.includes(pack) || c.packs.includes('All'));
+      if (!pool.length) continue;
+      const b = stats.get(pack);
+      const entry = {
+        set: set.code, pack, releaseDate: set.releaseDate ?? '', total: pool.length, missing: b.missing,
+        pctOwned: (pool.length - b.missing) / pool.length, pAny: b.pAny, expectedNew: b.expectedNew,
+      };
+      if (!bySeries.has(set.series)) bySeries.set(set.series, []);
+      bySeries.get(set.series).push(entry);
+    }
+  }
+  const out = [...bySeries].map(([series, packs]) => {
+    packs.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate)); // tri stable : ordre des boosters gardé
+    const rated = packs.filter((p) => p.pAny != null && p.missing > 0);
+    const best = rated.length ? rated.reduce((m, p) => (p.pAny > m.pAny ? p : m)) : null;
+    return { series, latest: packs[0]?.releaseDate ?? '', packs, best };
+  });
+  return out.sort((a, b) => b.latest.localeCompare(a.latest));
+}
