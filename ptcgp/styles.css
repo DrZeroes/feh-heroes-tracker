@@ -1,0 +1,110 @@
+/* ptcgp/styles.css — styles propres à TCG Pocket (les variables, la topbar, les onglets et les jauges viennent de shared/base.css). */
+:root { --buster: #d9483b; --arts: #3b74d9; --quick: #3fae52; }
+.view { padding-bottom: 3rem; }
+.load-error { margin: 1rem; padding: .75rem 1rem; border: 1px solid var(--buster); border-radius: 10px;
+  color: var(--buster); background: color-mix(in srgb, var(--buster) 8%, var(--card)); }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .75rem 1rem;
+  border-bottom: 1px solid var(--border); }
+.controls select, .controls input[type="search"], .note, .detail input[type="text"], .detail input[type="date"] {
+  padding: .4rem .5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--fg); }
+.ctl-search { flex: 1 1 14rem; min-width: 10rem; }
+.reset { border: 1px solid var(--border); background: var(--card); color: var(--fg); border-radius: 8px;
+  padding: .4rem .7rem; cursor: pointer; }
+.grid-count { margin: .5rem 1rem 0; color: var(--muted); font-size: .85rem; }
+.empty { margin: 1.5rem 1rem; color: var(--muted); }
+.grid { display: grid; gap: .75rem; padding: .75rem 1rem 1rem; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.more { display: block; margin: 0 auto 1rem; border: 1px solid var(--border); background: var(--card); color: var(--fg);
+  border-radius: 8px; padding: .5rem 1.2rem; cursor: pointer; }
+.card { position: relative; background: var(--card); border: 1px solid var(--border); border-left-width: 4px;
+  border-radius: 12px; padding: .55rem; text-align: center; cursor: pointer; box-shadow: var(--shadow); }
+.card.is-owned { outline: 2px solid var(--owned); outline-offset: -2px; }
+.card .portrait, .card .fallback { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; }
+.fallback { display: grid; place-items: center; background: var(--border); color: var(--muted); font-weight: 700; border-radius: 10px; }
+.card .name { display: block; margin-top: .35rem; font-weight: 600; font-size: .82rem; }
+.card .meta { display: block; font-size: .72rem; color: var(--muted); }
+.card .badges { position: absolute; top: .4rem; right: .4rem; display: flex; flex-direction: column; gap: .2rem; align-items: flex-end; }
+.badge { font-size: .62rem; background: var(--accent); color: #fff; border-radius: 6px; padding: .05rem .35rem; }
+.badge-jp { background: #8a5cc7; }
+.badge.ok { background: var(--owned); }
+.card-actions { display: flex; justify-content: center; align-items: center; gap: .35rem; margin-top: .35rem; flex-wrap: wrap; }
+.card-actions button { border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 8px;
+  min-width: 2rem; padding: .15rem .45rem; cursor: pointer; }
+.card-actions .want.on { color: #e0a800; border-color: #e0a800; }
+.mini { font-size: .72rem; }
+.num-in { width: 4.2rem; padding: .25rem .3rem; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); }
+.rows { display: flex; flex-direction: column; gap: .5rem; padding: .75rem 1rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: .5rem .7rem; }
+.row-head { display: flex; align-items: center; gap: .5rem; border: 0; background: none; color: var(--fg); cursor: pointer;
+  font-weight: 600; min-width: 12rem; text-align: left; }
+.thumb, .row .fallback { width: 2.6rem; height: 2.6rem; border-radius: 8px; object-fit: cover; }
+.fields { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
+.fields.compact { margin: 0; gap: .35rem; }
+.field { display: flex; flex-direction: column; font-size: .72rem; color: var(--muted); gap: .15rem; }
+.field.wide { flex: 1 1 12rem; }
+.toggle { display: inline-flex; align-items: center; gap: .4rem; margin: .5rem 0; font-weight: 600; }
+.danger { color: var(--buster); }
+.detail { position: fixed; inset: auto 0 0 0; max-height: 88vh; overflow: auto; background: var(--card);
+  border-top: 1px solid var(--border); box-shadow: 0 -6px 24px rgba(0,0,0,.18); padding: 1rem; z-index: 20; }
+@media (min-width: 900px) { .detail { inset: 3.6rem 0 0 auto; width: 30rem; max-height: none; border-top: 0; border-left: 1px solid var(--border); } }
+.detail-close { float: right; border: 1px solid var(--border); background: var(--bg); color: var(--fg); border-radius: 8px;
+  padding: .3rem .7rem; cursor: pointer; }
+.detail h2 { margin: .2rem 0 0; }
+.detail h3 { margin: 1rem 0 .3rem; font-size: .95rem; }
+.detail .sub { color: var(--muted); margin: 0 0 .6rem; }
+.detail .big { width: 100%; border-radius: 12px; background: var(--bg); }
+.info { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; font-size: .85rem; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; }
+.stats-total, .stats-line { margin: 1rem; font-weight: 600; }
+.about { margin: 1rem; max-width: 46rem; }
+.about h3 { margin: 0 0 .3rem; }
+.foot { text-align: center; padding: 1rem; font-size: .8rem; color: var(--muted); }
+.foot a { color: inherit; }
+/* panneau de filtres en boutons (classe, rareté, carte, cible) */
+.controls > .filter-panel { flex: 1 1 100%; }
+.filter-panel > summary { cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: .4rem;
+  border: 1px solid var(--border); background: var(--card); border-radius: 8px; padding: .4rem .7rem; font-weight: 600; }
+.filter-count { min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: var(--accent);
+  color: #fff; font-size: .72rem; display: inline-flex; align-items: center; justify-content: center; }
+.chip-legend { margin: .8rem 0 .35rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.chip-group { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.chip-btn { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--border); background: var(--card);
+  color: var(--fg); border-radius: 10px; padding: .45rem .65rem; cursor: pointer; text-align: left; font: inherit; }
+.chip-btn:hover { border-color: var(--accent); }
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
+.chip-btn img { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; }
+.filter-selects { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .8rem; }
+.portrait-wrap { position: relative; }
+/* bouton Filtres : pastille pleine + flèches ⇅ (pas de triangle) */
+.filter-panel > summary { list-style: none; background: var(--accent); color: #fff; border-color: transparent;
+  border-radius: 10px; padding: .5rem .9rem; }
+.filter-panel > summary::-webkit-details-marker { display: none; }
+.filter-panel > summary:hover { filter: brightness(1.08); }
+.filter-arrows { font-size: 1.05rem; line-height: 1; opacity: .85; }
+.filter-panel[open] > summary .filter-arrows { opacity: 1; }
+/* ligne du haut : statut et tri en boutons segmentés */
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg-btn { border: 0; border-right: 1px solid var(--border); background: transparent; color: var(--fg); padding: .4rem .7rem;
+  cursor: pointer; font: inherit; font-size: .85rem; }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+.sort-dir { font-weight: 700; }
+/* ---- spécifique TCG Pocket ---- */
+.card.tcg { padding: .4rem; }
+.card.tcg .portrait, .card.tcg .fallback { aspect-ratio: 367 / 512; object-fit: contain; background: var(--bg); }
+.card.tcg .fallback { display: grid; place-items: center; font-size: .75rem; padding: .3rem; text-align: center; white-space: pre-line; }
+.card.tcg .meta { display: flex; justify-content: space-between; gap: .3rem; }
+.counter { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.counter button { border: 0; background: var(--bg); color: var(--fg); width: 1.9rem; height: 1.7rem; cursor: pointer; font-weight: 700; }
+.counter .n { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.card.tcg:not(.is-owned) .portrait { filter: grayscale(.85) opacity(.65); }
+.set-block { margin: 1rem; padding: .8rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.set-block h3 { margin: 0 0 .2rem; }
+.set-block .sub { color: var(--muted); font-size: .85rem; margin: 0 0 .5rem; }
+.booster-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; padding: .35rem 0; border-top: 1px solid var(--border); font-size: .88rem; }
+.booster-row:first-of-type { border-top: 0; }
+.booster-row .best { color: var(--owned); font-weight: 700; }
+.booster-row .muted { color: var(--muted); grid-column: 1 / -1; font-size: .8rem; }
+.chip-group.chip-set { grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); }

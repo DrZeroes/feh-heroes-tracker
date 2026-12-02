@@ -11,6 +11,7 @@ export async function fetchExport(path, {
   maxRetries = 5,
   timeoutMs = 120000,
   userAgent = DEFAULT_UA,
+  expect = 'array',
 } = {}) {
   const url = /^https?:\/\//.test(path) ? path : `${ATLAS_BASE}/${path}`; // URL absolue acceptée (source hors Atlas)
   let attempt = 0;
@@ -49,7 +50,7 @@ export async function fetchExport(path, {
       await backOffOrThrow(err);
       continue;
     }
-    if (!Array.isArray(body)) throw new Error(`Atlas unexpected payload on ${path} (not an array)`);
+    if (expect === 'array' && !Array.isArray(body)) throw new Error(`Atlas unexpected payload on ${path} (not an array)`);
     return body;
   }
 }

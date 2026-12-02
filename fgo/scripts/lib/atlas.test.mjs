@@ -84,3 +84,9 @@ test('fetchExport : URL absolue utilisée telle quelle', async () => {
   assert.deepEqual(out, [1]);
   assert.equal(seen, 'https://example.org/data/servants.json');
 });
+
+test('fetchExport : expect any accepte un objet JSON', async () => {
+  const out = await fetchExport('x.json', { fetchImpl: async () => ok({ a: 1 }), sleepImpl: noSleep, expect: 'any' });
+  assert.deepEqual(out, { a: 1 });
+  await assert.rejects(fetchExport('x.json', { fetchImpl: async () => ok({ a: 1 }), sleepImpl: noSleep }), /not an array/);
+});
