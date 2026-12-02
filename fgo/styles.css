@@ -139,3 +139,21 @@
   .chaldea-row { grid-template-columns: 1fr auto; }
   .chaldea-row .fields.compact { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; }
 }
+/* Bannières à venir */
+.banner-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .45rem; }
+.banner-card.is-wanted { border-color: var(--owned); box-shadow: 0 0 0 1px var(--owned); }
+.banner-card.is-dull { opacity: .7; }
+.banner-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.banner-date { font-size: 1rem; }
+.banner-jp { margin-left: auto; color: var(--muted); font-size: .78rem; }
+.banner-img { display: block; max-width: min(100%, 32rem); border-radius: 8px; }
+.banner-name { margin: 0; color: var(--muted); font-size: .78rem; }
+.banner-svts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.banner-svt { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; width: 5.2rem; border: 1px solid var(--border);
+  border-radius: 10px; background: none; color: var(--fg); padding: .35rem .2rem; cursor: pointer; font: inherit; }
+.banner-svt.is-owned { opacity: .55; }
+.banner-svt.is-wanted { border-color: var(--owned); }
+.banner-svt-name { font-size: .68rem; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+.banner-svt-rar { font-size: .62rem; color: var(--muted); }
+.banner-mark { position: absolute; top: .15rem; right: .25rem; font-size: .75rem; color: var(--owned); font-weight: 700; }
+.banner-svt .badge-jp { position: absolute; top: .15rem; left: .15rem; }
