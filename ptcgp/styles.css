@@ -117,21 +117,25 @@
 .home-row .bar > i { position: absolute; inset: 0 auto 0 0; background: var(--owned); }
 /* Accueil : un tableau par série, une colonne teintée par booster (teinte stable par extension) */
 .home-intro { margin: .5rem 1rem; color: var(--muted); font-size: .85rem; }
-.series-best-line { margin: 0 0 .6rem; }
-.series-best-pct { font-size: 1.4rem; font-weight: 800; color: var(--owned); font-variant-numeric: tabular-nums; }
-.pack-scroll { overflow-x: auto; }
-.pack-table { border-collapse: separate; border-spacing: 2px; min-width: max-content; }
-.pack-table td, .pack-table th { padding: .35rem .4rem; text-align: center; vertical-align: middle; }
-.pack-table .row-head { position: sticky; left: 0; z-index: 1; width: 6.5rem; background: var(--muted); color: #fff;
-  font-weight: 800; font-size: .95rem; border-radius: 6px; }
-.pack-table td[style] { background: color-mix(in srgb, hsl(var(--hue) 75% 55%) 28%, var(--card)); width: 6.5rem; }
-.pack-table .pk-head { border-radius: 6px 6px 0 0; }
-.pk-code { display: inline-block; background: #111; color: #fff; font-weight: 800; border-radius: 6px; padding: .05rem .55rem; font-size: .85rem; }
-.pk-name { display: block; margin-top: .25rem; font-size: .72rem; font-weight: 700; line-height: 1.15; min-height: 2.3em; }
-.pk-img img, .pack-fallback { width: 5.2rem; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
-.pack-fallback { display: grid; place-items: center; aspect-ratio: 3 / 5; font-size: .7rem; background: var(--border); color: var(--muted); }
-.pack-table .band { background: var(--muted); color: #fff; font-weight: 800; letter-spacing: .02em; border-radius: 4px; }
-.pk-val { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.pk-chance { color: color-mix(in srgb, var(--fg) 85%, var(--owned)); }
-.pack-table td.is-best { outline: 3px solid var(--owned); outline-offset: -3px; }
-.pack-table td.pk-chance.is-best { font-weight: 900; color: var(--owned); }
+.series-best-line { margin: 0 0 .7rem; }
+.series-best-pct { font-size: 1.15rem; font-weight: 800; color: var(--owned); font-variant-numeric: tabular-nums; }
+.pack-scroll { overflow-x: auto; padding-bottom: .25rem; }
+.pack-table { border-collapse: separate; border-spacing: 6px 0; margin: 0 -6px; }
+.pack-table th, .pack-table td { text-align: center; vertical-align: middle; padding: .3rem .45rem; }
+.pack-table [style] { width: 6.2rem; min-width: 6.2rem; background: color-mix(in srgb, hsl(var(--hue) 70% 55%) 14%, var(--card)); }
+.pack-table .pk-head { background: color-mix(in srgb, hsl(var(--hue) 70% 55%) 32%, var(--card)); border-radius: 10px 10px 0 0;
+  padding-top: .5rem; font-weight: 400; vertical-align: top; }
+.pk-code { display: inline-block; background: #111; color: #fff; font-weight: 800; border-radius: 999px; padding: .05rem .6rem; font-size: .78rem; }
+.pk-name { display: block; margin-top: .3rem; font-size: .72rem; font-weight: 700; line-height: 1.2; }
+.pk-best { display: inline-block; margin-top: .3rem; background: var(--owned); color: #fff; font-size: .68rem; font-weight: 800;
+  border-radius: 999px; padding: .05rem .5rem; }
+.pk-img { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+.pk-img img, .pack-fallback { width: 4.8rem; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+.pack-fallback { display: grid; place-items: center; aspect-ratio: 3 / 5; font-size: .7rem; background: var(--border); color: var(--muted); border-radius: 6px; }
+.pack-table .pk-band { padding: .45rem .1rem .2rem; text-align: left; }
+.pk-band span { position: sticky; left: 0; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.pk-val { font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pack-table .pk-last { border-radius: 0 0 10px 10px; padding-bottom: .55rem; }
+.pack-table .pk-chance.is-best { background: var(--owned); color: #fff; font-weight: 900; }
+.pack-table .pk-head.is-best { box-shadow: inset 0 3px 0 var(--owned); }
+.home-sort-label { font-size: .85rem; color: var(--muted); font-weight: 600; }
