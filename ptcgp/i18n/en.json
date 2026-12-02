@@ -112,5 +112,11 @@
   "about.fanSite": "Unofficial fan site. Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc. / The Pokémon Company.",
   "detail.reprints": "Same card in",
   "card.reprints": "Same card in {ids}",
-  "rarity.PROMO": "Promo"
+  "rarity.PROMO": "Promo",
+  "nav.dashboard": "Home",
+  "home.title": "Which booster should you open?",
+  "home.intro": "Chance of getting at least one card you don't have yet when opening one booster (from the official pull rates; duplicates across sets count once).",
+  "home.chance": "{pct} % new card",
+  "home.none": "Nothing left to get from boosters with known pull rates. Well done!",
+  "home.showAll": "Show all {n} boosters"
 }

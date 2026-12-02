@@ -58,3 +58,16 @@ export function setCompletion(cards, code, owned) {
     byRarity: [...by.values()].sort((a, b) => rank(a.rarity) - rank(b.rarity)),
   };
 }
+
+// Accueil : tous les boosters (extensions avec taux de tirage) où il reste des cartes à obtenir,
+// classés par chance d'avoir au moins une carte nouvelle, puis par cartes nouvelles attendues.
+export function allBoosters(cards, sets, owned) {
+  const out = [];
+  for (const set of sets) {
+    if (!set.pullRates) continue;
+    for (const b of boosterStats(cards, set, owned)) {
+      if (b.missing > 0 && b.pAny != null) out.push({ set: set.code, ...b });
+    }
+  }
+  return out.sort((a, b) => b.pAny - a.pAny || b.expectedNew - a.expectedNew || a.set.localeCompare(b.set));
+}
