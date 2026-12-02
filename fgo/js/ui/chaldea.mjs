@@ -4,6 +4,12 @@ import { filterBar } from './filters.mjs';
 import { filterServants, sortServants } from '../catalog-view.mjs';
 import { setServantField, removeServant } from '../collection.mjs';
 
+function dateInput(value, label, onChange) {
+  const i = h('input', { type: 'date', class: 'date-in', value: value ?? '', 'aria-label': label });
+  i.addEventListener('change', () => onChange(i.value));
+  return i;
+}
+
 const INLINE = ['npLevel', 'ascension', 'level', 'skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5', 'bond'];
 
 function row(s, ctx) {
@@ -21,7 +27,8 @@ function row(s, ctx) {
           ctx.save(next);
           input.value = next.servants[id][f];
         }));
-    })),
+    }), h('label', { class: 'field', title: t('detail.date') }, h('span', { text: t('short.date') }),
+      dateInput(unit.date, t('detail.date'), (v) => ctx.save(setServantField(ctx.state.collection, id, 'date', v || null))))),
     h('button', {
       type: 'button', class: 'lang danger', text: t('chaldea.remove'),
       onclick: () => {
