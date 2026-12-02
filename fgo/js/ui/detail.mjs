@@ -2,8 +2,7 @@
 import { h, portrait, selectEl, fieldInput, stars, formatDate } from './dom.mjs';
 import {
   FATEGC_FIELDS, addServant, removeServant, setServantField, setGoal,
-  setWanted, setWantedPriority, setWantedNote,
-} from '../collection.mjs';
+  setWanted, setWantedPriority, setWantedNote, maxSkills } from '../collection.mjs';
 import { costumeOptions, naRelease, traitLabel } from '../catalog-view.mjs';
 import { servantCard } from './cards.mjs';
 
@@ -118,8 +117,10 @@ function draw(ctx) {
       group(['npLevel', 'level', 'grails', 'bond', 'hpFou', 'atkFou']),
       h('label', { class: 'field' }, h('span', { text: t('detail.date') }),
         textInput('date', own.date, (v) => { if (live()) save(setServantField(col(), id, 'date', v || null)); })),
-      h('h3', { text: t('detail.skills') }),
-      group(['skill1', 'skill2', 'skill3', 'append1', 'append2', 'append3', 'append4', 'append5']),
+      h('div', { class: 'skills-head' }, h('h3', { text: t('detail.skills') }),
+        h('button', { type: 'button', class: 'lang', text: t('detail.maxSkills'), onclick: () => { if (live()) redraw(maxSkills(col(), id)); } })),
+      group(['skill1', 'skill2', 'skill3']),
+      group(['append1', 'append2', 'append3', 'append4', 'append5']),
       h('h3', { text: t('detail.cards') }),
       group(['card1', 'card2', 'card3', 'card4', 'card5'], (f) => `${t(`field.${f}`)} · ${deckLabel(s.deck[Number(f.slice(4)) - 1])}`),
     );
