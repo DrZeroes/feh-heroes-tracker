@@ -18,7 +18,7 @@ const fetchImpl = async (url) => {
 const tmpDir = async () => pathToFileURL(`${await mkdtemp(path.join(os.tmpdir(), 'fgo-'))}${path.sep}`);
 const base = (outDir, extra = {}) => ({
   fetchImpl, sleepImpl: async () => {}, now: () => new Date('2026-12-01T06:00:00Z'),
-  minServants: 1, minCes: 1, outDir, overridesPath: new URL('no-such-overrides.json', outDir), ...extra,
+  minServants: 1, minCes: 1, outDir, overridesPath: new URL('no-such-overrides.json', outDir), loadRoadmap: async () => null, ...extra,
 });
 
 test('EXPORTS : les 4 exports Atlas', () => {
@@ -135,4 +135,21 @@ test('run : banners.json écrit (bannières récentes seulement) ; Chaldea banni
   const noSummons = async (url) => (url === SUMMONS_URL ? { ok: false, status: 500, json: async () => ({}) } : fetchImpl(url));
   await run(base(outDir, { fetchImpl: noSummons, warn: () => {}, sleepImpl: async () => {} }));
   assert.equal(JSON.parse(await readFile(new URL('banners.json', outDir), 'utf8')).count, 1);
+});
+test('run : calendrier du wiki → roadmap.json et décalage NA réel ; échec → avertissement, décalage simple', async () => {
+  const outDir = await tmpDir();
+  const roadmap = { lagDays: 727, anchors: [{ page: 'X', naStart: '2026-11-13', startJP: '2024-11-13', lag: 730 }], events: [{ page: 'E', name: 'E', eta: '2026-12' }] };
+  await run(base(outDir, { loadRoadmap: async () => roadmap }));
+  const s = JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8'));
+  assert.equal(s.naLagDays, 727);
+  const r = JSON.parse(await readFile(new URL('roadmap.json', outDir), 'utf8'));
+  assert.equal(r.lagDays, 727);
+  assert.deepEqual(r.events, roadmap.events);
+  assert.match(r.source, /fandom/);
+
+  const warnings = [];
+  await run(base(outDir, { loadRoadmap: async () => { throw new Error('HTTP 503'); }, warn: (m) => warnings.push(m) }));
+  assert.equal(JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8')).naLagDays, 949);
+  assert.equal(JSON.parse(await readFile(new URL('roadmap.json', outDir), 'utf8')).lagDays, 727, 'ancien calendrier conservé');
+  assert.match(warnings.join(' '), /wiki indisponible/);
 });

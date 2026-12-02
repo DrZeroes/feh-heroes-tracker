@@ -223,5 +223,10 @@
   "banners.live": "Running (estimate)",
   "banners.wanted": "Wishlist",
   "banners.new": "New on NA",
-  "banners.jpDates": "JP: {start} → {end}"
+  "banners.jpDates": "JP: {start} → {end}",
+  "banners.introWiki": "JP banners shifted to their estimated NA date: JP date + {days} days, the actual gap measured on the last {n} NA events (≈ 2 years). When a banner belongs to an event of the wiki roadmap, the date is moved into the month the wiki announces. Still an estimate: some JP banners never come to NA or are grouped differently.",
+  "banners.roadmap": "Upcoming NA events according to the wiki ({n})",
+  "banners.roadmapSource": "Source: Fate/Grand Order Wiki (fandom), “Event List (US)” page, CC BY-SA content. Months estimated by the community.",
+  "banners.event": "Event",
+  "banners.wikiEta": "expected {month} according to the wiki"
 }
