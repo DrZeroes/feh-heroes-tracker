@@ -1,4 +1,5 @@
 // ptcgp/app.js - appli TCG Pocket : état, chargement, routeur par hash, topbar (thème, langue, export, imports).
+import { askImportMode } from '../shared/import-dialog.mjs';
 import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
 import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
 import { downloadJson, readJsonFile, withUpdated } from '../shared/collection-io.mjs';
@@ -128,13 +129,15 @@ function setLang(lang) {
   ctx.refreshDetail();
 }
 
-const askMerge = (t) => window.confirm(`${t('import.mode')}\n\nOK = ${t('import.merge')} / ${t('import.cancel')} = ${t('import.replace')}`);
+// 'merge' → true, 'replace' → false, annulé → null (on n'importe rien).
+const askMerge = async (t) => { const m = await askImportMode(t); return m ? m === 'merge' : null; };
 
 async function onImportFile(file) {
   const t = state.t;
   let json;
   try { json = await readJsonFile(file); } catch { alert(t('import.error')); return; }
-  const merge = askMerge(t);
+  const merge = await askMerge(t);
+  if (merge === null) return;
   let res;
   try { res = planImport(json, state.collection, { merge, cardIds: new Set(state.byId.keys()) }); } catch { alert(t('import.error')); return; }
   ctx.save(syncLinked(res.collection, state.groups));
@@ -161,7 +164,8 @@ async function onImportSheet() {
     btn.textContent = t('action.importSheetShort');
   }
   if (Object.keys(res.cards).length === 0) { alert(t('sheet.empty')); return; }
-  const merge = askMerge(t);
+  const merge = await askMerge(t);
+  if (merge === null) return;
   ctx.save(syncLinked(applySheetImport(state.collection, res.cards, merge), state.groups));
   const msgs = [t('sheet.done', { cards: Object.keys(res.cards).length, read: res.read })];
   if (res.missingTabs.length) msgs.push(t('sheet.missingTabs', { tabs: res.missingTabs.join(', ') }));

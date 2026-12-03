@@ -24,5 +24,9 @@
   "status.owned": "Possédés",
   "status.missing": "Manquants",
   "status.wanted": "Voulus",
-  "error.view": "Le site vient d'être mis à jour : recharge la page (Ctrl+F5)."
+  "error.view": "Le site vient d'être mis à jour : recharge la page (Ctrl+F5).",
+  "import.title": "Comment importer ce fichier ?",
+  "import.mergeHelp": "Ajoute le contenu du fichier à ta collection. Ce qui n'est pas dans le fichier ne change pas.",
+  "import.replaceAll": "Tout remplacer",
+  "import.replaceHelp": "Efface ta collection actuelle et la remplace par le fichier."
 }

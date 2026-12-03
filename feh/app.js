@@ -1,5 +1,6 @@
 // app.js - câblage DOM du catalogue (lecture seule). Module ES, chemins relatifs.
 import { resolveLang, makeTranslator, mergeDicts } from '../shared/i18n.mjs';
+import { askImportMode } from '../shared/import-dialog.mjs';
 import { restoreTheme, toggleTheme, syncThemeButton } from '../shared/theme.mjs';
 import { mergeSections, unknownIds, withUpdated, downloadJson, readJsonFile } from '../shared/collection-io.mjs';
 import { barBlock as sharedBarBlock } from '../shared/stats-bars.mjs';
@@ -1918,7 +1919,9 @@ async function main() {
     try {
       incoming = migrateCollection(await readJsonFile(file));
     } catch { alert(state.t('import.error')); return; }
-    const merge = window.confirm(`${state.t('import.mode')}\n\nOK = ${state.t('import.merge')} / Annuler = ${state.t('import.replace')}`);
+    const mode = await askImportMode(state.t);
+    if (!mode) return; // annulé : rien n'est importé
+    const merge = mode === 'merge';
     state.collection = merge
       ? migrateCollection(mergeSections(state.collection, incoming, COLLECTION_SECTIONS))
       : incoming;

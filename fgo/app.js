@@ -5,6 +5,7 @@ import { downloadJson, readJsonFile, withUpdated } from '../shared/collection-io
 import { emptyCollection, migrateFgoCollection } from './js/collection.mjs';
 import { toFategc } from './js/fategc.mjs';
 import { planImport } from './js/io.mjs';
+import { askImportMode } from '../shared/import-dialog.mjs';
 
 const LS_COLLECTION = 'fgo-collection-v1';
 const LS_LANG = 'fgo-lang';
@@ -165,7 +166,9 @@ async function onImport(file) {
   const t = state.t;
   let json;
   try { json = await readJsonFile(file); } catch { alert(t('import.error')); return; }
-  const merge = window.confirm(`${t('import.mode')}\n\nOK = ${t('import.merge')} / ${t('import.cancel')} = ${t('import.replace')}`);
+  const mode = await askImportMode(t);
+  if (!mode) return; // annulé : rien n'est importé
+  const merge = mode === 'merge';
   let res;
   try {
     res = planImport(json, state.collection, {
