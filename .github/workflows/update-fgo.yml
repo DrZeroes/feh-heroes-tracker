@@ -23,7 +23,7 @@ jobs:
         run: node --test
 
       - name: Regenerate catalog
-        run: node --max-old-space-size=4096 fgo/scripts/fetch-fgo.mjs
+        run: node --max-old-space-size=6144 fgo/scripts/fetch-fgo.mjs
 
       - name: Commit if changed
         run: |

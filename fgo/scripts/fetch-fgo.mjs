@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
 import { fetchRoadmap, WIKI } from './lib/fandom.mjs';
-import { ceDetails } from './lib/ce-details.mjs';
+import { ceDetails, svtIdMap, eventAnchors, shopAnchors, dataTimes, releaseDates, mergeMin } from './lib/ce-details.mjs';
 import { buildServants, buildCes, obtainMap, releaseMap, naLagDays, bannerList } from './lib/normalize.mjs';
 
 export const EXPORTS = {
@@ -68,15 +68,29 @@ export const BANNER_WINDOW_DAYS = 900;
 export const SUMMONS_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/summons.json';
 
 // Détails des CE (effets, niveau max, obtention) : exports Atlas complets + Chaldea. Facultatif.
-export const CE_DETAIL_EXPORTS = { jp: 'JP/nice_equip_lang_en.json', na: 'NA/nice_equip.json' };
+export const CE_DETAIL_EXPORTS = {
+  jp: 'JP/nice_equip_lang_en.json', na: 'NA/nice_equip.json',
+  jpEvents: 'JP/nice_event.json', naEvents: 'NA/nice_event.json', jpShops: 'JP/nice_shop.json', naShops: 'NA/nice_shop.json',
+};
 export const CE_OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/craftEssences.json';
+export const CE_RELEASE_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/svt_release_time.json';
 async function fetchCeDetails(opts) {
-  const jp = await fetchExport(CE_DETAIL_EXPORTS.jp, opts);
-  const na = await fetchExport(CE_DETAIL_EXPORTS.na, opts);
+  const x = {};
+  for (const [k, path] of Object.entries(CE_DETAIL_EXPORTS)) x[k] = await fetchExport(path, opts);
   const chaldea = await fetchExport(CE_OBTAIN_URL, opts).catch(() => []);
-  return ceDetails(jp, na, chaldea);
+  const times = await fetchExport(CE_RELEASE_URL, opts).catch(() => []);
+  const ids = svtIdMap(x.jp, x.na);
+  const isCe = (c) => c.type === 'servantEquip' && c.collectionNo > 0;
+  const releases = releaseDates({
+    jpNos: x.jp.filter(isCe).map((c) => c.collectionNo),
+    naNos: x.na.filter(isCe).map((c) => c.collectionNo),
+    data: dataTimes(times),
+    jpAnchors: mergeMin(eventAnchors(x.jpEvents, ids), shopAnchors(x.jpShops, ids)),
+    naAnchors: mergeMin(eventAnchors(x.naEvents, ids), shopAnchors(x.naShops, ids)),
+  });
+  return ceDetails(x.jp, x.na, chaldea, releases);
 }
-const CE_LIST_FIELDS = ['lvMax', 'effects', 'obtain'];
+const CE_LIST_FIELDS = ['lvMax', 'effects', 'obtain', 'releasedJP', 'releasedJPApprox', 'releasedNA', 'releasedNAApprox'];
 
 // Données Chaldea : modes d'obtention + date de sortie JP (bannières en repli, facultatives).
 async function loadChaldea(opts, servantsUrl, warn) {
@@ -163,7 +177,7 @@ export async function run({
     const byId = {};
     for (const c of ces) {
       const d = details.get(c.id);
-      if (d && (d.text || d.imageFull)) byId[c.id] = { text: d.text, imageFull: d.imageFull };
+      if (d && (d.text || d.imageFull || d.lvByLb)) byId[c.id] = { text: d.text, imageFull: d.imageFull, lvByLb: d.lvByLb };
     }
     await writeFile(new URL('ce-details.json', outDir), `${JSON.stringify({ generatedAt, source: SOURCE_CES, details: byId })}\n`, 'utf8');
   }

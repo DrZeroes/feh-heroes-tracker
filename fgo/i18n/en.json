@@ -284,5 +284,7 @@
   "ceEffect.qp": "QP",
   "ceEffect.bond": "Bond points",
   "ceEffect.friendPoint": "Friend points",
-  "ceEffect.other": "Other"
+  "ceEffect.other": "Other",
+  "ceDetail.approx": "≈ {date}",
+  "ceDetail.naOnly": "NA exclusive"
 }

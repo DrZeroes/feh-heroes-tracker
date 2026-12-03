@@ -174,3 +174,12 @@ test('filterCes : effets (tous exigés), obtention, recherche par n°', () => {
   assert.deepEqual(ids2(filterCes(list, { query: '#34' })), [34]);
   assert.deepEqual(ids2(filterCes(list, { query: '1572' })), [1572]);
 });
+
+test('ceRelease : JP exacte / ≈, NA connue, estimation pour une CE pas encore en NA', async () => {
+  const { ceRelease } = await import('./catalog-view.mjs');
+  assert.deepEqual(ceRelease({ naAvailable: true, releasedJP: '2024-12-01', releasedJPApprox: false, releasedNA: '2026-12-01', releasedNAApprox: false }, 720, '2026-12-03'),
+    { jp: { date: '2024-12-01', approx: false }, na: { date: '2026-12-01', approx: false } });
+  const r = ceRelease({ naAvailable: false, releasedJP: '2025-08-03', releasedJPApprox: false }, 720, '2026-12-03');
+  assert.deepEqual(r.na, { date: '2027-07-24', approx: true, estimate: true, passed: false });
+  assert.deepEqual(ceRelease({ naAvailable: true }, 720, '2026-12-03'), { jp: null, na: null });
+});
