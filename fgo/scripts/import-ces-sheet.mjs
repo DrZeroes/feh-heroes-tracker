@@ -12,7 +12,7 @@ if (!input) {
 const catalog = JSON.parse(await readFile(new URL('../data/ces.json', import.meta.url), 'utf8')).ces;
 const r = parseCeSheet(await readFile(input, 'utf8'), catalog);
 await writeFile(output, `${JSON.stringify({ version: 1, ces: r.ces }, null, 2)}\n`, 'utf8');
-const mlb = Object.values(r.ces).filter((c) => c.mlb).length;
+const mlb = Object.values(r.ces).filter((c) => c.lb === 4).length;
 console.log(`${r.imported} CE écrites dans ${output} (${mlb} MLB).`);
 if (r.unknown.length) {
   console.log(`\n${r.unknown.length} n° absents du catalogue (ignorés) :`);

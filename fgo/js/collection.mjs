@@ -69,10 +69,24 @@ function normWanted(w) {
   };
 }
 
+// CE possédée : lb = limit break 0-4 (4 = MLB, « mlb » en est déduit et gardé pour compatibilité),
+// niveau (1-100, null = non renseigné), exemplaires (1-99), date d'ajout ('YYYY-MM-DD' ou null).
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+export const CE_MAX_LEVEL = 100;
 function normCe(c) {
   const o = c && typeof c === 'object' ? c : {};
+  const int = (v) => (v === null || v === '' || v === undefined ? NaN : Math.round(Number(v)));
+  const lbRaw = int(o.lb);
+  const lb = Number.isFinite(lbRaw) ? Math.max(0, Math.min(4, lbRaw)) : (o.mlb ? 4 : 0);
+  const lv = int(o.level);
   const copies = Math.floor(Number(o.copies));
-  return { mlb: !!o.mlb, copies: Number.isFinite(copies) && copies >= 1 ? copies : 1 };
+  return {
+    mlb: lb === 4,
+    lb,
+    level: Number.isFinite(lv) ? Math.max(1, Math.min(CE_MAX_LEVEL, lv)) : null,
+    copies: Number.isFinite(copies) && copies >= 1 ? Math.min(99, copies) : 1,
+    date: typeof o.date === 'string' && ISO_DAY.test(o.date) ? o.date : null,
+  };
 }
 
 const mapValues = (obj, fn) => Object.fromEntries(
@@ -142,8 +156,17 @@ export function setWantedNote(col, id, note) {
 }
 
 export function setCe(col, id, patch = {}) {
-  const cur = col.ces[key(id)] || { mlb: false, copies: 1 };
-  return withSection(col, 'ces', { ...col.ces, [key(id)]: normCe({ ...cur, ...patch }) });
+  const cur = col.ces[key(id)] || { lb: 0, copies: 1 };
+  const p = { ...patch };
+  // Ancien réglage « MLB oui/non » : il pilote le limit break.
+  if ('mlb' in p && !('lb' in p)) p.lb = p.mlb ? 4 : (cur.lb === 4 ? 0 : cur.lb);
+  delete p.mlb;
+  return withSection(col, 'ces', { ...col.ces, [key(id)]: normCe({ ...cur, ...p }) });
+}
+
+// Ajout d'une CE à la collection, datée du jour.
+export function addCe(col, id, today = todayIso()) {
+  return setCe(col, id, { date: today });
 }
 
 export function removeCe(col, id) {

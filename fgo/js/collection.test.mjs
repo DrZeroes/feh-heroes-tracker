@@ -63,7 +63,7 @@ test('migrateFgoCollection : tolère null et formes partielles', () => {
   assert.equal(m.servants['413'].level, 1);
   assert.deepEqual(m.wanted['444'], { priority: 'normal', note: '' });
   assert.deepEqual(m.wanted['10'], { priority: 'normal', note: '' });
-  assert.deepEqual(m.ces['191'], { mlb: true, copies: 1 });
+  assert.deepEqual(m.ces['191'], { mlb: true, lb: 4, level: null, copies: 1, date: null });
   assert.deepEqual(m.fategc, { version: 'fategc-0.6.0' });
   assert.equal(migrateFgoCollection({ fategc: 'x' }).fategc, null);
 });
@@ -106,9 +106,9 @@ test('wishlist : setWanted / priorité / note', () => {
 });
 test('CE : setCe crée puis fusionne, removeCe', () => {
   let c = setCe(emptyCollection(), 191, {});
-  assert.deepEqual(c.ces['191'], { mlb: false, copies: 1 });
+  assert.deepEqual(c.ces['191'], { mlb: false, lb: 0, level: null, copies: 1, date: null });
   c = setCe(c, 191, { mlb: true, copies: 3 });
-  assert.deepEqual(c.ces['191'], { mlb: true, copies: 3 });
+  assert.deepEqual(c.ces['191'], { mlb: true, lb: 4, level: null, copies: 3, date: null });
   assert.equal(setCe(c, 191, { copies: 0 }).ces['191'].copies, 1);
   assert.deepEqual(removeCe(c, 191).ces, {});
 });
@@ -148,4 +148,17 @@ test('bornes : Fou ≤ 3000 (JP, août 2026), niveau ≤ 120, lien ≤ 15, carte
   assert.deepEqual([f.hpFou, f.atkFou], [3000, 3000]);
   const u = (k, v) => setServantField(c, 1, k, v).servants['1'][k];
   assert.deepEqual([u('level', 999), u('bond', 99), u('card1', 777), u('npLevel', -3)], [120, 15, 500, 1]);
+});
+
+test('CE : limit break, niveau, date bornés ; addCe datée ; ancien « mlb » converti', async () => {
+  const { addCe } = await import('./collection.mjs');
+  let c = addCe(emptyCollection(), 34, '2026-12-03');
+  assert.deepEqual(c.ces['34'], { mlb: false, lb: 0, level: null, copies: 1, date: '2026-12-03' });
+  c = setCe(c, 34, { lb: 9, level: 250, copies: 500 });
+  assert.deepEqual(c.ces['34'], { mlb: true, lb: 4, level: 100, copies: 99, date: '2026-12-03' });
+  c = setCe(c, 34, { lb: 2, level: 0, date: 'hier' });
+  assert.deepEqual(c.ces['34'], { mlb: false, lb: 2, level: 1, copies: 99, date: null });
+  assert.equal(setCe(c, 34, { mlb: false }).ces['34'].lb, 2, 'décocher MLB garde un LB partiel');
+  assert.equal(setCe(c, 34, { level: '' }).ces['34'].level, null);
+  assert.equal(migrateFgoCollection({ ces: { 5: { mlb: true } } }).ces['5'].lb, 4);
 });

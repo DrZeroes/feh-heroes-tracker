@@ -15,7 +15,7 @@ const catalog = [
 const TSV = [
   'num\tname\tobtenu?\trarity\tobtention\tfusion /4\tnb',
   '11.0\tazoth blade\tOUI\t3.0\tFP\t4.0\t',
-  '17\tspell tome\toui\t3\tFP\t3\t',
+  '17\tspell tome\toui\t3\tFP\t3\t2',
   '93\tHermittage\tOUI\t3\tFP\t4\t',
   '1306\tWelcome to Yamataikoku: CE XP CARD\tOUI\t4\tEvent\tX\t',
   '1306\tWelcome to Yamataikoku! : CE XP Card\tOUI\t4\tEvent\t\t',
@@ -35,11 +35,11 @@ test('similarity / namesMatch : fautes de frappe tolérées, noms différents re
 test('parseCeSheet : OUI seulement, fusions → MLB / exemplaires, doublons, n° corrigé par le nom, inconnus', () => {
   const r = parseCeSheet(TSV, catalog);
   assert.deepEqual(r.ces, {
-    11: { mlb: true, copies: 5 },
-    17: { mlb: false, copies: 4 },
-    93: { mlb: true, copies: 5 },
-    1306: { mlb: false, copies: 1 },
-    1939: { mlb: true, copies: 5 },
+    11: { lb: 4, copies: 1 },
+    17: { lb: 3, copies: 2 },
+    93: { lb: 4, copies: 1 },
+    1306: { lb: 0, copies: 1 },
+    1939: { lb: 4, copies: 1 },
   });
   assert.equal(r.imported, 5);
   assert.deepEqual(r.corrected, [{ num: 1339, sheet: 'Pilgramage Festival/Six', id: 1939, catalog: 'Pilgrimage Festival/Six' }]);
@@ -49,7 +49,7 @@ test('parseCeSheet : OUI seulement, fusions → MLB / exemplaires, doublons, n°
 
 test('parseCeSheet : CSV avec guillemets, sans colonne « obtenu » ni fusions', () => {
   const r = parseCeSheet('num,name\n11,"Azoth Blade"\n17,"Spell, Tome"', catalog);
-  assert.deepEqual(r.ces, { 11: { mlb: false, copies: 1 }, 17: { mlb: false, copies: 1 } });
+  assert.deepEqual(r.ces, { 11: { lb: 0, copies: 1 }, 17: { lb: 0, copies: 1 } });
 });
 
 test('parseCeSheet : sans en-tête « num » → erreur', () => {
@@ -63,6 +63,6 @@ test('fichier produit : importable en mode fusion sans toucher aux servants', ()
   assert.equal(res.format, 'native');
   assert.equal(res.unknown, 0);
   assert.ok(res.collection.servants[1]);
-  assert.deepEqual(res.collection.ces[500], { mlb: true, copies: 2 });
-  assert.deepEqual(res.collection.ces[1939], { mlb: true, copies: 5 });
+  assert.deepEqual(res.collection.ces[500], { mlb: true, lb: 4, level: null, copies: 2, date: null });
+  assert.deepEqual(res.collection.ces[1939], { mlb: true, lb: 4, level: null, copies: 1, date: null });
 });

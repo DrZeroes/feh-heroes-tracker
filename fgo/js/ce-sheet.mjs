@@ -1,8 +1,8 @@
 // fgo/js/ce-sheet.mjs - lit un tableau de Craft Essences (copier-coller ou export TSV/CSV d'un tableur)
 // et le convertit en section `ces` de la collection. Pur, sans DOM.
 // Colonnes reconnues (en-tête, casse et accents ignorés) : « num » (n° de collection), « obtenu »
-// (OUI / NON), « fusion » (limit break 0-4). Les autres colonnes (nom, rareté…) servent au contrôle.
-// Une CE à 4 fusions est MLB ; exemplaires = fusions + 1 (cartes obtenues, fusionnées comprises).
+// (OUI / NON), « fusion » (limit break 0-4, 4 = MLB), « nb » (exemplaires), « niveau » / « lv ».
+// Les autres colonnes (nom, rareté…) servent au contrôle.
 
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const words = (s) => fold(s).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter((w) => w.length > 1);
@@ -53,7 +53,7 @@ function byName(name, ces) {
 }
 
 // text : contenu du tableau ; ces : catalogue [{ id, name }].
-// → { ces: { id: { mlb, copies } }, imported, unknown: [{ num, name }], mismatched: [{ num, sheet, catalog }],
+// → { ces: { id: { lb, copies, level? } }, imported, unknown: [{ num, name }], mismatched: [{ num, sheet, catalog }],
 //     corrected: [{ num, sheet, id, catalog }] } — un n° dont le nom ne colle pas est corrigé si le nom
 //     désigne sans ambiguïté une autre CE ; sinon il est gardé et signalé (mismatched).
 export function parseCeSheet(text, ces) {
@@ -67,6 +67,8 @@ export function parseCeSheet(text, ces) {
   const cOwn = col(/^obtenu|^owned|^possede/);
   const cLb = col(/^fusion|^lb|^limit/);
   const cName = col(/^name|^nom/);
+  const cCopies = col(/^nb$|^copies|^exemplaires/);
+  const cLevel = col(/^niveau|^lv|^level/);
   const byId = new Map((ces || []).map((c) => [c.id, c]));
 
   const out = {};
@@ -90,9 +92,14 @@ export function parseCeSheet(text, ces) {
     const id = ce.id;
     const raw = cLb >= 0 ? Number(String(cells[cLb] ?? '').replace(',', '.')) : NaN;
     const lb = Number.isFinite(raw) ? Math.max(0, Math.min(4, Math.round(raw))) : 0;
-    const prev = out[id];
-    const best = Math.max(lb, prev ? prev.copies - 1 : -1); // ligne en double : on garde la plus avancée
-    out[id] = { mlb: best >= 4, copies: best + 1 };
+    const num0 = (c) => (c >= 0 ? Number(String(cells[c] ?? '').replace(',', '.')) : NaN);
+    const copies = num0(cCopies);
+    const level = num0(cLevel);
+    const prev = out[id]; // ligne en double : on garde la plus avancée
+    const next = { lb: Math.max(lb, prev?.lb ?? 0), copies: Math.max(Number.isInteger(copies) && copies >= 1 ? copies : 1, prev?.copies ?? 1) };
+    const lv = Math.max(Number.isInteger(level) && level >= 1 ? level : 0, prev?.level ?? 0);
+    if (lv) next.level = lv;
+    out[id] = next;
   }
   return { ces: out, imported: Object.keys(out).length, unknown, mismatched, corrected };
 }

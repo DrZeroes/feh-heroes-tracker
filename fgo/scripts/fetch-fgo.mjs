@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchExport } from './lib/atlas.mjs';
 import { fetchRoadmap, WIKI } from './lib/fandom.mjs';
+import { ceDetails } from './lib/ce-details.mjs';
 import { buildServants, buildCes, obtainMap, releaseMap, naLagDays, bannerList } from './lib/normalize.mjs';
 
 export const EXPORTS = {
@@ -66,6 +67,17 @@ export const OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chal
 export const BANNER_WINDOW_DAYS = 900;
 export const SUMMONS_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/summons.json';
 
+// Détails des CE (effets, niveau max, obtention) : exports Atlas complets + Chaldea. Facultatif.
+export const CE_DETAIL_EXPORTS = { jp: 'JP/nice_equip_lang_en.json', na: 'NA/nice_equip.json' };
+export const CE_OBTAIN_URL = 'https://raw.githubusercontent.com/chaldea-center/chaldea-data/main/wiki/craftEssences.json';
+async function fetchCeDetails(opts) {
+  const jp = await fetchExport(CE_DETAIL_EXPORTS.jp, opts);
+  const na = await fetchExport(CE_DETAIL_EXPORTS.na, opts);
+  const chaldea = await fetchExport(CE_OBTAIN_URL, opts).catch(() => []);
+  return ceDetails(jp, na, chaldea);
+}
+const CE_LIST_FIELDS = ['lvMax', 'effects', 'obtain'];
+
 // Données Chaldea : modes d'obtention + date de sortie JP (bannières en repli, facultatives).
 async function loadChaldea(opts, servantsUrl, warn) {
   try {
@@ -98,10 +110,12 @@ export async function run({
   overridesPath = new URL('../data/servants.overrides.json', import.meta.url),
   warn = (msg) => console.warn(msg),
   loadRoadmap = () => fetchRoadmap({ fetchImpl, now: now() }),
+  loadCeDetails = null,
 } = {}) {
   const opts = { fetchImpl };
   if (sleepImpl) opts.sleepImpl = sleepImpl;
   if (pauseMs !== undefined) opts.pauseMs = pauseMs;
+  const getCeDetails = loadCeDetails || (() => fetchCeDetails(opts));
 
   const raw = {};
   for (const [key, path] of Object.entries(EXPORTS)) raw[key] = await fetchExport(path, opts);
@@ -113,6 +127,21 @@ export async function run({
   const overrides = await readJsonOr(overridesPath, {});
   const servants = buildServants(raw.servantsJP, raw.servantsNA, overrides, obtains, released);
   const ces = buildCes(raw.cesJP, raw.cesNA);
+  // Détails CE : en cas d'échec, on reprend ceux du catalogue précédent (et on garde ce-details.json).
+  let details = null;
+  try { details = await getCeDetails(); } catch (err) { warn(`[fetch-fgo] détails des CE indisponibles (${err.message}) — reprise du catalogue précédent`); }
+  if (details) {
+    for (const c of ces) {
+      const d = details.get(c.id);
+      if (d) for (const f of CE_LIST_FIELDS) c[f] = d[f];
+    }
+  } else {
+    const prev = new Map(((await readFile(cesUrl, 'utf8').then(JSON.parse, () => null))?.ces || []).map((c) => [c.id, c]));
+    for (const c of ces) {
+      const o = prev.get(c.id);
+      if (o) for (const f of CE_LIST_FIELDS) if (o[f] !== undefined) c[f] = o[f];
+    }
+  }
   checkFloor('servants', servants.length, minServants);
   checkFloor('CEs', ces.length, minCes);
   checkDrop('servants', servants.length, await previousCount(servantsUrl, 'servants.json'), maxDropRatio);
@@ -130,6 +159,14 @@ export async function run({
   const cesCatalog = { generatedAt, source: SOURCE_CES, count: ces.length, ces };
   await writeFile(servantsUrl, `${JSON.stringify(servantsCatalog, null, 2)}\n`, 'utf8');
   await writeFile(cesUrl, `${JSON.stringify(cesCatalog, null, 2)}\n`, 'utf8');
+  if (details) {
+    const byId = {};
+    for (const c of ces) {
+      const d = details.get(c.id);
+      if (d && (d.text || d.imageFull)) byId[c.id] = { text: d.text, imageFull: d.imageFull };
+    }
+    await writeFile(new URL('ce-details.json', outDir), `${JSON.stringify({ generatedAt, source: SOURCE_CES, details: byId })}\n`, 'utf8');
+  }
   // Bannières JP récentes (couvre le décalage NA) ; si Chaldea est indisponible on garde l'ancien fichier.
   if (roadmap) {
     const out = { generatedAt, source: `${WIKI} (Event List (US), CC BY-SA)`, lagDays: roadmap.lagDays, anchors: roadmap.anchors, events: roadmap.events };

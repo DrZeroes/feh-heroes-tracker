@@ -166,3 +166,12 @@
 .roadmap-img { width: 7rem; border-radius: 6px; }
 .roadmap-name { color: var(--fg); }
 @media (max-width: 700px) { .roadmap-item { grid-template-columns: 7rem 1fr; } .roadmap-img { display: none; } }
+/* Craft Essences : fiche, limit break, effets */
+.ce-open { display: block; width: 100%; border: 0; background: none; color: inherit; padding: 0; cursor: pointer; font: inherit; text-align: inherit; }
+.lb-select { padding: .2rem .3rem; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; font-size: .8rem; }
+.ce-tag { display: inline-block; margin: 0 .25rem .25rem 0; padding: .05rem .45rem; border-radius: 999px; border: 1px solid var(--border); font-size: .75rem; }
+.ce-effect { margin: .2rem 0 .6rem; padding-left: 1.1rem; font-size: .88rem; }
+.ce-effect-head { margin: .4rem 0 0; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.chip-n { margin-left: auto; font-size: .7rem; color: var(--muted); }
+[hidden] { display: none !important; } /* l'attribut hidden l'emporte sur les display des classes */
+.detail .big.ce-art { max-height: 22rem; object-fit: contain; }

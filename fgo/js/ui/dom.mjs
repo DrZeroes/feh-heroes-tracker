@@ -82,3 +82,12 @@ export function formatDate(iso, lang, opts = { day: 'numeric', month: 'long', ye
   if (!iso) return '';
   try { return new Intl.DateTimeFormat(lang, { ...opts, timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`)); } catch { return iso; }
 }
+
+// Limit break d'une CE : 0 à 4 (4 = MLB).
+export function lbSelect(value, t, onChange) {
+  const s = h('select', { class: 'lb-select', 'aria-label': t('ces.lb') },
+    [0, 1, 2, 3, 4].map((n) => h('option', { value: String(n), text: n === 4 ? t('ces.lbMax') : t('ces.lbN', { n }) })));
+  s.value = String(value ?? 0);
+  s.addEventListener('change', () => onChange(Number(s.value)));
+  return s;
+}

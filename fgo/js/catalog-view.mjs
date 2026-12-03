@@ -128,13 +128,20 @@ export function traitOptions(list) {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
+// effects : types d'effet exigés (tous) ; obtain : mode d'obtention ; la recherche accepte aussi le n°.
 export function filterCes(list, {
   rarity = null, ceType = null, query = '', status = 'all', naOnly = true, owned = new Set(),
+  effects = [], obtain = null,
 } = {}) {
+  const need = Array.isArray(effects) ? effects : [];
+  const q = String(query || '').trim().replace(/^#/, '');
   return list.filter((c) => {
     if (naOnly && !c.naAvailable) return false;
     if (rarity != null && rarity !== '' && String(c.rarity) !== String(rarity)) return false;
     if (ceType && c.ceType !== ceType) return false;
+    if (obtain && c.obtain !== obtain) return false;
+    if (need.length && !need.every((e) => (c.effects || []).includes(e))) return false;
+    if (/^\d+$/.test(q)) return String(c.id) === q && statusOk(String(c.id), status, owned, new Set());
     if (!statusOk(String(c.id), status, owned, new Set())) return false;
     return matchesQuery(c, query, ['name']);
   });
