@@ -54,3 +54,15 @@ details.stat-block:not([open]) > summary { margin-bottom: 0; }
 .bar-row .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 /* stats: completed gauge */
 .bar > i.done { background: var(--owned, #3fae52); }
+/* fenêtre d'import : Fusionner / Tout remplacer / Annuler */
+.import-dialog { border: 1px solid var(--border); border-radius: 14px; background: var(--card); color: var(--fg); padding: 1.1rem; max-width: 26rem; width: calc(100% - 2rem); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+.import-dialog::backdrop { background: rgba(0,0,0,.45); }
+.import-dialog h2 { margin: 0 0 .8rem; font-size: 1.1rem; }
+.import-dialog form { display: flex; flex-direction: column; gap: .55rem; margin: 0; }
+.import-choice { display: flex; flex-direction: column; gap: .2rem; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--fg); padding: .65rem .8rem; cursor: pointer; font: inherit; }
+.import-choice span { font-size: .82rem; color: var(--muted); }
+.import-choice.is-primary { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+.import-choice.is-danger strong { color: #c0392b; }
+.import-choice:hover, .import-choice:focus-visible { border-color: var(--accent); outline: none; }
+.import-choice.is-danger:hover, .import-choice.is-danger:focus-visible { border-color: #c0392b; }
+.import-cancel { align-self: flex-end; border: 1px solid var(--border); background: none; color: var(--fg); border-radius: 8px; padding: .4rem .9rem; cursor: pointer; font: inherit; }

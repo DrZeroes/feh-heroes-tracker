@@ -24,5 +24,9 @@
   "status.owned": "Owned",
   "status.missing": "Missing",
   "status.wanted": "Wanted",
-  "error.view": "The site was just updated: reload the page (Ctrl+F5)."
+  "error.view": "The site was just updated: reload the page (Ctrl+F5).",
+  "import.title": "How should this file be imported?",
+  "import.mergeHelp": "Adds the file to your collection. Anything not in the file stays as it is.",
+  "import.replaceAll": "Replace everything",
+  "import.replaceHelp": "Erases your current collection and replaces it with the file."
 }

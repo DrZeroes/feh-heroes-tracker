@@ -10,7 +10,7 @@ const REQUIRED = [
   'game.feh', 'game.fgo', 'game.ptcgp', 'nav.home',
   'lang.en', 'lang.fr', 'theme.toLight', 'theme.toDark',
   'action.export', 'action.import', 'import.mode', 'import.merge', 'import.replace',
-  'import.cancel', 'import.error', 'import.unknown', 'status.all', 'status.owned',
+  'import.cancel', 'import.title', 'import.mergeHelp', 'import.replaceAll', 'import.replaceHelp', 'import.error', 'import.unknown', 'status.all', 'status.owned',
   'status.missing', 'status.wanted', 'error.view',
 ];
 
