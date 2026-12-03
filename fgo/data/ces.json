@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-01T13:46:58.233Z",
   "source": "Atlas Academy exports (JP basic_equip_lang_en + NA basic_equip)",
-  "count": 2722,
+  "count": 2729,
   "ces": [
     {
       "id": 1,
@@ -21778,6 +21778,62 @@
       "ceType": "svtEquipManaExchange",
       "image": "https://static.atlasacademy.io/JP/Faces/f_94097900.png",
       "naAvailable": false
+    },
+    {
+      "id": 402020,
+      "name": "English Version 3rd Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840020.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402021,
+      "name": "English Version 4th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840030.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402022,
+      "name": "English Version 5th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840040.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402023,
+      "name": "English Version 6th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840010.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402024,
+      "name": "English Version 7th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840050.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402025,
+      "name": "English Version 8th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840060.png",
+      "naAvailable": true
+    },
+    {
+      "id": 402026,
+      "name": "English Version 9th Anniversary Celebration",
+      "rarity": 4,
+      "ceType": "svtEquipCampaign",
+      "image": "https://static.atlasacademy.io/NA/Faces/f_900840070.png",
+      "naAvailable": true
     }
   ]
 }

@@ -200,3 +200,16 @@ test('bannerList : filtre par date, sans servant ignoré, dates JST, image offic
   assert.equal(list[0].image, 'https://w/a.png');
   assert.equal(list[0].imageAlt, null);
 });
+
+test('buildCes : CE exclusives au NA ajoutées', async () => {
+  const { buildCes } = await import('./normalize.mjs');
+  const jp = [{ type: 'servantEquip', collectionNo: 5, name: 'JP five', rarity: 3, flag: 'normal', face: 'f5' }];
+  const na = [
+    { type: 'servantEquip', collectionNo: 5, name: 'NA five' },
+    { type: 'servantEquip', collectionNo: 402020, name: 'English Version 3rd Anniversary Celebration', rarity: 4, flag: 'normal', face: 'fna' },
+  ];
+  assert.deepEqual(buildCes(jp, na).map((c) => [c.id, c.name, c.naAvailable, c.image]), [
+    [5, 'NA five', true, 'f5'],
+    [402020, 'English Version 3rd Anniversary Celebration', true, 'fna'],
+  ]);
+});
