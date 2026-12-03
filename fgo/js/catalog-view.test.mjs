@@ -160,3 +160,17 @@ test('sortServants colonnes de la collection : niveau, skill… ; non possédé 
   assert.deepEqual(sortServants(L, 'skill1-asc', units).map((s) => s.id), [2, 1, 3]);
   assert.deepEqual(parseSort('bond'), { key: 'bond', dir: 'desc' });
 });
+
+test('filterCes : effets (tous exigés), obtention, recherche par n°', () => {
+  const list = [
+    { id: 34, name: 'Kaleidoscope', rarity: 5, naAvailable: true, effects: ['npStart'], obtain: 'permanent' },
+    { id: 1572, name: 'Ultimate Harmony', rarity: 3, naAvailable: true, effects: ['quick', 'arts', 'starRegen'], obtain: 'limited' },
+    { id: 2, name: 'Old', rarity: 1, naAvailable: true },
+  ];
+  const ids2 = (l) => l.map((c) => c.id);
+  assert.deepEqual(ids2(filterCes(list, { effects: ['quick', 'arts'] })), [1572]);
+  assert.deepEqual(ids2(filterCes(list, { effects: ['quick', 'npStart'] })), []);
+  assert.deepEqual(ids2(filterCes(list, { obtain: 'permanent' })), [34]);
+  assert.deepEqual(ids2(filterCes(list, { query: '#34' })), [34]);
+  assert.deepEqual(ids2(filterCes(list, { query: '1572' })), [1572]);
+});

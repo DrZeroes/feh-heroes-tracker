@@ -28,7 +28,7 @@ const listPrefs = (status = 'all') => ({ query: '', filters: {}, traits: [], sta
 const defaultPrefs = () => ({
   catalogue: listPrefs(),
   chaldea: listPrefs('owned'),
-  ces: { query: '', rarity: null, ceType: null, status: 'all', naOnly: true },
+  ces: { query: '', rarity: null, ceType: null, status: 'all', naOnly: true, effects: [], obtain: null, effectsOpen: false },
   wishlist: { missingOnly: false },
   banners: { interestingOnly: false, newOnly: false },
 });
@@ -60,6 +60,7 @@ function loadPrefs() {
     const saved = JSON.parse(readLs(LS_PREFS) || '{}');
     for (const k of Object.keys(p)) if (saved[k] && typeof saved[k] === 'object') Object.assign(p[k], saved[k]);
   } catch { /* préférences par défaut */ }
+  if (!Array.isArray(p.ces.effects)) p.ces.effects = [];
   for (const k of ['catalogue', 'chaldea']) {
     const f = p[k].filters;
     if (!f || typeof f !== 'object' || Array.isArray(f)) p[k].filters = {};
@@ -76,16 +77,35 @@ const ctx = {
   },
   savePrefs() { writeLs(LS_PREFS, JSON.stringify(state.prefs)); },
   rerender: () => renderView(),
+  // Le panneau #detail sert aux fiches servant et CE : detailKind dit laquelle est ouverte.
+  detailKind: 'servant',
   async openDetail(id) {
-    try { (await import('./js/ui/detail.mjs')).openDetail(id, ctx); } catch (err) { console.error(err); }
+    try {
+      if (ctx.detailKind === 'ce' && !$('#detail').hidden) (await import('./js/ui/ce-detail.mjs')).closeCeDetail(ctx, { quiet: true });
+      ctx.detailKind = 'servant';
+      (await import('./js/ui/detail.mjs')).openDetail(id, ctx);
+    } catch (err) { console.error(err); }
+  },
+  async openCeDetail(id) {
+    try {
+      if (ctx.detailKind === 'servant' && !$('#detail').hidden) (await import('./js/ui/detail.mjs')).closeDetail(ctx);
+      ctx.detailKind = 'ce';
+      (await import('./js/ui/ce-detail.mjs')).openCeDetail(id, ctx);
+    } catch (err) { console.error(err); }
   },
   async refreshDetail(id) {
     if ($('#detail').hidden) return;
-    try { (await import('./js/ui/detail.mjs')).refreshDetail(ctx, id); } catch (err) { console.error(err); }
+    try {
+      if (ctx.detailKind === 'ce') (await import('./js/ui/ce-detail.mjs')).refreshCeDetail(ctx);
+      else (await import('./js/ui/detail.mjs')).refreshDetail(ctx, id);
+    } catch (err) { console.error(err); }
   },
   async closeDetail() {
     if ($('#detail').hidden) return;
-    try { (await import('./js/ui/detail.mjs')).closeDetail(ctx); } catch (err) { console.error(err); }
+    try {
+      if (ctx.detailKind === 'ce') (await import('./js/ui/ce-detail.mjs')).closeCeDetail(ctx);
+      else (await import('./js/ui/detail.mjs')).closeDetail(ctx);
+    } catch (err) { console.error(err); }
   },
 };
 

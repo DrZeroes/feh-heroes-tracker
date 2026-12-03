@@ -1,6 +1,6 @@
 // fgo/js/ui/cards.mjs - carte servant (catalogue) et carte Craft Essence.
-import { h, portrait, stars, numberInput } from './dom.mjs';
-import { addServant, removeServant, setWanted, setCe, removeCe } from '../collection.mjs';
+import { h, portrait, stars, numberInput, lbSelect } from './dom.mjs';
+import { addServant, removeServant, setWanted, setCe, addCe, removeCe } from '../collection.mjs';
 import { classIconUrl } from '../catalog-view.mjs';
 
 export function servantCard(s, ctx) {
@@ -63,15 +63,13 @@ export function ceCard(c, ctx) {
       type: 'button', class: 'own', title: own ? t('card.remove') : t('card.add'), text: own ? '✓' : '+',
       onclick: () => {
         const c = ctx.state.collection;
-        ctx.save(c.ces[id] ? removeCe(c, id) : setCe(c, id, {}));
+        ctx.save(c.ces[id] ? removeCe(c, id) : addCe(c, id));
         refresh();
       },
     }));
   if (own) {
     actions.append(
-      h('label', { class: 'mini' },
-        h('input', { type: 'checkbox', checked: own.mlb, onchange: (e) => { if (ctx.state.collection.ces[id]) ctx.save(setCe(ctx.state.collection, id, { mlb: e.target.checked })); } }),
-        ` ${t('ces.mlb')}`),
+      lbSelect(own.lb, t, (n) => { if (ctx.state.collection.ces[id]) ctx.save(setCe(ctx.state.collection, id, { lb: n })); }),
       numberInput(own.copies, { min: 1, max: 99, step: 1, label: t('ces.copies') }, (v, input) => {
         if (!ctx.state.collection.ces[id]) { refresh(); return; }
         const next = setCe(ctx.state.collection, id, { copies: v });
@@ -80,11 +78,10 @@ export function ceCard(c, ctx) {
       }),
     );
   }
-  el.append(
+  const open = h('button', { type: 'button', class: 'ce-open', title: t('ceDetail.open'), onclick: () => ctx.openCeDetail(c.id) },
     portrait(c.image, c.name, `${c.rarity}★`),
     h('span', { class: 'name', text: c.name }),
-    h('span', { class: 'meta', text: `${stars(c.rarity)}${c.naAvailable ? '' : ` · ${t('card.jpOnly')}`}` }),
-    actions,
-  );
+    h('span', { class: 'meta', text: `#${c.id} · ${stars(c.rarity)}${c.naAvailable ? '' : ` · ${t('card.jpOnly')}`}` }));
+  el.append(open, actions);
   return el;
 }

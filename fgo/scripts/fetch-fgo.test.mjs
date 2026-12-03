@@ -18,7 +18,7 @@ const fetchImpl = async (url) => {
 const tmpDir = async () => pathToFileURL(`${await mkdtemp(path.join(os.tmpdir(), 'fgo-'))}${path.sep}`);
 const base = (outDir, extra = {}) => ({
   fetchImpl, sleepImpl: async () => {}, now: () => new Date('2026-12-01T06:00:00Z'),
-  minServants: 1, minCes: 1, outDir, overridesPath: new URL('no-such-overrides.json', outDir), loadRoadmap: async () => null, ...extra,
+  minServants: 1, minCes: 1, outDir, overridesPath: new URL('no-such-overrides.json', outDir), loadRoadmap: async () => null, loadCeDetails: async () => null, ...extra,
 });
 
 test('EXPORTS : les 4 exports Atlas', () => {
@@ -152,4 +152,23 @@ test('run : calendrier du wiki → roadmap.json et décalage NA réel ; échec �
   assert.equal(JSON.parse(await readFile(new URL('servants.json', outDir), 'utf8')).naLagDays, 949);
   assert.equal(JSON.parse(await readFile(new URL('roadmap.json', outDir), 'utf8')).lagDays, 727, 'ancien calendrier conservé');
   assert.match(warnings.join(' '), /wiki indisponible/);
+});
+test('run : détails des CE fusionnés dans ces.json + ce-details.json ; échec → champs précédents repris', async () => {
+  const outDir = await tmpDir();
+  const details = new Map([[191, { lvMax: 100, effects: ['npStart'], obtain: 'permanent', text: { base: ['NP 50%'], mlb: ['NP 60%'] }, imageFull: 'https://x/191.png' }]]);
+  await run(base(outDir, { loadCeDetails: async () => details }));
+  const c = JSON.parse(await readFile(new URL('ces.json', outDir), 'utf8'));
+  const ce = c.ces.find((x) => x.id === 191);
+  assert.equal(ce.lvMax, 100);
+  assert.deepEqual(ce.effects, ['npStart']);
+  assert.equal(ce.obtain, 'permanent');
+  assert.equal(ce.text, undefined, 'le texte reste dans ce-details.json');
+  const d = JSON.parse(await readFile(new URL('ce-details.json', outDir), 'utf8'));
+  assert.deepEqual(d.details[191], { text: { base: ['NP 50%'], mlb: ['NP 60%'] }, imageFull: 'https://x/191.png' });
+
+  const warnings = [];
+  await run(base(outDir, { loadCeDetails: async () => { throw new Error('HTTP 502'); }, warn: (m) => warnings.push(m) }));
+  const c2 = JSON.parse(await readFile(new URL('ces.json', outDir), 'utf8'));
+  assert.deepEqual(c2.ces.find((x) => x.id === 191).effects, ['npStart']);
+  assert.match(warnings.join(' '), /détails des CE indisponibles/);
 });

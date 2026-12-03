@@ -92,9 +92,13 @@ export function buildServants(jp, na, overrides = {}, obtains = new Map(), relea
   return applyOverrides(list, overrides).sort(byId);
 }
 
+// CE du catalogue JP + CE exclusives au NA (ex. « English Version Nth Anniversary Celebration », n° 4020xx).
 export function buildCes(jp, na) {
   const naNames = naNameMap(na);
-  return jp.filter(isCe).map((e) => normalizeCe(e, naNames)).sort(byId);
+  const list = jp.filter(isCe).map((e) => normalizeCe(e, naNames));
+  const jpIds = new Set(list.map((c) => c.id));
+  for (const e of (na || []).filter(isCe)) if (!jpIds.has(e.collectionNo)) list.push(normalizeCe(e, naNames));
+  return list.sort(byId);
 }
 
 // Modes d'obtention (données de l'appli Chaldea, chaldea-center/chaldea-data, wiki/servants.json).
