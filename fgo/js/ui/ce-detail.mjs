@@ -1,6 +1,7 @@
 // fgo/js/ui/ce-detail.mjs - fiche d'une Craft Essence : n°, obtention, effets (base / MLB), et pour une
 // CE possédée : limit break, niveau, exemplaires, date d'ajout. Partage le panneau #detail des servants.
-import { h, portrait, stars, numberInput, lbSelect } from './dom.mjs';
+import { h, portrait, stars, numberInput, lbSelect, formatDate } from './dom.mjs';
+import { ceRelease } from '../catalog-view.mjs';
 import { addCe, removeCe, setCe } from '../collection.mjs';
 import { ceCard } from './cards.mjs';
 
@@ -31,7 +32,14 @@ function draw(ctx, extra) {
   const own = col().ces[id];
   const save = (next) => { dirty = true; ctx.save(next); };
   const redraw = (next) => { save(next); draw(ctx, extra); };
-  const lvMax = c.lvMax || 100;
+  // Niveau max selon le limit break de la CE possédée (ex. 20/40/60/80/100), sinon niveau max absolu.
+  const lvMax = (own && extra?.lvByLb?.[own.lb]) || c.lvMax || 100;
+  const rel = ceRelease(c, state.meta.naLagDays, new Date().toISOString());
+  const dateText = (r) => {
+    if (!r?.date) return t('release.unknown');
+    const d = formatDate(r.date, state.lang);
+    return r.approx ? t('ceDetail.approx', { date: d }) : d;
+  };
 
   const parts = [
     h('h2', { text: c.name }),
@@ -42,7 +50,9 @@ function draw(ctx, extra) {
       h('dt', { text: t('facet.rarity') }), h('dd', { text: stars(c.rarity) }),
       h('dt', { text: t('facet.ceType') }), h('dd', { text: t(`ceType.${c.ceType}`) }),
       h('dt', { text: t('detail.obtain') }), h('dd', { text: c.obtain ? t(`ceObtain.${c.obtain}`) : '—' }),
-      h('dt', { text: t('ceDetail.lvMax') }), h('dd', { text: c.lvMax ? String(c.lvMax) : '—' }),
+      h('dt', { text: t('detail.releaseJp') }), h('dd', { text: c.id >= 400000 ? t('ceDetail.naOnly') : dateText(rel.jp) }),
+      h('dt', { text: t('detail.releaseNa') }), h('dd', { text: rel.na.estimate ? t('release.estimate', { date: formatDate(rel.na.date, state.lang) }) : dateText(rel.na) }),
+      h('dt', { text: t('ceDetail.lvMax') }), h('dd', { text: extra?.lvByLb ? extra.lvByLb.join(' / ') : (c.lvMax ? String(c.lvMax) : '—') }),
       h('dt', { text: t('ceDetail.effects') }), h('dd', {}, (c.effects || []).length
         ? (c.effects || []).map((e) => h('span', { class: 'ce-tag', text: t(`ceEffect.${e}`) }))
         : '—')),
@@ -72,7 +82,13 @@ function draw(ctx, extra) {
     });
     const field = (label, input, after = null) => h('label', { class: 'field' }, h('span', {}, label, after ? ' ' : '', after), input);
     parts.push(h('div', { class: 'fields' },
-      field(t('ces.lb'), lbSelect(own.lb, t, (n) => { if (live()) save(setCe(col(), id, { lb: n })); })),
+      field(t('ces.lb'), lbSelect(own.lb, t, (n) => {
+        if (!live()) return;
+        // Le niveau ne peut pas dépasser le plafond du nouveau limit break.
+        const cap = extra?.lvByLb?.[n];
+        const cur = col().ces[id];
+        redraw(setCe(col(), id, cap && cur.level > cap ? { lb: n, level: cap } : { lb: n }));
+      })),
       field(t('ceDetail.level'), level, h('button', {
         type: 'button', class: 'quick-fill', title: t('detail.levelMax', { n: lvMax }), text: '●',
         onclick: (e) => { e.preventDefault(); if (live()) { const next = setCe(col(), id, { level: lvMax }); save(next); level.value = next.ces[id].level; } },

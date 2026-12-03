@@ -147,6 +147,15 @@ export function filterCes(list, {
   });
 }
 
+// Sortie d'une CE : JP (exacte ou ≈) ; NA connue si sortie en NA, sinon estimation JP + décalage NA.
+export function ceRelease(ce, lagDays, todayIso) {
+  const jp = ce.releasedJP ? { date: ce.releasedJP, approx: ce.releasedJPApprox !== false } : null;
+  if (ce.naAvailable) return { jp, na: ce.releasedNA ? { date: ce.releasedNA, approx: ce.releasedNAApprox !== false } : null };
+  if (!jp || !Number.isFinite(lagDays)) return { jp, na: null };
+  const est = new Date(Date.parse(jp.date) + lagDays * 86400000).toISOString().slice(0, 10);
+  return { jp, na: { date: est, approx: true, estimate: true, passed: est < todayIso.slice(0, 10) } };
+}
+
 export function costumeOptions(servant) {
   const seen = new Map();
   return (servant.costumes || []).map((c, i) => {
